@@ -76,7 +76,7 @@ export async function afficherBadges(conteneur, jeu, allerVers = null) {
         : lecture
           ? "Coche les médailles que tu as (recliquer une médaille la décoche), relis ta sauvegarde (garden_plus.dat) ou entre tes compteurs à la main. Nook Dex ne modifie jamais ta sauvegarde."
           : "Lis ta sauvegarde (garden_plus.dat) : Nook Dex y trouve le niveau de chaque badge et, pour la plupart, où tu en es. Tu joues sur console sans pouvoir copier ta sauvegarde ? Coche simplement les médailles de ta carte de résident."),
-      h('p', { class: 'note verifier' }, "⚠️ À vérifier : le niveau des 24 badges est vérifié sur de vraies sauvegardes, mais la progression ne l'est que pour 9 badges (marqués ✔). Les noms français des badges ne sont pas officiels (marqués « non officiel ») : ils viennent d'un site de fans."),
+      h('p', { class: 'note verifier' }, "⚠️ À vérifier : le niveau des 24 badges est vérifié sur de vraies sauvegardes, mais la progression ne l'est que pour 9 badges (marqués ✔). Les noms français des badges ne sont pas officiels (marqués « non officiel ») : ils viennent du wiki Animal Crossing FR, et d'un blog pour les quelques paliers absents du wiki."),
     );
 
     // Pendant la saisie, toutes les cartes restent : choisir « or » ne fait pas disparaître le menu sous la souris.
@@ -89,7 +89,7 @@ export async function afficherBadges(conteneur, jeu, allerVers = null) {
       return h('div', { class: `carte badge-carte${e.aRecuperer ? ' a-recuperer' : ''}` },
         h('h3', {}, medaille(niveau, d.pictogramme, 44, e.niveau == null ? 'niveau inconnu' : NOMS_NIVEAUX[niveau]), d.groupe),
         h('div', { class: 'badge-niveau' }, nomNiveau, e.niveau ? h('span', { class: 'aide' }, ` (${NOMS_NIVEAUX[e.niveau]})`) : null,
-          e.niveau && !nomsOfficiels ? [' ', nonOfficiel()] : null),
+          e.niveau && !nomsOfficiels ? [' ', nonOfficiel(`Nom français non officiel, d'après le ${((donnees.nomsFr || {}).sourcesNoms || {})[(d.sourcesNoms || [])[e.niveau - 1]] || 'site de fans'}.`)] : null),
         // Les trois paliers à cocher : cliquer une médaille donne ce niveau (recliquer redescend d'un cran).
         h('div', { class: 'badge-paliers' }, [1, 2, 3].map(r => h('button', {
           class: `badge-palier${niveau >= r ? ' atteint' : ''}`, 'data-cle': `${d.case}-palier-${r}`,

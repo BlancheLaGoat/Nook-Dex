@@ -24,7 +24,12 @@
  ],
  "nomsFr": {
   "officiels": false,
-  "source": "Blog « Animal crossing New Leaf » (animalcrossingnewleafaleexou.wordpress.com), liste de tous les badges",
+  "source": "Wiki Animal Crossing FR (animalcrossing.fandom.com/fr/wiki/Badge, CC BY-SA), lu par ses copies (forum crossing-leaf, recherche web) car le wiki bloque la lecture automatique ; quelques noms d'un blog avec captures du jeu (animalcrossing-3ds.over-blog.com) ; les paliers absents du wiki gardent le nom d'un autre blog (animalcrossingnewleafaleexou.wordpress.com).",
+  "sourcesNoms": {
+   "wiki": "wiki Animal Crossing FR",
+   "captures": "blog avec captures du jeu (over-blog, 2013)",
+   "blog": "blog de fans, absent du wiki"
+  },
   "corriger": "Pour corriger un nom, change-le dans « paliers » ci-dessous (bronze, argent, or) ; quand les 72 sont vérifiés dans le jeu, passe « officiels » à true."
  },
  "noms_a_verifier": true,
@@ -36,9 +41,9 @@
    "groupe": "Poissons pêchés",
    "pictogramme": "🎣",
    "paliers": [
-    "Pêcheur amateur",
-    "Pêcheur expert",
-    "Maître pêcheur"
+    "Pêcheur/se amateur(e)",
+    "Pêcheur/se confirmé(e)",
+    "Pêcheur/se pro"
    ],
    "seuils": [
     500,
@@ -55,7 +60,12 @@
     "type": "compteur",
     "case": 0
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 1,
@@ -63,9 +73,9 @@
    "groupe": "Insectes attrapés",
    "pictogramme": "🦋",
    "paliers": [
-    "Entomologiste amateur",
-    "Entomologiste expert",
-    "Maître entomologiste"
+    "Chasseur/se du dimanche",
+    "Chasseur/se confirmé(e)",
+    "Chasseur/se pro"
    ],
    "seuils": [
     500,
@@ -82,7 +92,12 @@
     "type": "compteur",
     "case": 1
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 2,
@@ -90,9 +105,9 @@
    "groupe": "Plongée",
    "pictogramme": "🤿",
    "paliers": [
-    "Plongeur amateur",
-    "Plongeur expert",
-    "Maître plongeur"
+    "Plongeur/se amateur(e)",
+    "Plongeur/se confirmé(e)",
+    "Plongeur/se pro"
    ],
    "seuils": [
     100,
@@ -109,7 +124,12 @@
     "type": "compteur",
     "case": 2
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 3,
@@ -117,9 +137,9 @@
    "groupe": "Encyclopédie des poissons",
    "pictogramme": "🐠",
    "paliers": [
-    "Ami des poissons",
-    "Connaisseur des poissons",
-    "Encyclopédie des poissons"
+    "Ami(e) des poissons",
+    "Frère/Sœur des poissons",
+    "Ichtyologiste"
    ],
    "seuils": [
     36,
@@ -137,7 +157,12 @@
     "categorie": "poissons"
    },
    "verifie": false,
-   "dex": "poissons"
+   "dex": "poissons",
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 4,
@@ -145,9 +170,9 @@
    "groupe": "Encyclopédie des insectes",
    "pictogramme": "🐞",
    "paliers": [
-    "Ami des insectes",
-    "Connaisseur des insectes",
-    "Encyclopédie des insectes"
+    "Ami(e) des insectes",
+    "Frère/Sœur des insectes",
+    "Entomologiste"
    ],
    "seuils": [
     36,
@@ -165,7 +190,12 @@
     "categorie": "insectes"
    },
    "verifie": false,
-   "dex": "insectes"
+   "dex": "insectes",
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 5,
@@ -173,9 +203,9 @@
    "groupe": "Encyclopédie des créatures marines",
    "pictogramme": "🐙",
    "paliers": [
-    "Ami des créatures sous-marines",
-    "Connaisseur des créatures sous-marines",
-    "Encyclopédie des créatures sous-marines"
+    "Ami(e) des créatures sous-marines",
+    "Frère/Sœur des fruits de mer",
+    "Encyclopédie des fruits de mer"
    ],
    "seuils": [
     15,
@@ -193,7 +223,12 @@
     "categorie": "creatures-marines"
    },
    "verifie": false,
-   "dex": "creatures-marines"
+   "dex": "creatures-marines",
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 6,
@@ -201,9 +236,9 @@
    "groupe": "Ballons",
    "pictogramme": "🎈",
    "paliers": [
-    "Chasseur de ballons",
-    "Casseur de ballons",
-    "Tireur d'élite de ballons"
+    "Tête en l'air",
+    "Contrôleur/se aérien(ne)",
+    "Canon anti-aérien"
    ],
    "seuils": [
     30,
@@ -220,7 +255,12 @@
     "type": "compteur",
     "case": 6
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "captures",
+    "captures"
+   ]
   },
   {
    "case": 7,
@@ -228,8 +268,8 @@
    "groupe": "Visites d'autres villes",
    "pictogramme": "🚂",
    "paliers": [
-    "Voyageur de quartier",
-    "Globe-trotter",
+    "Touriste",
+    "Grand(e) voyageur/euse",
     "Voyageur de l'espace"
    ],
    "seuils": [
@@ -247,7 +287,12 @@
     "type": "compteur",
     "case": 7
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "blog"
+   ]
   },
   {
    "case": 8,
@@ -255,8 +300,8 @@
    "groupe": "Visiteurs reçus",
    "pictogramme": "🏠",
    "paliers": [
-    "Bon hôte",
-    "Hôte professionnel",
+    "Fêtard",
+    "Esprit communautaire",
     "Ambassadeur de bonne volonté"
    ],
    "seuils": [
@@ -274,7 +319,12 @@
     "type": "compteur",
     "case": 8
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "blog"
+   ]
   },
   {
    "case": 9,
@@ -282,9 +332,9 @@
    "groupe": "Jardinage",
    "pictogramme": "🌷",
    "paliers": [
-    "Jardinier amateur",
-    "Jardinier du village",
-    "Jardinier artisan"
+    "Jardinier(e) du dimanche",
+    "Jardinier(e) saisonnier(e)",
+    "Jardinier(e) pro"
    ],
    "seuils": [
     100,
@@ -301,7 +351,12 @@
     "type": "compteur",
     "case": 9
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 10,
@@ -309,9 +364,9 @@
    "groupe": "Épargne",
    "pictogramme": "🏦",
    "paliers": [
-    "Économe",
-    "Millionnaire",
-    "Milliardaire"
+    "Porte-monnaie vivant",
+    "Coffre-fort humain",
+    "Banque sur pattes"
    ],
    "seuils": [
     1000000,
@@ -327,7 +382,12 @@
    "progression": {
     "type": "banque"
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 11,
@@ -335,9 +395,9 @@
    "groupe": "Navets",
    "pictogramme": "🥬",
    "paliers": [
-    "Trader de navets amateur",
-    "Trader de navets professionnel",
-    "Trader de navets célèbre"
+    "Épicier(e)",
+    "Grossiste",
+    "Trader"
    ],
    "seuils": [
     500000,
@@ -353,7 +413,12 @@
    "progression": {
     "type": "navets"
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 12,
@@ -361,9 +426,9 @@
    "groupe": "Médailles de l'île",
    "pictogramme": "🏅",
    "paliers": [
-    "Badge en bronze",
-    "Badge en argent",
-    "Badge en or"
+    "Médaillé(e) de bronze",
+    "Médaillé(e) d'argent",
+    "Médaillé(e) d'or"
    ],
    "seuils": [
     300,
@@ -380,7 +445,12 @@
     "type": "compteur",
     "case": 12
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "captures"
+   ]
   },
   {
    "case": 13,
@@ -388,7 +458,7 @@
    "groupe": "StreetPass",
    "pictogramme": "📶",
    "paliers": [
-    "Utilisateur de StreetPass",
+    "Débutant(e) StreetPass",
     "Maître de StreetPass",
     "Expert de StreetPass"
    ],
@@ -407,7 +477,12 @@
     "type": "compteur",
     "case": 13
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "blog",
+    "blog"
+   ]
   },
   {
    "case": 14,
@@ -415,8 +490,8 @@
    "groupe": "Mauvaises herbes",
    "pictogramme": "🌿",
    "paliers": [
-    "Chasseur de mauvaises herbes",
-    "Casseur de mauvaises herbes",
+    "Nettoyeur/se dilettante",
+    "Nettoyeur/se confirmé(e)",
     "Tireur d'élite de mauvaises herbes"
    ],
    "seuils": [
@@ -434,7 +509,12 @@
     "type": "compteur",
     "case": 14
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "blog"
+   ]
   },
   {
    "case": 15,
@@ -442,9 +522,9 @@
    "groupe": "Achats",
    "pictogramme": "🛍️",
    "paliers": [
-    "Acheteur amateur",
-    "Acheteur maniaque",
-    "Acheteur célèbre"
+    "Bon client",
+    "Flambeur/se",
+    "Acheteur/se compulsif/ve"
    ],
    "seuils": [
     500000,
@@ -461,7 +541,12 @@
     "type": "compteur",
     "case": 15
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 16,
@@ -469,9 +554,9 @@
    "groupe": "Lettres",
    "pictogramme": "✉️",
    "paliers": [
-    "Passionné de lettres",
-    "Bon correspondant",
-    "Correspondant incroyable"
+    "Gratte-papier",
+    "Scribe",
+    "Écrivain"
    ],
    "seuils": [
     50,
@@ -488,7 +573,12 @@
     "type": "compteur",
     "case": 16
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 17,
@@ -496,8 +586,8 @@
    "groupe": "Objets refaits",
    "pictogramme": "🔨",
    "paliers": [
-    "Retapeur débutant",
-    "Retapeur expert",
+    "Bricoleur(se) amateur",
+    "Bricoleur(se) confirmé(e)",
     "Maître retapeur"
    ],
    "seuils": [
@@ -515,7 +605,12 @@
     "type": "compteur",
     "case": 17
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "blog"
+   ]
   },
   {
    "case": 18,
@@ -523,8 +618,8 @@
    "groupe": "Catalogue",
    "pictogramme": "📖",
    "paliers": [
-    "Maniaque du catalogue",
-    "Maniaque du catalogue",
+    "Collectionneur/euse passif/ve",
+    "Collectionneur/euse actif/ve",
     "Maniaque du catalogue"
    ],
    "seuils": [
@@ -541,7 +636,12 @@
    "progression": {
     "type": "catalogue"
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "blog"
+   ]
   },
   {
    "case": 19,
@@ -549,7 +649,7 @@
    "groupe": "Concerts de Kéké",
    "pictogramme": "🎸",
    "paliers": [
-    "Fan de Kéké",
+    "Admirateur/trice de Kéké",
     "Régulier de Kéké",
     "Groupie de Kéké"
    ],
@@ -568,7 +668,12 @@
     "type": "compteur",
     "case": 19
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "blog",
+    "wiki"
+   ]
   },
   {
    "case": 20,
@@ -576,9 +681,9 @@
    "groupe": "Académie des Joyeux Décorateurs",
    "pictogramme": "🏡",
    "paliers": [
-    "Maison heureuse",
-    "Maison heureuse",
-    "Maison heureuse"
+    "Décorateur/trice souriant(e)",
+    "Décorateur/trice rigolard(e)",
+    "Décorateur/trice hilare"
    ],
    "seuils": [
     50000,
@@ -594,7 +699,12 @@
    "progression": {
     "type": "hha"
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 21,
@@ -602,9 +712,9 @@
    "groupe": "Temps de jeu",
    "pictogramme": "⏰",
    "paliers": [
-    "Représentant du village",
-    "Villageois célèbre",
-    "Villageois estimé"
+    "Citoyen(ne) actif/ve",
+    "Citoyen(ne) émérite",
+    "Citoyen(ne) d'honneur"
    ],
    "seuils": [
     50,
@@ -620,7 +730,12 @@
    "progression": {
     "type": "temps"
    },
-   "verifie": false
+   "verifie": false,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 22,
@@ -628,9 +743,9 @@
    "groupe": "Services aux habitants",
    "pictogramme": "🤝",
    "paliers": [
-    "Bonne personne",
-    "Personne aimable",
-    "Concierge du village"
+    "Bonne pâte",
+    "Bon(ne) samaritain(e)",
+    "Citoyen(ne) à tout faire"
    ],
    "seuils": [
     50,
@@ -647,7 +762,12 @@
     "type": "compteur",
     "case": 22
    },
-   "verifie": true
+   "verifie": true,
+   "sourcesNoms": [
+    "wiki",
+    "wiki",
+    "wiki"
+   ]
   },
   {
    "case": 23,
@@ -655,7 +775,7 @@
    "groupe": "Rêves",
    "pictogramme": "💤",
    "paliers": [
-    "Rêveur",
+    "Rêveur/se",
     "Grand rêveur",
     "Éternel rêveur"
    ],
@@ -676,7 +796,12 @@
    },
    "verifie": false,
    "obtenable": false,
-   "note": "Plus possible à gagner depuis la fermeture du Nintendo Network (8 avril 2024)."
+   "note": "Plus possible à gagner depuis la fermeture du Nintendo Network (8 avril 2024).",
+   "sourcesNoms": [
+    "wiki",
+    "blog",
+    "blog"
+   ]
   }
  ]
 }

@@ -397,3 +397,17 @@ test('couleursMedaille : aucune, bronze, argent, or', async () => {
   for (const x of c) for (const k of ['fond', 'bord', 'ruban']) assert.match(x[k], /^#[0-9a-f]{6}$/i);
   assert.deepStrictEqual(couleursMedaille(7), couleursMedaille(0), 'niveau inconnu = médaille vide');
 });
+
+test('badges.json : noms FR du wiki Animal Crossing FR, source notée pour chaque palier', () => {
+  const d = lire('data/nl/badges.json');
+  assert.match(d.nomsFr.source, /wiki/i);
+  let wiki = 0;
+  for (const b of d.badges) {
+    assert.equal(b.sourcesNoms.length, 3, `${b.id} : une source par palier`);
+    for (const s of b.sourcesNoms) assert.ok(['wiki', 'captures', 'blog'].includes(s), `${b.id} : source ${s}`);
+    wiki += b.sourcesNoms.filter(s => s === 'wiki').length;
+  }
+  assert.ok(wiki >= 50, `au moins 50 noms du wiki (${wiki})`);
+  const peche = d.badges.find(b => b.id === 'peche');
+  assert.deepStrictEqual(peche.paliers, ['Pêcheur/se amateur(e)', 'Pêcheur/se confirmé(e)', 'Pêcheur/se pro']);
+});
