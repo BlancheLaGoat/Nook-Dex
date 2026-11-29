@@ -5866,14 +5866,12 @@
     "pepite-argent": {
       "nom": "pépite d'argent",
       "type": "materiau",
-      "icone": "cristal gris sur socle",
-      "aVerifier": true
+      "icone": "cristal gris sur socle"
     },
     "pepite-or": {
       "nom": "pépite d'or",
       "type": "materiau",
-      "icone": "cristal doré sur socle",
-      "aVerifier": true
+      "icone": "cristal doré sur socle"
     },
     "medicament": {
       "nom": "médicament",
@@ -5934,8 +5932,7 @@
     "litchi": {
       "nom": "litchi",
       "type": "nourriture",
-      "icone": "grappe de fruits rouges",
-      "aVerifier": true
+      "icone": "grappe de fruits rouges"
     },
     "durian": {
       "nom": "durian",
