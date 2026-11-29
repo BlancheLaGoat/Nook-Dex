@@ -411,3 +411,34 @@ test('badges.json : noms FR du wiki Animal Crossing FR, source notée pour chaqu
   const peche = d.badges.find(b => b.id === 'peche');
   assert.deepStrictEqual(peche.paliers, ['Pêcheur/se amateur(e)', 'Pêcheur/se confirmé(e)', 'Pêcheur/se pro']);
 });
+
+// ---------------------------------------------------------------------------
+// Affichage des cartes : les grands seuils restent lisibles et rien ne dépasse de la carte
+// ---------------------------------------------------------------------------
+test('nombreCourt : grands seuils en k et M, petits nombres en entier', async () => {
+  const { nombreCourt } = await lib('badges.js');
+  const nb = '\u00a0';
+  assert.strictEqual(nombreCourt(500), '500');
+  assert.strictEqual(nombreCourt(5000), (5000).toLocaleString('fr-FR'));
+  assert.strictEqual(nombreCourt(50000), `50${nb}k`);
+  assert.strictEqual(nombreCourt(500000), `500${nb}k`);
+  assert.strictEqual(nombreCourt(1000000), `1${nb}M`);
+  assert.strictEqual(nombreCourt(1500000), `1,5${nb}M`);
+  assert.strictEqual(nombreCourt(10000000), `10${nb}M`);
+  assert.strictEqual(nombreCourt(100000000), `100${nb}M`);
+});
+
+test('cartes des badges : pastilles à la ligne et colonne limitée à la carte (styles.css)', () => {
+  const css = fs.readFileSync(path.join(RACINE, 'src', 'renderer', 'styles.css'), 'utf8');
+  // Contenu de la règle « sel { … } » écrite sur une ligne (sélecteur exact, en début de ligne).
+  const regle = sel => {
+    const ligne = css.split(/\r?\n/).find(l => l.startsWith(`${sel} {`));
+    return ligne ? ligne.slice(sel.length + 2, ligne.lastIndexOf('}')) : '';
+  };
+  assert.match(regle('.badge-paliers'), /flex-wrap:\s*wrap/);
+  assert.match(regle('.badge-carte'), /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(regle('.badge-carte > *'), /min-width:\s*0/);
+  assert.match(regle('.badge-carte > *'), /overflow-wrap:\s*anywhere/);
+  assert.match(regle('.succes-paliers'), /flex-wrap:\s*wrap/);
+  assert.match(regle('.succes-texte'), /min-width:\s*0/);
+});

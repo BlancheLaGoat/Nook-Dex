@@ -572,7 +572,9 @@ input[type="search"] { width: 100%; max-width: 520px; }
 
 
 /* Badges d'Hélium (New Leaf) */
-.badge-carte { display: grid; gap: 6px; }
+/* minmax(0, 1fr) : la colonne ne s'élargit jamais au-delà de la carte, même si une ligne est longue. */
+.badge-carte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.badge-carte > * { min-width: 0; overflow-wrap: anywhere; }
 .badge-carte h3 { margin-bottom: 2px; }
 .badge-carte.a-recuperer { box-shadow: 0 0 0 2px var(--vert) inset; }
 .badge-niveau { font-weight: 600; }
@@ -647,11 +649,15 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .medaille { flex: none; vertical-align: middle; }
 .medaille text { font-family: 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif; }
 .non-officiel { font-size: 10.5px; padding: 0 6px; border-radius: 999px; border: 1px dashed var(--bord); color: var(--texte-doux); cursor: help; white-space: nowrap; }
-.badge-paliers { display: flex; gap: 6px; }
+.badge-paliers { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge-palier { display: flex; align-items: center; gap: 3px; padding: 2px 8px 2px 4px; border: 1px solid var(--bord); border-radius: 999px; background: var(--surface); color: var(--texte-doux); font-size: 11.5px; cursor: pointer; }
 .badge-palier:hover { border-color: var(--vert); }
 .badge-palier.atteint { background: var(--vert-pale); color: var(--texte); border-color: var(--vert); }
 .badge-source { font-size: 11px; opacity: 0.8; }
+.badge-compte { display: flex; align-items: flex-start; gap: 6px; }
+.badge-compte > span:first-child { flex: 1; min-width: 0; }
+/* Marqueur « progression vérifiée » : petite pastille à part, avec son infobulle. */
+.icone-verifiee { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--vert-pale); color: var(--vert); font-size: 10px; cursor: help; }
 .badge-palier { height: 28px; line-height: 1; }
 .badge-carte h3 { gap: 10px; }
 .succes-liste { display: grid; gap: 8px; }

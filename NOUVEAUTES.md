@@ -3,6 +3,14 @@
 Chaque version a sa partie, qui commence par « ## » suivi du numéro de version.
 Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page de la version sur GitHub.
 
+## 1.10.1
+
+### 🔧 Succès : cartes des badges mieux affichées
+- Les cartes **Épargne**, **Navets** et **Achats** ne débordent plus : les pastilles des paliers passent à la ligne si besoin et la description revient à la ligne au lieu d'être coupée, même dans une fenêtre étroite.
+- Les grands seuils sont écrits en court (**500 k**, **1 M**, **100 M**) ; survole une pastille pour voir le nombre complet.
+- Le « — » qui s'affichait sous le nom d'un badge pas encore lu ni coché a disparu.
+- Le ✔ « progression vérifiée sur de vraies sauvegardes » est maintenant une petite pastille à part, avec son explication au survol.
+
 ## 1.10.0
 
 ### 🏝️ New Leaf : Évasion de l'île déserte

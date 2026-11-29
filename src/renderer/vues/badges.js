@@ -4,7 +4,7 @@
 // Les calculs sont dans lib/badges.js ; les médailles sont dessinées par vues/succes.js (aucune image du jeu).
 import { h, vider, ajouterA } from '../lib/dom.js';
 import { etat, donneesCategorie, surChangement, planifierSauvegarde, signaler } from '../lib/etat.js';
-import { etatBadges, texteProgression, normaliserBadges, saisirBadge, cocherPalier, especesCochees, NOMS_NIVEAUX } from '../lib/badges.js';
+import { etatBadges, texteProgression, normaliserBadges, saisirBadge, cocherPalier, especesCochees, nombreCourt, NOMS_NIVEAUX } from '../lib/badges.js';
 import { fenetreImportSauvegarde } from './sauvegarde.js';
 import { medaille, nonOfficiel, enteteSucces } from './succes.js';
 
@@ -84,19 +84,19 @@ export async function afficherBadges(conteneur, jeu, allerVers = null) {
     if (!visibles.length) { conteneur.append(h('p', { class: 'note' }, 'Tous tes badges sont en or. Bravo !')); return; }
     conteneur.append(h('div', { class: 'grille-cartes' }, visibles.map(e => {
       const d = e.def;
-      const nomNiveau = e.niveau ? d.paliers[e.niveau - 1] : (e.lu || choixPage.saisie ? 'aucun badge' : '—');
+      const nomNiveau = e.niveau ? d.paliers[e.niveau - 1] : (e.lu || choixPage.saisie ? 'aucun badge' : null);
       const niveau = e.niveau || 0;
       return h('div', { class: `carte badge-carte${e.aRecuperer ? ' a-recuperer' : ''}` },
         h('h3', {}, medaille(niveau, d.pictogramme, 44, e.niveau == null ? 'niveau inconnu' : NOMS_NIVEAUX[niveau]), d.groupe),
-        h('div', { class: 'badge-niveau' }, nomNiveau, e.niveau ? h('span', { class: 'aide' }, ` (${NOMS_NIVEAUX[e.niveau]})`) : null,
-          e.niveau && !nomsOfficiels ? [' ', nonOfficiel(`Nom français non officiel, d'après le ${((donnees.nomsFr || {}).sourcesNoms || {})[(d.sourcesNoms || [])[e.niveau - 1]] || 'site de fans'}.`)] : null),
+        nomNiveau ? h('div', { class: 'badge-niveau' }, nomNiveau, e.niveau ? h('span', { class: 'aide' }, ` (${NOMS_NIVEAUX[e.niveau]})`) : null,
+          e.niveau && !nomsOfficiels ? [' ', nonOfficiel(`Nom français non officiel, d'après le ${((donnees.nomsFr || {}).sourcesNoms || {})[(d.sourcesNoms || [])[e.niveau - 1]] || 'site de fans'}.`)] : null) : null,
         // Les trois paliers à cocher : cliquer une médaille donne ce niveau (recliquer redescend d'un cran).
         h('div', { class: 'badge-paliers' }, [1, 2, 3].map(r => h('button', {
           class: `badge-palier${niveau >= r ? ' atteint' : ''}`, 'data-cle': `${d.case}-palier-${r}`,
           title: `${d.paliers[r - 1]} (${NOMS_NIVEAUX[r]}) : ${d.seuils[r - 1].toLocaleString('fr-FR')}${d.unite[1] === '%' ? ' %' : ` ${d.unite[1]}`}${niveau === r ? ' — recliquer pour décocher' : ''}`,
           'aria-pressed': niveau >= r ? 'true' : 'false',
           onclick: () => saisir(d.case, { rang: r }),
-        }, medaille(niveau >= r ? r : 0, null, 16), h('span', {}, d.seuils[r - 1].toLocaleString('fr-FR'))))),
+        }, medaille(niveau >= r ? r : 0, null, 16), h('span', {}, nombreCourt(d.seuils[r - 1]))))),
         e.cible && e.connu ? h('div', { class: 'barre' }, h('div', { style: { width: `${Math.min(100, Math.round(e.avance * 100))}%` } })) : null,
         h('div', { class: `badge-progression${e.aRecuperer ? ' urgent' : ''}` }, texteProgression(e), e.depuisDex ? h('span', { class: 'aide' }, " (d'après ton dex)") : null),
         d.dex ? h('div', { class: 'aide' }, `📖 Dans ton dex : ${especesCochees(etat.profil, d.dex)} espèce${especesCochees(etat.profil, d.dex) > 1 ? 's' : ''} cochée${especesCochees(etat.profil, d.dex) > 1 ? 's' : ''} `,
@@ -109,7 +109,9 @@ export async function afficherBadges(conteneur, jeu, allerVers = null) {
               onchange: ev => saisir(d.case, { valeur: ev.target.value }),
             }))) : null,
         e.connu ? h('div', { class: 'aide' }, `${e.valeur.toLocaleString('fr-FR')}${d.unite[1] === '%' ? ' %' : ` ${d.unite[e.valeur > 1 ? 1 : 0]}`} · paliers ${d.seuils.map(s => s.toLocaleString('fr-FR')).join(' / ')}`) : null,
-        h('div', { class: 'aide' }, d.compte, ' ', d.verifie ? h('span', { title: 'Progression vérifiée sur de vraies sauvegardes' }, '✔') : h('span', { class: 'a-verifier' }, 'à vérifier')),
+        h('div', { class: 'aide badge-compte' }, h('span', {}, d.compte), d.verifie
+          ? h('span', { class: 'icone-verifiee', title: 'Progression vérifiée sur de vraies sauvegardes', 'aria-label': 'Progression vérifiée sur de vraies sauvegardes', role: 'img' }, '✔')
+          : h('span', { class: 'a-verifier' }, 'à vérifier')),
         h('div', { class: 'aide badge-source' }, `Seuils : ${d.sourceSeuils}`),
         d.note ? h('div', { class: 'aide' }, `ℹ️ ${d.note}`) : null);
     })));

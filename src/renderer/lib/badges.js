@@ -104,6 +104,13 @@ export function etatBadges(defs, lecture) {
 }
 
 const nombre = n => n.toLocaleString('fr-FR');
+
+// Seuil court pour les pastilles des paliers : 500, 5 000, puis 50 k, 500 k, 1 M, 1,5 M, 100 M (espace insécable).
+export function nombreCourt(n) {
+  if (n < 10000) return nombre(n);
+  const [diviseur, suffixe] = n >= 1e6 ? [1e6, 'M'] : [1e3, 'k'];
+  return `${(n / diviseur).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} ${suffixe}`;
+}
 const unite = (def, n) => def.unite[n > 1 ? 1 : 0];
 
 // Phrase courte sous le badge : « encore 312 poissons pour l'or », « bronze à récupérer auprès d'Hélium »…
