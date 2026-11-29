@@ -164,3 +164,16 @@ export function texteChangementsBadges(c, nouveau) {
   if (saisie) morceaux.push(saisie);
   return morceaux.length ? morceaux.join(', ') : null;
 }
+
+// Médailles à cocher (écran Succès) : cliquer une médaille donne ce niveau ; recliquer celle qui est déjà le niveau
+// atteint redescend d'un cran (pour corriger un clic de trop). Même enregistrement que la saisie à la main.
+export function cocherPalier(lecture, cas, rang, date = new Date()) {
+  const actuel = (normaliserBadges(lecture) || { niveaux: [] }).niveaux[cas] || 0;
+  return saisirBadge(lecture, cas, { niveau: actuel === rang ? rang - 1 : rang }, date);
+}
+
+// Espèces cochées « obtenu » dans le dex du profil, pour une catégorie (poissons, insectes, creatures-marines).
+export function especesCochees(profil, categorie) {
+  const prefixe = `${categorie}:`;
+  return Object.entries((profil && profil.elements) || {}).filter(([k, v]) => k.startsWith(prefixe) && v && v.obtenu).length;
+}

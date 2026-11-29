@@ -54,7 +54,7 @@ async function afficherVue(vue) {
     nettoyerVue = await afficherNook(contenu, jeu);
   } else if (vue.type === 'badges') {
     if (jeu.id !== 'nl') return afficherVue({ type: 'accueil' });
-    nettoyerVue = await afficherBadges(contenu, jeu);
+    nettoyerVue = await afficherBadges(contenu, jeu, id => afficherVue({ type: 'categorie', id }));
   } else if (vue.type === 'evasion-ile') {
     if (jeu.id !== 'nl') return afficherVue({ type: 'accueil' });
     nettoyerVue = await afficherEvasionIle(contenu, jeu);
@@ -127,7 +127,7 @@ function dessinerMenu() {
   if (JEUX_FLEURS.includes(jeu.id)) menu.append(lien(etat.vue.type === 'fleurs', '🌷', 'Fleurs hybrides', null, () => afficherVue({ type: 'fleurs' })));
   if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'nook', '🏪', 'Magasin de Nook et Doigts de fée', null, () => afficherVue({ type: 'nook' })));
   if (JEUX_NAVETS.includes(jeu.id)) menu.append(lien(etat.vue.type === 'navets', '🥬', 'Navets (prix de la semaine)', null, () => afficherVue({ type: 'navets' })));
-  if (jeu.id === 'nl') menu.append(lien(etat.vue.type === 'badges', '🎖️', "Badges d'Hélium", null, () => afficherVue({ type: 'badges' })));
+  if (jeu.id === 'nl') menu.append(lien(etat.vue.type === 'badges', '🏆', 'Succès', null, () => afficherVue({ type: 'badges' })));
   if (jeu.id === 'nl') menu.append(lien(etat.vue.type === 'evasion-ile', '🏝️', "Évasion de l'île déserte", null, () => afficherVue({ type: 'evasion-ile' })));
 }
 

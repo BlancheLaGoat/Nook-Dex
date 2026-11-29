@@ -641,3 +641,16 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .evasion-numero.rouge { color: #ff5a5a; }
 .evasion-numero.gris { color: #b5b5b5; }
 .evasion-numero.violet { color: #c58cff; }
+
+/* ---------- Succès (badges d'Hélium, Miles Nook) ---------- */
+.onglet-succes { padding: 4px 12px; border-radius: 999px; background: var(--vert-pale); color: var(--texte); font-weight: 650; font-size: 14px; }
+.medaille { flex: none; vertical-align: middle; }
+.medaille text { font-family: 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif; }
+.non-officiel { font-size: 10.5px; padding: 0 6px; border-radius: 999px; border: 1px dashed var(--bord); color: var(--texte-doux); cursor: help; white-space: nowrap; }
+.badge-paliers { display: flex; gap: 6px; }
+.badge-palier { display: flex; align-items: center; gap: 3px; padding: 2px 8px 2px 4px; border: 1px solid var(--bord); border-radius: 999px; background: var(--surface); color: var(--texte-doux); font-size: 11.5px; cursor: pointer; }
+.badge-palier:hover { border-color: var(--vert); }
+.badge-palier.atteint { background: var(--vert-pale); color: var(--texte); border-color: var(--vert); }
+.badge-source { font-size: 11px; opacity: 0.8; }
+.badge-palier { height: 28px; line-height: 1; }
+.badge-carte h3 { gap: 10px; }

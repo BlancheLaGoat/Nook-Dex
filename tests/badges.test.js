@@ -351,3 +351,49 @@ test("import par-dessus une saisie à la main : « remplace ta saisie », pas de
   const pareil = { ...lu, manuel: true };
   assert.strictEqual(texteChangementsBadges(changementsBadges(DEFS, pareil, lu), lu), 'remplace ce que tu as saisi à la main');
 });
+
+// ---------------------------------------------------------------------------
+// Écran « Succès » (1.10.0) : médailles dessinées, paliers à cocher, lien avec le dex
+// ---------------------------------------------------------------------------
+test('badges.json : un pictogramme et la source des seuils sur chaque badge, noms FR non officiels', () => {
+  const d = lire('data/nl/badges.json');
+  assert.equal(d.nomsFr.officiels, false, 'les noms français viennent d\'un blog');
+  assert.ok(d.nomsFr.source && d.nomsFr.corriger, 'source des noms et comment les corriger');
+  const pictos = new Set();
+  for (const b of d.badges) {
+    assert.ok(typeof b.pictogramme === 'string' && b.pictogramme.length > 0, `${b.id} : pictogramme`);
+    pictos.add(b.pictogramme);
+    assert.match(b.sourceSeuils, /Nookipedia/, `${b.id} : source des seuils`);
+  }
+  assert.equal(pictos.size, 24, 'un pictogramme différent par catégorie');
+  const dex = Object.fromEntries(d.badges.filter(b => b.dex).map(b => [b.id, b.dex]));
+  assert.deepStrictEqual(dex, { 'encyclopedie-poissons': 'poissons', 'encyclopedie-insectes': 'insectes', 'encyclopedie-mer': 'creatures-marines' });
+});
+
+test('cocherPalier : cliquer une médaille donne ce niveau, recliquer la médaille atteinte redescend d\'un cran', async () => {
+  const { cocherPalier, normaliserBadges } = await lib('badges.js');
+  const date = new Date(2026, 10, 29);
+  const l1 = cocherPalier(null, 5, 2, date);                 // argent sur le badge 5, sans lecture
+  assert.equal(normaliserBadges(l1).niveaux[5], 2);
+  assert.equal(l1.manuel, true);
+  assert.equal(cocherPalier(l1, 5, 2, date).niveaux[5], 1);  // recliquer l'argent → bronze
+  assert.equal(cocherPalier(l1, 5, 3, date).niveaux[5], 3);  // or
+  assert.equal(cocherPalier(cocherPalier(null, 0, 1, date), 0, 1, date).niveaux[0], 0); // bronze → aucun
+});
+
+test('especesCochees : espèces marquées « obtenu » dans le dex du profil', async () => {
+  const { especesCochees } = await lib('badges.js');
+  const profil = { elements: { 'poissons:bar': { obtenu: true }, 'poissons:carpe': { obtenu: true }, 'poissons:x': { musee: true }, 'insectes:a': { obtenu: true }, 'evasion-ile:beginner_01': { obtenu: true } } };
+  assert.equal(especesCochees(profil, 'poissons'), 2);
+  assert.equal(especesCochees(profil, 'insectes'), 1);
+  assert.equal(especesCochees(profil, 'creatures-marines'), 0);
+  assert.equal(especesCochees(null, 'poissons'), 0);
+});
+
+test('couleursMedaille : aucune, bronze, argent, or', async () => {
+  const { couleursMedaille } = await lib('medailles.js');
+  const c = [0, 1, 2, 3].map(couleursMedaille);
+  assert.equal(new Set(c.map(x => x.fond)).size, 4, 'quatre teintes');
+  for (const x of c) for (const k of ['fond', 'bord', 'ruban']) assert.match(x[k], /^#[0-9a-f]{6}$/i);
+  assert.deepStrictEqual(couleursMedaille(7), couleursMedaille(0), 'niveau inconnu = médaille vide');
+});

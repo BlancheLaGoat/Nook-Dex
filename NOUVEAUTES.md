@@ -16,6 +16,13 @@ Un nouvel écran **Évasion de l'île déserte** dans les profils New Leaf, pour
 - Coche **Île terminée** pour suivre tes progrès. C'est enregistré dans ton profil et ça passe dans la synchro entre le PC et le téléphone.
 - Cartes recréées par Coldeggman, d'après le Welcome amiibo Complete Guidebook (guide officiel japonais), utilisées avec son autorisation.
 
+### 🏆 Nouvel écran Succès
+Les badges d'Hélium deviennent l'onglet **Badges d'Hélium** du nouvel écran **Succès** des profils New Leaf.
+- Chaque badge a sa **médaille dessinée par Nook Dex** (bronze, argent, or) avec un pictogramme : 🎣 pêche, 🦋 insectes, 🎈 ballons…
+- **Coche tes médailles d'un clic**, comme sur ta carte de résident. Recliquer la médaille atteinte la décoche. Plus besoin d'ouvrir la saisie pour ça : « Entrer mes compteurs » ne sert plus qu'aux compteurs.
+- Les trois **encyclopédies** (poissons, insectes, créatures marines) utilisent les espèces cochées dans ton dex quand la sauvegarde ne donne pas le compteur, avec un bouton pour ouvrir la catégorie.
+- Chaque badge indique d'où viennent ses seuils (Nookipedia). Les noms français, qui viennent d'un site de fans, portent une petite mention **non officiel**.
+
 ## 1.9.0
 
 ### 🎖️ New Leaf : les badges d'Hélium (à vérifier)
