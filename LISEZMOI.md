@@ -102,6 +102,13 @@ Les fichiers téléchargés sont gardés dans `sources/` (non envoyé sur GitHub
 - Rareté de New Horizons : paramètres du jeu extraits par Ninji (version 1.4.0), via les tableurs
   « ACNH Fish / Bug / Sea Creatures Spawns » d'asteriation ([acnh.isomorphicbox.com](https://acnh.isomorphicbox.com/)).
 
+- Succès : seuils des badges d'Hélium (New Leaf) de [Nookipedia](https://nookipedia.com/wiki/Badge) (CC BY-SA 4.0),
+  noms français des badges d'un blog de fans (non officiels, à corriger dans `data/nl/badges.json`).
+  Miles Nook (New Horizons) : onglet Achievements du [tableur ACNH](https://tinyurl.com/acnh-sheet), recoupé avec
+  [Nookipedia](https://nookipedia.com/wiki/Nook_Miles) (CC BY-SA 4.0), ajouts de la 3.0 confirmés par
+  [nookmiles.carrd.co](https://nookmiles.carrd.co/), noms français de [millenium.org](https://www.millenium.org/guide/361449.html).
+  `npm run donnees:miles-nook` fabrique `data/nh/miles-nook.json`. Les médailles sont dessinées par l'appli (aucune image du jeu).
+
 - Évasion de l'île déserte (New Leaf, Welcome amiibo) : cartes recréées par **Coldeggman**, d'après le
   *Welcome amiibo Complete Guidebook* (guide officiel japonais) — utilisées avec son autorisation.
   Les 30 images sont dans `src/renderer/images/evasion-ile/`, gardées telles quelles.

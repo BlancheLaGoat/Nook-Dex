@@ -654,3 +654,15 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .badge-source { font-size: 11px; opacity: 0.8; }
 .badge-palier { height: 28px; line-height: 1; }
 .badge-carte h3 { gap: 10px; }
+.succes-liste { display: grid; gap: 8px; }
+.succes-ligne { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border: 1px solid var(--bord); border-radius: var(--rayon); background: var(--surface); }
+.succes-ligne.termine { box-shadow: 0 0 0 2px var(--vert) inset; }
+.succes-texte { display: grid; gap: 5px; min-width: 0; flex: 1; }
+.succes-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+.succes-paliers { display: flex; flex-wrap: wrap; gap: 6px; }
+.succes-compteur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.succes-compteur input { width: 110px; }
+.succes-compteur .barre { flex: 1; min-width: 120px; max-width: 260px; }
+.succes-titres { margin: 4px 0 10px; }
+.succes-titres summary { cursor: pointer; font-weight: 650; }
+.succes-compteur input { padding: 4px 8px; border-radius: var(--rayon-petit); border: 1px solid var(--bord); background: var(--surface); color: var(--texte); }

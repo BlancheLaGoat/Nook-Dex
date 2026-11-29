@@ -1,0 +1,3909 @@
+{
+ "_description": "Succès Miles Nook de New Horizons (sans les tâches Miles Nook+). Fabriqué par scripts/miles-nook.js : ne pas modifier à la main, sauf pour corriger un nom français (puis le reporter dans le script).",
+ "sources": [
+  {
+   "nom": "ACNH Data Spreadsheet, onglet Achievements (paliers, Miles, titres, version, identifiants internes)",
+   "url": "https://tinyurl.com/acnh-sheet",
+   "licence": "données communautaires, pas de licence indiquée"
+  },
+  {
+   "nom": "Nookipedia, Nook Miles (recoupement des paliers et des Miles)",
+   "url": "https://nookipedia.com/wiki/Nook_Miles",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "nom": "millenium.org, liste des succès Miles Nook (noms français)",
+   "url": "https://www.millenium.org/guide/361449.html",
+   "licence": "contenu du site (noms officiels du jeu)"
+  },
+  {
+   "nom": "nookmiles.carrd.co (ajouts de la 3.0)",
+   "url": "https://nookmiles.carrd.co/",
+   "licence": "site de fans"
+  }
+ ],
+ "categories": {
+  "Event": {
+   "nom": "Grandes étapes",
+   "pictogramme": "🎉"
+  },
+  "Fish": {
+   "nom": "Pêche",
+   "pictogramme": "🎣"
+  },
+  "Insect": {
+   "nom": "Insectes",
+   "pictogramme": "🦋"
+  },
+  "Seafood": {
+   "nom": "Plongée",
+   "pictogramme": "🤿"
+  },
+  "DIY": {
+   "nom": "Bricolage",
+   "pictogramme": "🔨"
+  },
+  "Cooking": {
+   "nom": "Cuisine",
+   "pictogramme": "🍳"
+  },
+  "HHA": {
+   "nom": "Outils, roches et fossiles",
+   "pictogramme": "⛏️"
+  },
+  "Plant": {
+   "nom": "Plantes",
+   "pictogramme": "🌷"
+  },
+  "Vegetable": {
+   "nom": "Potager",
+   "pictogramme": "🥕"
+  },
+  "Communication": {
+   "nom": "Habitants et visiteurs",
+   "pictogramme": "💬"
+  },
+  "Smartphone": {
+   "nom": "NookPhone",
+   "pictogramme": "📱"
+  },
+  "Money": {
+   "nom": "Clochettes",
+   "pictogramme": "💰"
+  },
+  "Negative": {
+   "nom": "Mésaventures",
+   "pictogramme": "😵"
+  },
+  "LandMaking": {
+   "nom": "Île et décors",
+   "pictogramme": "🏝️"
+  },
+  "Hotel": {
+   "nom": "Hôtel",
+   "pictogramme": "🏨"
+  },
+  "MyDesign": {
+   "nom": "Motifs et tenues",
+   "pictogramme": "🎨"
+  }
+ },
+ "succes": [
+  {
+   "id": "ImmigratetoIsland",
+   "numero": 1,
+   "nomEn": "(island name) Miles!",
+   "nomFr": "Miles de Bienvenue",
+   "condition": "Unlock the Nook Mileage program",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Nook Inc.'s",
+      "Patron"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchFish",
+   "numero": 2,
+   "nomEn": "Angling for Perfection!",
+   "nomFr": "Pêcheur sachant pêcher",
+   "condition": "Collect a specified number of fish",
+   "categorie": "Fish",
+   "pictogramme": "🎣",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Accomplished",
+      "Lad",
+      "Lass"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 500,
+     "titres": [
+      "Competent",
+      "Fishing Fan"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 1000,
+     "titres": [
+      "Moderate",
+      "Beach Bum"
+     ]
+    },
+    {
+     "objectif": 2000,
+     "miles": 2000,
+     "titres": [
+      "Fierce",
+      "Fisher"
+     ]
+    },
+    {
+     "objectif": 5000,
+     "miles": 3000,
+     "titres": [
+      "Battle-Tested",
+      "Catch of the Day"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillFishList",
+   "numero": 3,
+   "nomEn": "Island Ichthyologist",
+   "nomFr": "Ichtyologue insulaire",
+   "condition": "Collect a specified number of unique fish",
+   "categorie": "Fish",
+   "pictogramme": "🎣",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Small-Fry",
+      "Pesca Pro"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Energetic",
+      "Angler"
+     ]
+    },
+    {
+     "objectif": 40,
+     "miles": 1000,
+     "titres": [
+      "Pond-Raised",
+      "Tropical Fish"
+     ]
+    },
+    {
+     "objectif": 60,
+     "miles": 2000,
+     "titres": [
+      "Hooked",
+      "Reaction"
+     ]
+    },
+    {
+     "objectif": 80,
+     "miles": 3000,
+     "titres": [
+      "Pole-Fishing",
+      "Expert"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GreetAllVillager",
+   "numero": 4,
+   "nomEn": "Island Togetherness",
+   "nomFr": "Dis Bonjour !",
+   "condition": "Talk to each one of your villagers every day",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Unhindered",
+      "Wallflower"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Unabashedly",
+      "Shy Kid"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Respected",
+      "One"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 2000,
+     "titres": [
+      "Ludicrously Popular",
+      "\"It\" Guy",
+      "\"It\" Girl"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 3000,
+     "titres": [
+      "Natural",
+      "Heart Stealer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchInsect",
+   "numero": 5,
+   "nomEn": "You've Got the Bug",
+   "nomFr": "Pas bêbête !",
+   "condition": "Collect a specified number of bugs",
+   "categorie": "Insect",
+   "pictogramme": "🦋",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Freshly Delivered",
+      "Egg"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 500,
+     "titres": [
+      "Weak",
+      "Grub"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 1000,
+     "titres": [
+      "Emerging",
+      "Pupa"
+     ]
+    },
+    {
+     "objectif": 2000,
+     "miles": 2000,
+     "titres": [
+      "Soaring",
+      "Butterfly"
+     ]
+    },
+    {
+     "objectif": 5000,
+     "miles": 3000,
+     "titres": [
+      "Complete",
+      "Metamorphosis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillInsectList",
+   "numero": 6,
+   "nomEn": "Bugs Don't Bug Me",
+   "nomFr": "Tout ce qui grouille",
+   "condition": "Collect a specified number of unique bugs",
+   "categorie": "Insect",
+   "pictogramme": "🦋",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Hobby-Level",
+      "Bug Fan"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Night-Owl",
+      "Insect"
+     ]
+    },
+    {
+     "objectif": 40,
+     "miles": 1000,
+     "titres": [
+      "Defiant",
+      "Ant"
+     ]
+    },
+    {
+     "objectif": 60,
+     "miles": 2000,
+     "titres": [
+      "Polymorphing",
+      "Creature"
+     ]
+    },
+    {
+     "objectif": 80,
+     "miles": 3000,
+     "titres": [
+      "Scarce",
+      "Critter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillRecipeList",
+   "numero": 7,
+   "nomEn": "Have a Nice DIY!",
+   "nomFr": "Bricollection",
+   "condition": "Collect a specified number of DIY recipes",
+   "categorie": "DIY",
+   "pictogramme": "🔨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Trivia",
+      "Representative"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Savvy",
+      "Intellectual"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 1000,
+     "titres": [
+      "Understated",
+      "Authority"
+     ]
+    },
+    {
+     "objectif": 150,
+     "miles": 2000,
+     "titres": [
+      "Knowledge-Thirsty",
+      "Sidekick"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Clever",
+      "Father",
+      "Mother"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchSeafood",
+   "numero": 8,
+   "nomEn": "Deep Dive",
+   "nomFr": "Le fin du fin des fonds",
+   "condition": "Collect a specified number of sea creatures",
+   "categorie": "Seafood",
+   "pictogramme": "🤿",
+   "version": "1.3.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Midsummer",
+      "Swimmer"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Bodyboardin'",
+      "Beachcomber"
+     ]
+    },
+    {
+     "objectif": 250,
+     "miles": 1000,
+     "titres": [
+      "Aquatic",
+      "Jetsam"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 2000,
+     "titres": [
+      "Splashy",
+      "Winner"
+     ]
+    },
+    {
+     "objectif": 2500,
+     "miles": 3000,
+     "titres": [
+      "Deep-Sea",
+      "Monster"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillSeafoodList",
+   "numero": 9,
+   "nomEn": "Underwater Understudy",
+   "nomFr": "La bosse de l'abysse",
+   "condition": "Collect a specified number of unique sea creatures",
+   "categorie": "Seafood",
+   "pictogramme": "🤿",
+   "version": "1.3.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Cerulean",
+      "Diver"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Fresh",
+      "Ingredient"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Surfing",
+      "Pa",
+      "Ma"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 2000,
+     "titres": [
+      "Waterlogged",
+      "Seaweed"
+     ]
+    },
+    {
+     "objectif": 40,
+     "miles": 3000,
+     "titres": [
+      "Seaside",
+      "Darling",
+      "Honey"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DIYTool",
+   "numero": 10,
+   "nomEn": "DIY Tools",
+   "nomFr": "Bricolage d'outillage",
+   "condition": "Craft a specified number of tools",
+   "categorie": "DIY",
+   "pictogramme": "🔨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Creative",
+      "Enthusiast"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Crafty",
+      "Club Member"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 1000,
+     "titres": [
+      "Hip",
+      "Virtuoso"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 2000,
+     "titres": [
+      "Bona Fide",
+      "Technician"
+     ]
+    },
+    {
+     "objectif": 3000,
+     "miles": 3000,
+     "titres": [
+      "Relentless",
+      "Meister"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DIYFurniture",
+   "numero": 11,
+   "nomEn": "DIY Furniture",
+   "nomFr": "Bricolage de meubles",
+   "condition": "Craft a specified number of DIY furniture",
+   "categorie": "DIY",
+   "pictogramme": "🔨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Handmade",
+      "Resident"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Emergent",
+      "Artisan"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 1000,
+     "titres": [
+      "Picky",
+      "Crafter"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 2000,
+     "titres": [
+      "Humbly Begun",
+      "Master",
+      "Matriarch"
+     ]
+    },
+    {
+     "objectif": 3000,
+     "miles": 3000,
+     "titres": [
+      "Destructive-Creative",
+      "King",
+      "Queen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RemakeFurniture",
+   "numero": 12,
+   "nomEn": "Furniture Freshener",
+   "nomFr": "Déco perso",
+   "condition": "Customize a specified number of furniture or tools using the workbench",
+   "categorie": "DIY",
+   "pictogramme": "🔨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Unique",
+      "Eccentric"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Change-It-Up",
+      "Challenger"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Detail-Oriented",
+      "Engineer"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Mold-Breaking",
+      "Modder"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Remodeling",
+      "Inspiration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "StrikeWood",
+   "numero": 13,
+   "nomEn": "Rough-hewn",
+   "nomFr": "Bûcherons bûcheur",
+   "condition": "Chop a specified number of wood from trees",
+   "categorie": "DIY",
+   "pictogramme": "🔨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 20,
+     "miles": 300,
+     "titres": [
+      "Specific",
+      "Producer"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 500,
+     "titres": [
+      "Aggressive",
+      "Problem Solver"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 1000,
+     "titres": [
+      "Sharp",
+      "Guard"
+     ]
+    },
+    {
+     "objectif": 2000,
+     "miles": 2000,
+     "titres": [
+      "Pointy",
+      "Tack"
+     ]
+    },
+    {
+     "objectif": 5000,
+     "miles": 3000,
+     "titres": [
+      "Productive",
+      "Superhero"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillCookingList",
+   "numero": 14,
+   "nomEn": "Writing a Cookbook?",
+   "nomFr": "Les recettes du bonheur",
+   "condition": "Learn a specified number of cooking DIY recipes",
+   "categorie": "Cooking",
+   "pictogramme": "🍳",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Ever-Improving",
+      "Test Chef"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 1000,
+     "titres": [
+      "Skilled",
+      "Cook"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 2000,
+     "titres": [
+      "Homestyle",
+      "Chef"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CookFood",
+   "numero": 15,
+   "nomEn": "Mmm-Mmm-Miles!",
+   "nomFr": "Délices de miles",
+   "condition": "Cook a specified number of foods",
+   "categorie": "Cooking",
+   "pictogramme": "🍳",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Scorching",
+      "Gourmet"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 500,
+     "titres": [
+      "Sugary",
+      "Sweets"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 1000,
+     "titres": [
+      "Spicy",
+      "Head Chef"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 2000,
+     "titres": [
+      "Gourmet",
+      "Epicure"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 3000,
+     "titres": [
+      "Culinary",
+      "Glutton"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BreakTool",
+   "numero": 16,
+   "nomEn": "Trashed Tools",
+   "nomFr": "La casse ça paye",
+   "condition": "Break a specified number of tools",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Rascally",
+      "Clown"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Overboard",
+      "Crusher"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Rowdy",
+      "Punk"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Rough-And-Tumble",
+      "Meanie"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Chaotic",
+      "Ruiner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "StrikeRock8Times",
+   "numero": 17,
+   "nomEn": "Rock-Splitting Champ",
+   "nomFr": "Des cailloux à la pelle",
+   "condition": "Hit a rock with your shovel and obtain all 8 materials from that rock",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Sports-Minded",
+      "Muscle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DigFossil",
+   "numero": 18,
+   "nomEn": "Bona Fide Bone Finder!",
+   "nomFr": "Fossiles, vrais miles",
+   "condition": "Dig up your first fossil",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Discovered",
+      "Fossil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JudgeFossil",
+   "numero": 19,
+   "nomEn": "Fossil Assessment",
+   "nomFr": "Expertise de Fossiles",
+   "condition": "Have Blathers assess a specified number of fossils",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Anonymous",
+      "Something Or Other"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 500,
+     "titres": [
+      "Ancient",
+      "Truth"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 1000,
+     "titres": [
+      "History-Loving",
+      "Researcher"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 2000,
+     "titres": [
+      "Evolving",
+      "Scatterbrain"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 3000,
+     "titres": [
+      "Historic",
+      "Discovery"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DigGyroid",
+   "numero": 20,
+   "nomEn": "Nice to Meet You, Gyroid!",
+   "nomFr": "Oh, un gyroïde !",
+   "condition": "Dig up your first gyroid",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Rain-Soaked",
+      "Gyroid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillGyroidList",
+   "numero": 21,
+   "nomEn": "Gyroid Getter",
+   "nomFr": "À la chasse aux gyroïdes",
+   "condition": "Touch specified number of unique gyroids",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Distinctive",
+      "Curator"
+     ]
+    },
+    {
+     "objectif": 15,
+     "miles": 500,
+     "titres": [
+      "Whimsical",
+      "Statue"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Novel",
+      "Symbol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SellWeed",
+   "numero": 22,
+   "nomEn": "Greedy Weeder",
+   "nomFr": "Adieu la mauvaise herbe",
+   "condition": "Sell a specified number of weeds",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 50,
+     "miles": 300,
+     "titres": [
+      "Messy",
+      "Lawn Clippings"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 500,
+     "titres": [
+      "Omnivorous",
+      "Custodian"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 1000,
+     "titres": [
+      "Herbivorous",
+      "Sorter"
+     ]
+    },
+    {
+     "objectif": 2000,
+     "miles": 2000,
+     "titres": [
+      "Vigorous",
+      "Sprout"
+     ]
+    },
+    {
+     "objectif": 3000,
+     "miles": 3000,
+     "titres": [
+      "Wild",
+      "Beast"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PlantFlowerSeed",
+   "numero": 23,
+   "nomEn": "Flower Power",
+   "nomFr": "Flower Power",
+   "condition": "Plant a specified number of flower seeds (digging up and replanting existing flowers does not count)",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Greenhouse",
+      "Flower"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Thorny",
+      "Rose"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 1000,
+     "titres": [
+      "Heavenly",
+      "Rejuvenator"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 2000,
+     "titres": [
+      "Sweet-Smelling",
+      "Blossom"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 3000,
+     "titres": [
+      "Gorgeous",
+      "Groom",
+      "Bride"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WaterPlant",
+   "numero": 24,
+   "nomEn": "Flower Tender",
+   "nomFr": "L'arroseur arrosé",
+   "condition": "Water a specified number of flowers",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Refined",
+      "Caretaker"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Detailed",
+      "Keeper"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 1000,
+     "titres": [
+      "Careful",
+      "Gardener"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 2000,
+     "titres": [
+      "Caretaking",
+      "Ringleader"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 3000,
+     "titres": [
+      "Flower-Loving",
+      "Boss"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PlantTreeSeedling",
+   "numero": 25,
+   "nomEn": "Tomorrow's Trees Today",
+   "nomFr": "Forestation",
+   "condition": "Plant a specified number of trees (planting fruits or replanting existing trees does not count)",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Outdoorsy",
+      "Defender"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Organic",
+      "Dietitian"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 1000,
+     "titres": [
+      "Hay-Feverish",
+      "Sneezer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SellFruit",
+   "numero": 26,
+   "nomEn": "Pick of the Bunch",
+   "nomFr": "Corne d'abondance",
+   "condition": "Sell a specified number of fruits",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 20,
+     "miles": 300,
+     "titres": [
+      "Inexperienced",
+      "Observationist"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 500,
+     "titres": [
+      "Precocious",
+      "Bounty"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 1000,
+     "titres": [
+      "Seasonal",
+      "Tree"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 2000,
+     "titres": [
+      "Mature",
+      "Kind"
+     ]
+    },
+    {
+     "objectif": 3000,
+     "miles": 3000,
+     "titres": [
+      "Rotten",
+      "Scent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PlantFruit",
+   "numero": 27,
+   "nomEn": "Fruit Roots",
+   "nomFr": "Fruits pour tous les goûts",
+   "condition": "Plant each type of fruit (cherry, orange, pear, peach, apple, and coconut)",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 0,
+     "miles": 100,
+     "titres": [
+      "Twin's",
+      "Other Half"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 200,
+     "titres": [
+      "Total",
+      "Freshman"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 300,
+     "titres": [
+      "Unpearable",
+      "Pear"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 500,
+     "titres": [
+      "Plucky",
+      "Star"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 700,
+     "titres": [
+      "Crisp",
+      "Mr. Popular",
+      "Ms. Popular"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 1000,
+     "titres": [
+      "Tropically Grown",
+      "Coconut"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PlantBushSeedling",
+   "numero": 28,
+   "nomEn": "Shrubbery Hubbubbery",
+   "nomFr": "La passion des pousses",
+   "condition": "Plant a specified number of shrubs (replanting existing shrubs does not count)",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.2.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Verdant",
+      "Wonder"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 500,
+     "titres": [
+      "Unrestrained",
+      "Sentinel"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Surprising",
+      "Snake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PlantVegetableSeedling",
+   "numero": 29,
+   "nomEn": "Sprout Out Loud",
+   "nomFr": "Retour à la terre",
+   "condition": "Plant a specified number of produce sprouts (replanting existing sprouts does not count)",
+   "categorie": "Vegetable",
+   "pictogramme": "🥕",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Field-Fresh",
+      "Fertilizer"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Locally Sourced",
+      "Soil"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Sustainable",
+      "Start"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Hardworking",
+      "Days"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Green-Thumbed",
+      "Success"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HarvestVegetable",
+   "numero": 30,
+   "nomEn": "Executive Producer",
+   "nomFr": "Frais les légumes",
+   "condition": "Harvest a specified number of produce",
+   "categorie": "Vegetable",
+   "pictogramme": "🥕",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Farming",
+      "Greenhorn"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Crop-Tending",
+      "Crops"
+     ]
+    },
+    {
+     "objectif": 150,
+     "miles": 1000,
+     "titres": [
+      "Vibrant",
+      "Baby"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 2000,
+     "titres": [
+      "Nurturing",
+      "Young'un"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 3000,
+     "titres": [
+      "Thriving",
+      "Populace"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SellShell",
+   "numero": 31,
+   "nomEn": "Go Ahead. Be Shellfish!",
+   "nomFr": "Les Fruits de la mer",
+   "condition": "Sell a specified number of seashells",
+   "categorie": "Fish",
+   "pictogramme": "🎣",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Shell-Grabbing",
+      "Shell Fan"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Seashore",
+      "Seashell Seller"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 1000,
+     "titres": [
+      "Shifty",
+      "Shellector"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 2000,
+     "titres": [
+      "Over-Shelled",
+      "Shell Master"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 3000,
+     "titres": [
+      "Shellfish",
+      "Shellaborator",
+      "Shellarina"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DigShell",
+   "numero": 32,
+   "nomEn": "Clam and Collected",
+   "nomFr": "Pêche à la palourde",
+   "condition": "Dig up a specified number of clams",
+   "categorie": "Fish",
+   "pictogramme": "🎣",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Tidal",
+      "Season"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Ready",
+      "Coast Dweller"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Buried",
+      "Genius"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Rare",
+      "Prodigy"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Water's Edge",
+      "Mermaid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchTrash",
+   "numero": 33,
+   "nomEn": "Trash Fishin'",
+   "nomFr": "Déchets pêchés",
+   "condition": "Fish a specified number of trash (cans, tires, or boots)",
+   "categorie": "Fish",
+   "pictogramme": "🎣",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 3,
+     "miles": 300,
+     "titres": [
+      "Untossable",
+      "Trash"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Eco-Friendly",
+      "Ecologist"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Waterway",
+      "Cleaner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchFishContinuously",
+   "numero": 34,
+   "nomEn": "Cast Master",
+   "nomFr": "Maître-pêcheur",
+   "condition": "Fish a specified number of fish in a single streak without any getting away",
+   "categorie": "Fish",
+   "pictogramme": "🎣",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Mistakenly Caught",
+      "Fish"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Bait-Snatching",
+      "Frenzy"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 1000,
+     "titres": [
+      "Wave-Tossed",
+      "Life-Form"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ExtendMyHome",
+   "numero": 35,
+   "nomEn": "Dream House",
+   "nomFr": "Maison de rêve",
+   "condition": "Expand your home a specified number of times",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "One-Room",
+      "Loner"
+     ]
+    },
+    {
+     "objectif": 2,
+     "miles": 1000,
+     "titres": [
+      "Single-Occupant",
+      "Beginner"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 2000,
+     "titres": [
+      "Homey",
+      "Sentiment"
+     ]
+    },
+    {
+     "objectif": 6,
+     "miles": 3000,
+     "titres": [
+      "Second-Floor",
+      "Landlord"
+     ]
+    },
+    {
+     "objectif": 7,
+     "miles": 5000,
+     "titres": [
+      "Basement",
+      "Backbone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GetSRankonHHA",
+   "numero": 36,
+   "nomEn": "Decorated Decorator",
+   "nomFr": "Décorateur décoré",
+   "condition": "Get an S ranking from the Happy Home Academy",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 1000,
+     "titres": [
+      "Happy",
+      "Overachiever"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PlaceFurnitureMyHouse",
+   "numero": 37,
+   "nomEn": "Hoard Reward",
+   "nomFr": "De l'art de meubler",
+   "condition": "Place a specified number of furniture in your house",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Interior",
+      "Sort"
+     ]
+    },
+    {
+     "objectif": 15,
+     "miles": 1000,
+     "titres": [
+      "Tentative",
+      "Remodeler"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 2000,
+     "titres": [
+      "Comparative",
+      "Sundries Fan"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 3000,
+     "titres": [
+      "Assumed",
+      "Appliance Fan"
+     ]
+    },
+    {
+     "objectif": 150,
+     "miles": 5000,
+     "titres": [
+      "Abounding",
+      "Interior-Design Fan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HouseStorageItem",
+   "numero": 38,
+   "nomEn": "Good Things in Store!",
+   "nomFr": "Un peu d'ordre",
+   "condition": "Store a specified number of items in your house storage",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 20,
+     "miles": 300,
+     "titres": [
+      "Overstuffed",
+      "Stylist"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Partially Obscured",
+      "Talent"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "At-Capacity",
+      "Manager"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Self-Possessed",
+      "Coordinator"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 5000,
+     "titres": [
+      "Invulnerable",
+      "Life Hacker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ReformMyHome",
+   "numero": 39,
+   "nomEn": "Remarkable Remodeler",
+   "nomFr": "Déco à la chaîne",
+   "condition": "Remodel your home's exterior a specified number of times",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Home",
+      "Transformer"
+     ]
+    },
+    {
+     "objectif": 3,
+     "miles": 1000,
+     "titres": [
+      "Dreamy",
+      "Dreamer"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 2000,
+     "titres": [
+      "Quintessential",
+      "Space"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AchieveVillagersQuest",
+   "numero": 40,
+   "nomEn": "Smile Isle",
+   "nomFr": "Aider son prochain",
+   "condition": "Fulfill a specified number of requests from residents (such as returning lost items)",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Kindly",
+      "Standard"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Reliable",
+      "Ally"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Generous",
+      "Supervisor"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Exalted",
+      "Savior"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 3000,
+     "titres": [
+      "Foolhardy",
+      "Hero",
+      "Heroine"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillReactionList",
+   "numero": 41,
+   "nomEn": "Reaction Ruler",
+   "nomFr": "La tactique des mimiques",
+   "condition": "Learn a specified number of reactions",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Overacting",
+      "Neophyte"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Apprentice",
+      "Dancer"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Dad-Joking",
+      "Semiprofessional"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 2000,
+     "titres": [
+      "Solo",
+      "Comedian"
+     ]
+    },
+    {
+     "objectif": 42,
+     "miles": 3000,
+     "titres": [
+      "Super-Popular",
+      "Mega Star"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TakePicture",
+   "numero": 42,
+   "nomEn": "Island Shutterbug",
+   "nomFr": "Y'a pas photo",
+   "condition": "Awarded the first time you take a photo using the camera app on the NookPhone (screenshot button does not count, must use the app)",
+   "categorie": "Smartphone",
+   "pictogramme": "📱",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Photogenic",
+      "Photographer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UpdatePassport",
+   "numero": 43,
+   "nomEn": "Edit Credit",
+   "nomFr": "Passeport en ordre",
+   "condition": "Awarded the first time you edit your passport.",
+   "categorie": "Smartphone",
+   "pictogramme": "📱",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Future",
+      "Traveler"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BootPhoneBeginner",
+   "numero": 44,
+   "nomEn": "NookPhone Life",
+   "nomFr": "Accro à l'écran",
+   "nomFrNonOfficiel": true,
+   "condition": "Awarded after the 10th time you open your NookPhone",
+   "categorie": "Smartphone",
+   "pictogramme": "📱",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Smartphone",
+      "Savant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BootPhone",
+   "numero": 45,
+   "nomEn": "That's One Smart Phone",
+   "nomFr": "Profane du Nookphone",
+   "nomFrNonOfficiel": true,
+   "condition": "Awarded after the 1000th time you open your NookPhone",
+   "categorie": "Smartphone",
+   "pictogramme": "📱",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1000,
+     "miles": 1000,
+     "titres": [
+      "Digital-Age",
+      "Child"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BuyItemCatalog",
+   "numero": 46,
+   "nomEn": "Shop to It",
+   "nomFr": "Amples emplettes",
+   "condition": "Number of times you've ordered from the Nook Shopping catalog",
+   "categorie": "Smartphone",
+   "pictogramme": "📱",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Internet",
+      "Surfer"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Connected",
+      "Reviewer"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Widely Accepted",
+      "Connector"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Disconnected",
+      "Worrywart"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Always-On",
+      "Bigwig"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FillCatalog",
+   "numero": 47,
+   "nomEn": "Growing Collection",
+   "nomFr": "Collectionnite",
+   "condition": "Number of unique furniture pieces you've added to your catalog",
+   "categorie": "Smartphone",
+   "pictogramme": "📱",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 100,
+     "miles": 300,
+     "titres": [
+      "Casual",
+      "Materialist"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 500,
+     "titres": [
+      "Curious",
+      "Force"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 1000,
+     "titres": [
+      "Greedy",
+      "Collector"
+     ]
+    },
+    {
+     "objectif": 400,
+     "miles": 2000,
+     "titres": [
+      "Materialistic",
+      "Avatar"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 3000,
+     "titres": [
+      "Legendary",
+      "Walking Dictionary"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AchieveAppQuest",
+   "numero": 48,
+   "nomEn": "Nook Miles for Miles!",
+   "nomFr": "Chaîne de Miles",
+   "condition": "Number of Nook Miles+ goals you've completed",
+   "categorie": "Smartphone",
+   "pictogramme": "📱",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "So-Called",
+      "Ground Traveler"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Novice",
+      "Rookie"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 1000,
+     "titres": [
+      "Wide-Ranging",
+      "Hobbyist"
+     ]
+    },
+    {
+     "objectif": 1000,
+     "miles": 2000,
+     "titres": [
+      "Perfectionist",
+      "Go-Getter"
+     ]
+    },
+    {
+     "objectif": 3000,
+     "miles": 3000,
+     "titres": [
+      "Year-Round",
+      "Dynamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BuyItemRcm",
+   "numero": 49,
+   "nomEn": "First-Time Buyer",
+   "nomFr": "L'achat qui rapporte",
+   "condition": "Awarded the first time you purchase an item from a shop",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Full-Fledged",
+      "Consumer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SellItemRcm",
+   "numero": 50,
+   "nomEn": "Seller of Unwanted Stuff",
+   "nomFr": "Seconde main",
+   "condition": "Awarded the first time you sell an item to a shop",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Down-And-Out",
+      "Eventuality"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PayImmigrationCost",
+   "numero": 51,
+   "nomEn": "Moving Fees Paid!",
+   "nomFr": "Prêt payé !",
+   "condition": "Awarded when you pay off your initial loan using Nook Miles",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Autonomous",
+      "Life"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HowmuchBuyItem",
+   "numero": 52,
+   "nomEn": "Bell Ringer",
+   "nomFr": "Perce-oseille",
+   "condition": "Number of total bells you've spent in shops",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5000,
+     "miles": 300,
+     "titres": [
+      "Invested",
+      "Shopaholic"
+     ]
+    },
+    {
+     "objectif": 50000,
+     "miles": 500,
+     "titres": [
+      "Thrifty",
+      "Family Member"
+     ]
+    },
+    {
+     "objectif": 500000,
+     "miles": 1000,
+     "titres": [
+      "Covetous",
+      "Personality"
+     ]
+    },
+    {
+     "objectif": 2000000,
+     "miles": 2000,
+     "titres": [
+      "Wasteful",
+      "Celebrity"
+     ]
+    },
+    {
+     "objectif": 5000000,
+     "miles": 3000,
+     "titres": [
+      "Name-Dropping",
+      "VIP"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BuyKabu",
+   "numero": 53,
+   "nomEn": "Miles for Stalkholders",
+   "nomFr": "Capitalisme vert",
+   "condition": "Awarded the first time you purchase turnips",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Weekend",
+      "Stalkholder"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HowmuchSellKabu",
+   "numero": 54,
+   "nomEn": "Cornering the Stalk Market",
+   "nomFr": "Clochettisation des navets",
+   "condition": "Number of total bells you've profited from selling turnips",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1000,
+     "miles": 300,
+     "titres": [
+      "Status-Minded",
+      "Speculator"
+     ]
+    },
+    {
+     "objectif": 10000,
+     "miles": 500,
+     "titres": [
+      "Avaricious",
+      "Moneybags"
+     ]
+    },
+    {
+     "objectif": 100000,
+     "miles": 1000,
+     "titres": [
+      "Upstart",
+      "Trader"
+     ]
+    },
+    {
+     "objectif": 1000000,
+     "miles": 2000,
+     "titres": [
+      "Worldwide",
+      "Bellionaire"
+     ]
+    },
+    {
+     "objectif": 10000000,
+     "miles": 3000,
+     "titres": [
+      "Shadowy",
+      "Fixer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RepayLoan",
+   "numero": 55,
+   "nomEn": "No More Loan Payments!",
+   "nomFr": "Crédit c'est fini !",
+   "condition": "Awarded after paying off your first house loan with bells",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 1000,
+     "titres": [
+      "Responsible",
+      "Bill Payer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PostMessageBoard",
+   "numero": 56,
+   "nomEn": "Bulletin-Board Benefit",
+   "nomFr": "Avantages de l'affichage",
+   "condition": "Awarded the first time you post a message on your town bulletin board",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Rumormongering",
+      "Influencer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SendLetter",
+   "numero": 57,
+   "nomEn": "Popular Pen Pal",
+   "nomFr": "L'amitié n'attend pas",
+   "condition": "Number of letters you've sent",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Art-School",
+      "Boy",
+      "Girl"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Science-y",
+      "Student"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Liberal-Arts",
+      "Poet"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Subculture",
+      "Denizen"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 3000,
+     "titres": [
+      "Deadline",
+      "Writer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchNomi",
+   "numero": 58,
+   "nomEn": "Flea Flicker",
+   "nomFr": "Attrape-puces",
+   "condition": "Number of times you've caught fleas off a villager",
+   "categorie": "Insect",
+   "pictogramme": "🦋",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Tidy",
+      "Wild Child"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 500,
+     "titres": [
+      "Highly Aware",
+      "Neatnik"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 1000,
+     "titres": [
+      "Fastidious",
+      "Character"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchSeminonukegara",
+   "numero": 59,
+   "nomEn": "Cicada Memories",
+   "nomFr": "Souvenirs et mues",
+   "condition": "Awarded the first time you catch a cicada shell",
+   "categorie": "Insect",
+   "pictogramme": "🦋",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 1000,
+     "titres": [
+      "Shell-Less",
+      "Being"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CatchBeeContinuously",
+   "numero": 60,
+   "nomEn": "Netting Better!",
+   "nomFr": "Les belles guêpes !",
+   "condition": "Awarded the first time you catch five wasps in a row without running away or getting stung",
+   "categorie": "Insect",
+   "pictogramme": "🦋",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 1000,
+     "titres": [
+      "Accurate",
+      "Deadeye"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MakePitfall",
+   "numero": 61,
+   "nomEn": "Pit-y Party",
+   "nomFr": "Je pense, donc je puits",
+   "condition": "Awarded the first time you bury a pitfall seed",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Wild-Child",
+      "Troublemaker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BeStungbyWasp",
+   "numero": 62,
+   "nomEn": "Taking the Sting Out",
+   "nomFr": "Des miles dard-dard",
+   "condition": "Awarded the first time you get stung by a wasp",
+   "categorie": "Negative",
+   "pictogramme": "😵",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Teary-Eyed",
+      "Crybaby"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BeStungbyPoisonousInsect",
+   "numero": 63,
+   "nomEn": "Faint of Heart",
+   "nomFr": "Évanoui ? Oui, oui !",
+   "condition": "Awarded the first time you get knocked out by a Scorpion or Tarantula",
+   "categorie": "Negative",
+   "pictogramme": "😵",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Risen",
+      "Phoenix"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FallintoPitfall",
+   "numero": 64,
+   "nomEn": "Overcoming Pitfalls",
+   "nomFr": "Au fond du trou",
+   "condition": "Awarded the first time you fall into a pitfall hole",
+   "categorie": "Negative",
+   "pictogramme": "😵",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Trapped",
+      "Reckless One"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DonateFake",
+   "numero": 65,
+   "nomEn": "Faked Out!",
+   "nomFr": "Faussaire de famille",
+   "condition": "Donated a fake piece of art",
+   "categorie": "Negative",
+   "pictogramme": "😵",
+   "version": "1.2.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Plausible",
+      "Fake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DropPresentinWater",
+   "numero": 66,
+   "nomEn": "Lost Treasure",
+   "nomFr": "Trésor englouti",
+   "condition": "Awarded the first time a balloon present you shot lands in a body of water",
+   "categorie": "Negative",
+   "pictogramme": "😵",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Catchable",
+      "Klutz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShootDownBalloon",
+   "numero": 67,
+   "nomEn": "It's Raining Treasure!",
+   "nomFr": "Cadeaux du ciel",
+   "condition": "Number of balloons you've shot down with a slingshot",
+   "categorie": "LandMaking",
+   "pictogramme": "🏝️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Easy-Breezy",
+      "Slingshot Ace"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Atmospheric",
+      "Floaty Thing"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Restless",
+      "Hunter"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Flying",
+      "Paradise"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 3000,
+     "titres": [
+      "Elusive",
+      "Vagabond"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BuildFence",
+   "numero": 68,
+   "nomEn": "Fun with Fences",
+   "nomFr": "L'allure de la clôture",
+   "condition": "Awarded the first time you place a fence",
+   "categorie": "LandMaking",
+   "pictogramme": "🏝️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Efficient",
+      "Partitioner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MakePerfectSnowball",
+   "numero": 69,
+   "nomEn": "Snowmaestro",
+   "nomFr": "Artiste en neige",
+   "condition": "Number of perfect snow-people you've built",
+   "categorie": "LandMaking",
+   "pictogramme": "🏝️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Cold-Sensitive",
+      "Sprite"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Snow",
+      "Angel"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Cool",
+      "Imp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PrayShootingStar",
+   "numero": 70,
+   "nomEn": "Wishes Come True",
+   "nomFr": "Vœux pas pieux",
+   "condition": "Number of shooting stars you've wished on",
+   "categorie": "LandMaking",
+   "pictogramme": "🏝️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Late-Night",
+      "Meteorite"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 1000,
+     "titres": [
+      "Wishful",
+      "Legend"
+     ]
+    },
+    {
+     "objectif": 200,
+     "miles": 2000,
+     "titres": [
+      "Overnight",
+      "Superstar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PutFurnitureOutside",
+   "numero": 71,
+   "nomEn": "Exterior Decorator",
+   "nomFr": "Terre meuble",
+   "condition": "Awarded the first time you place some furniture outside",
+   "categorie": "LandMaking",
+   "pictogramme": "🏝️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 10,
+     "miles": 300,
+     "titres": [
+      "Outdoor-Loving",
+      "Decorating Fiend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ChangeSymbol",
+   "numero": 72,
+   "nomEn": "(island name) Icons",
+   "nomFr": "(Nom de ville) dans l'âme",
+   "condition": "Awarded for changing your island flag and town tune for the first time.",
+   "categorie": "LandMaking",
+   "pictogramme": "🏝️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 0,
+     "miles": 500,
+     "titres": [
+      "Flapping",
+      "Flag Waver"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 500,
+     "titres": [
+      "Humming",
+      "Musician"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ModifyIsland",
+   "numero": 73,
+   "nomEn": "Island Designer",
+   "nomFr": "Remod'île",
+   "condition": "Awarded the first time you use the Island Designer app to place a path, add/remove water, and build/destroy a cliff",
+   "categorie": "LandMaking",
+   "pictogramme": "🏝️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 0,
+     "miles": 500,
+     "titres": [
+      "Trailblazing",
+      "Runner"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 1000,
+     "titres": [
+      "Swept-Away",
+      "Pioneer"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 1000,
+     "titres": [
+      "Cliffhanging",
+      "Creator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HelpGst",
+   "numero": 74,
+   "nomEn": "Wispy Island Secrets",
+   "nomFr": "Follement secret",
+   "condition": "Number of times you've helped Wisp find the parts of his spirit",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Cowardly",
+      "Ghost"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Supernatural",
+      "Soul"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Soulful",
+      "Soul Mate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HelpGul",
+   "numero": 75,
+   "nomEn": "Gulliver's Travails",
+   "nomFr": "Au secours du naufragé",
+   "condition": "Number of times you've helped Gulliver fix his communicator",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Flightless",
+      "Fowl"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Perennial",
+      "Lost One"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Off-Season",
+      "Migratory Bird"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GotoTotakekeShow",
+   "numero": 76,
+   "nomEn": "K.K. Mania",
+   "nomFr": "GG, Kéké !",
+   "condition": "Number of K.K. shows you've attended",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Fickle",
+      "Music-Lover"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Covert",
+      "Supporter"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 1000,
+     "titres": [
+      "Regular",
+      "Fan"
+     ]
+    },
+    {
+     "objectif": 60,
+     "miles": 2000,
+     "titres": [
+      "The Definition of",
+      "Pop Star"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 3000,
+     "titres": [
+      "Longtime",
+      "Follower"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BuyatTsunekichiShop",
+   "numero": 77,
+   "nomEn": "True Patron of the Arts",
+   "nomFr": "L'art en partage",
+   "nomFrNonOfficiel": true,
+   "condition": "Number of times you've purchased art that turned out to be real",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.2.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Shady",
+      "Seller"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Discerning",
+      "Aficionado"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Bold",
+      "Artistic Statement"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GiveScallopsToSeo",
+   "numero": 78,
+   "nomEn": "You Otter Know",
+   "nomFr": "Paie ton pétoncle",
+   "condition": "Number of times you've given scallops to Pascal",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.3.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Kind",
+      "Cynic"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Hungry",
+      "Philosopher"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Oceanic",
+      "Existentialist"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VisitKappeiTour",
+   "numero": 79,
+   "nomEn": "Set Sail for Adventure",
+   "nomFr": "Larguez les amarres",
+   "condition": "Number of times you've gone on a Kapp'n tour",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 3,
+     "miles": 300,
+     "titres": [
+      "Sun-Kissed",
+      "Boater"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Household",
+      "Provider"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Voyaging",
+      "Explorer"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 2000,
+     "titres": [
+      "Family-Minded",
+      "Parent"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 3000,
+     "titres": [
+      "Impressive",
+      "Family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DrinkCoffee",
+   "numero": 80,
+   "nomEn": "Come Home to the Roost",
+   "nomFr": "Un café et ça repart",
+   "condition": "Number of days you've gotten coffee from Brewster",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Aromatic",
+      "Beans"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Caffeinated",
+      "Regular"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Fragrant",
+      "Break"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 2000,
+     "titres": [
+      "Rich",
+      "Blend"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 3000,
+     "titres": [
+      "Acidic",
+      "Barista"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JoinRadioGymnastics",
+   "numero": 81,
+   "nomEn": "Stretch to Refresh!",
+   "nomFr": "1, 2, 3, on se bouge !",
+   "condition": "Number of days you've participated in group stretching",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "2.0.0",
+   "paliers": [
+    {
+     "objectif": 3,
+     "miles": 300,
+     "titres": [
+      "Peppy",
+      "Kids"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Athletic",
+      "Fitness Fan"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Sporty",
+      "Athlete"
+     ]
+    },
+    {
+     "objectif": 30,
+     "miles": 2000,
+     "titres": [
+      "Peak-Performing",
+      "Bodybuilder"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 3000,
+     "titres": [
+      "Stoic",
+      "Health Nut"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CoordinateHotelRoom",
+   "numero": 82,
+   "nomEn": "Decorate a Hotel Room",
+   "nomFr": null,
+   "condition": "",
+   "categorie": "Hotel",
+   "pictogramme": "🏨",
+   "version": "3.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Chill",
+      "Organizer"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 1000,
+     "titres": [
+      "Forward-Thinking",
+      "Interior Designer"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 2000,
+     "titres": [
+      "Cutting-Edge",
+      "Visionary"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GuideNoRoomNPC",
+   "numero": 83,
+   "nomEn": "Take Tourists to the Hotel",
+   "nomFr": null,
+   "condition": "",
+   "categorie": "Hotel",
+   "pictogramme": "🏨",
+   "version": "3.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Sincere",
+      "Guide"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 1000,
+     "titres": [
+      "Caring",
+      "Navigator"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 2000,
+     "titres": [
+      "Charming",
+      "Concierge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DIYTrade",
+   "numero": 84,
+   "nomEn": "DIY Goods Wanted!",
+   "nomFr": null,
+   "condition": "",
+   "categorie": "Hotel",
+   "pictogramme": "🏨",
+   "version": "3.0.0",
+   "paliers": [
+    {
+     "objectif": 5,
+     "miles": 300,
+     "titres": [
+      "Incoming",
+      "DIY Fanatic"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 500,
+     "titres": [
+      "Returning",
+      "Craftsperson"
+     ]
+    },
+    {
+     "objectif": 150,
+     "miles": 1000,
+     "titres": [
+      "Pensive",
+      "DIY Creator"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 2000,
+     "titres": [
+      "Upbeat",
+      "Go-Getter",
+      "Overseer"
+     ]
+    },
+    {
+     "objectif": 500,
+     "miles": 3000,
+     "titres": [
+      "Smooth-Sailing",
+      "Artificer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BeFriendwithVillager",
+   "numero": 85,
+   "nomEn": "True Friends",
+   "nomFr": "Amitié florissante",
+   "nomFrNonOfficiel": true,
+   "condition": "Number of villagers you've become good friends with",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Soothing",
+      "Pal"
+     ]
+    },
+    {
+     "objectif": 2,
+     "miles": 500,
+     "titres": [
+      "Friendly",
+      "Buddy"
+     ]
+    },
+    {
+     "objectif": 3,
+     "miles": 1000,
+     "titres": [
+      "Friendship",
+      "Seeker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CelebrateVillagersBithday",
+   "numero": 86,
+   "nomEn": "Birthday Celebration",
+   "nomFr": "Fête d'anniversaire",
+   "condition": "Number of villager birthdays you've attended",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Untamed",
+      "Party Animal"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 500,
+     "titres": [
+      "Growing",
+      "Youth"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 1000,
+     "titres": [
+      "Grown",
+      "Adult"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ReachMyBirthday",
+   "numero": 87,
+   "nomEn": "Happy Birthday!",
+   "nomFr": "Joyeux anniversaire !",
+   "condition": "Awarded the first time you play on your character's birthday",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 2000,
+     "titres": [
+      "Celebratory",
+      "Birthday Boy",
+      "Birthday Girl"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AttendFishingConvention",
+   "numero": 88,
+   "nomEn": "Fishing Tourney!",
+   "nomFr": "Tournoi de pêche !",
+   "condition": "Awarded the first time you attend a fishing tourney in each season",
+   "categorie": "Fish",
+   "pictogramme": "🎣",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 0,
+     "miles": 300,
+     "titres": [
+      "Spring-Born",
+      "Free Spirit"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 500,
+     "titres": [
+      "Summer-Born",
+      "Chiller"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 1000,
+     "titres": [
+      "Fall-Born",
+      "Free-Wheeler"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 2000,
+     "titres": [
+      "Winter-Born",
+      "Overheater"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AttendInsectConvention",
+   "numero": 89,
+   "nomEn": "Bug-Off!",
+   "nomFr": "Insectosafari",
+   "condition": "Awarded the first time you attend a bug-off tourney in each season",
+   "categorie": "Insect",
+   "pictogramme": "🦋",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 0,
+     "miles": 300,
+     "titres": [
+      "Adolescent",
+      "Youngster"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 500,
+     "titres": [
+      "Rebellious",
+      "Rebel"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 1000,
+     "titres": [
+      "Solitary",
+      "Lone Wolf"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 2000,
+     "titres": [
+      "Standoffish",
+      "Individual"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AttendCountdownParty",
+   "numero": 90,
+   "nomEn": "Countdown Celebration",
+   "nomFr": "Nouvel an, nouveaux miles",
+   "condition": "Awarded for attending the new year holiday event",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 1000,
+     "titres": [
+      "Countdown",
+      "Merrymaker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UseCloset",
+   "numero": 91,
+   "nomEn": "Making a Change",
+   "nomFr": "Armoir à mode",
+   "condition": "Awarded the first time you use a wardrobe to change your character's outfit",
+   "categorie": "MyDesign",
+   "pictogramme": "🎨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Trendy",
+      "Model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UseMydesign",
+   "numero": 92,
+   "nomEn": "First Custom Design!",
+   "nomFr": "Changement de décor",
+   "condition": "Awarded the first time you use the Custom Design app to edit or create a design",
+   "categorie": "MyDesign",
+   "pictogramme": "🎨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 500,
+     "titres": [
+      "Aspiring",
+      "Artist"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UseMydesignPRO",
+   "numero": 93,
+   "nomEn": "Custom Design Pro!",
+   "nomFr": "Pro des motifs",
+   "condition": "Awarded the first time you use the Custom Design pro app to edit or create a design",
+   "categorie": "MyDesign",
+   "pictogramme": "🎨",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Pro",
+      "Designer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DigBell",
+   "numero": 94,
+   "nomEn": "Paydirt!",
+   "nomFr": "Six pièces sous terre",
+   "condition": "Awarded the first time you dig up bells from a shining spot",
+   "categorie": "Money",
+   "pictogramme": "💰",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Lucky",
+      "Type"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FallFurnitureLeaf",
+   "numero": 95,
+   "nomEn": "Shady Shakedown",
+   "nomFr": "Mobilier perché",
+   "condition": "Number of furniture pieces you've found from shaking trees",
+   "categorie": "Plant",
+   "pictogramme": "🌷",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Carefree",
+      "Figure"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 1000,
+     "titres": [
+      "Jovial",
+      "Brute"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 2000,
+     "titres": [
+      "Spirited",
+      "Gifted One"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 3000,
+     "titres": [
+      "Factual",
+      "Outlaw"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 5000,
+     "titres": [
+      "Inspirational",
+      "Statement"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CollectGoldTool",
+   "numero": 96,
+   "nomEn": "Golden Milestone",
+   "nomFr": "Des outils en or",
+   "condition": "Awarded for each unique golden tool you've equipped (shovel, net, fishing rod, watering can, axe, and slingshot)",
+   "categorie": "HHA",
+   "pictogramme": "⛏️",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 0,
+     "miles": 300,
+     "titres": [
+      "Shining",
+      "Jewel"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 500,
+     "titres": [
+      "Top-Notch",
+      "Luminary"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 1000,
+     "titres": [
+      "Ultimate",
+      "Miracle"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 2000,
+     "titres": [
+      "Royal",
+      "Prince",
+      "Princess"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 3000,
+     "titres": [
+      "Glittering",
+      "Emperor",
+      "Empress"
+     ]
+    },
+    {
+     "objectif": 0,
+     "miles": 5000,
+     "titres": [
+      "Radiant",
+      "Supreme Being"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VisitAnotherIsland",
+   "numero": 97,
+   "nomEn": "Island and Yourland",
+   "nomFr": "Le bonjour aux voisins",
+   "condition": "Number of times you've visited another player's island (does not count mystery islands using Nook Miles Tickets)",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Traveling",
+      "Person"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 500,
+     "titres": [
+      "Occasional",
+      "Tourist"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 1000,
+     "titres": [
+      "Global",
+      "Wanderer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "InviteFriend",
+   "numero": 98,
+   "nomEn": "Host the Most",
+   "nomFr": "Promouvoir son île",
+   "condition": "Number of other players that have visited your island",
+   "categorie": "Communication",
+   "pictogramme": "💬",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 1,
+     "miles": 300,
+     "titres": [
+      "Hospitable",
+      "Friend"
+     ]
+    },
+    {
+     "objectif": 5,
+     "miles": 500,
+     "titres": [
+      "Lonely",
+      "Chum"
+     ]
+    },
+    {
+     "objectif": 10,
+     "miles": 1000,
+     "titres": [
+      "Well-Known",
+      "Partier"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DayPlayed",
+   "numero": 99,
+   "nomEn": "Active Island Resident",
+   "nomFr": "Labeur quotidien",
+   "condition": "Number of total unique days you've played the game",
+   "categorie": "Event",
+   "pictogramme": "🎉",
+   "version": "1.0.0",
+   "paliers": [
+    {
+     "objectif": 3,
+     "miles": 300,
+     "titres": [
+      "Self-Paced",
+      "Chill Soul"
+     ]
+    },
+    {
+     "objectif": 20,
+     "miles": 500,
+     "titres": [
+      "Active",
+      "Specialist"
+     ]
+    },
+    {
+     "objectif": 50,
+     "miles": 1000,
+     "titres": [
+      "Sleepless",
+      "Adventurer"
+     ]
+    },
+    {
+     "objectif": 100,
+     "miles": 2000,
+     "titres": [
+      "Nicknamed",
+      "Gamer"
+     ]
+    },
+    {
+     "objectif": 300,
+     "miles": 3000,
+     "titres": [
+      "Ready-Made",
+      "MVP"
+     ]
+    }
+   ]
+  }
+ ]
+}
