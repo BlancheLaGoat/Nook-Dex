@@ -6,9 +6,8 @@
 //
 // Recoupé avec Nookipedia (page Nook Miles) : mêmes paliers et mêmes Miles, sauf « Writing a Cookbook? » où Nookipedia
 // donne 20 au premier palier ; le tableur (10) est confirmé par les notes de la mise à jour 2.0.
-// Noms français : millenium.org (liste des succès Miles Nook, déc. 2024, avant la 3.0). Quatre correspondances sont
-// déduites (marquées non officielles) ; les trois succès de la 3.0 n'ont pas encore de nom français (nom anglais affiché).
-// Titres de passeport : en anglais pour l'instant (aucune source française trouvée).
+// Noms, objectifs, descriptions et titres de passeport français : wiki Animal Crossing Fandom FR (CC BY-SA), voir plus bas.
+// Titres anglais gardés à côté (affichés quand le wiki n'a pas le titre français).
 // Conditions : traduites en français par Nook Dex (« conditionFr »), l'anglais du tableur est gardé (« condition »).
 //
 // Lancer avec : npm run donnees:miles-nook
@@ -28,8 +27,14 @@ const CATEGORIES = {
   Hotel: ['Hôtel', '🏨'], MyDesign: ['Motifs et tenues', '🎨'],
 };
 
-// Noms français (millenium.org/guide/361449.html), par numéro du tableur. « ? » devant = correspondance déduite.
-const NOMS_FR = {1:'Miles de Bienvenue',2:'Pêcheur sachant pêcher',3:'Ichtyologue insulaire',4:'Dis Bonjour !',5:'Pas bêbête !',6:'Tout ce qui grouille',7:'Bricollection',8:'Le fin du fin des fonds',9:"La bosse de l'abysse",10:"Bricolage d'outillage",11:'Bricolage de meubles',12:'Déco perso',13:'Bûcherons bûcheur',14:'Les recettes du bonheur',15:'Délices de miles',16:'La casse ça paye',17:'Des cailloux à la pelle',18:'Fossiles, vrais miles',19:'Expertise de Fossiles',20:'Oh, un gyroïde !',21:'À la chasse aux gyroïdes',22:'Adieu la mauvaise herbe',23:'Flower Power',24:"L'arroseur arrosé",25:'Forestation',26:"Corne d'abondance",27:'Fruits pour tous les goûts',28:'La passion des pousses',29:'Retour à la terre',30:'Frais les légumes',31:'Les Fruits de la mer',32:'Pêche à la palourde',33:'Déchets pêchés',34:'Maître-pêcheur',35:'Maison de rêve',36:'Décorateur décoré',37:"De l'art de meubler",38:"Un peu d'ordre",39:'Déco à la chaîne',40:'Aider son prochain',41:'La tactique des mimiques',42:"Y'a pas photo",43:'Passeport en ordre',44:"?Accro à l'écran",45:'?Profane du Nookphone',46:'Amples emplettes',47:'Collectionnite',48:'Chaîne de Miles',49:"L'achat qui rapporte",50:'Seconde main',51:'Prêt payé !',52:'Perce-oseille',53:'Capitalisme vert',54:'Clochettisation des navets',55:"Crédit c'est fini !",56:"Avantages de l'affichage",57:"L'amitié n'attend pas",58:'Attrape-puces',59:'Souvenirs et mues',60:'Les belles guêpes !',61:'Je pense, donc je puits',62:'Des miles dard-dard',63:'Évanoui ? Oui, oui !',64:'Au fond du trou',65:'Faussaire de famille',66:'Trésor englouti',67:'Cadeaux du ciel',68:"L'allure de la clôture",69:'Artiste en neige',70:'Vœux pas pieux',71:'Terre meuble',72:"(Nom de ville) dans l'âme",73:"Remod'île",74:'Follement secret',75:'Au secours du naufragé',76:'GG, Kéké !',77:"?L'art en partage",78:'Paie ton pétoncle',79:'Larguez les amarres',80:'Un café et ça repart',81:'1, 2, 3, on se bouge !',85:'?Amitié florissante',86:"Fête d'anniversaire",87:'Joyeux anniversaire !',88:'Tournoi de pêche !',89:'Insectosafari',90:'Nouvel an, nouveaux miles',91:'Armoir à mode',92:'Changement de décor',93:'Pro des motifs',94:'Six pièces sous terre',95:'Mobilier perché',96:'Des outils en or',97:'Le bonjour aux voisins',98:'Promouvoir son île',99:'Labeur quotidien'};
+// Données françaises : scripts/miles-nook-fr.tsv, export de la page « Miles Nook » du wiki Animal Crossing Fandom FR
+// (animalcrossing.fandom.com/fr/wiki/Miles_Nook, CC BY-SA) : nom, objectif, description (texte de Tom Nook), et pour
+// chaque palier « nombre|miles|titre primaire|titre secondaire ». « ? » = vide sur le wiki (titre anglais affiché).
+// Les descriptions de « Retour à la terre » et « Les fruits de la mer », inversées sur le wiki, y sont déjà corrigées.
+// Chaque ligne est rattachée à un succès par ses paliers et ses Miles (scripts/lib/associer-miles.js), pas par son nom ;
+// en cas de chiffres différents, le tableur fait foi (écarts affichés ci-dessous au lancement).
+const { lireFandom, associer } = require('./lib/associer-miles');
+const FANDOM = lireFandom(fs.readFileSync(path.join(__dirname, 'miles-nook-fr.tsv'), 'utf8'));
 
 // Conditions en français, par numéro du tableur : traduites par Nook Dex à partir de la colonne « Achievement Criteria »
 // (et de Nookipedia pour les trois succès de la 3.0, sans condition dans le tableur). Les nombres de chaque palier
@@ -143,11 +148,9 @@ const entier = (v, quoi) => { const n = Number(String(v).replace(/[\s,]/g, ''));
 const achievements = JSON.parse(fs.readFileSync(SOURCE, 'utf8')).Achievements;
 if (!Array.isArray(achievements) || !achievements.length) throw new Error("Onglet « Achievements » introuvable dans " + SOURCE);
 
-const succes = achievements.map(x => {
+// 1) Les succès, paliers et Miles du tableur (ils font foi).
+const tableur = achievements.map(x => {
   const nb = entier(x['Num of Tiers'], x.Name);
-  const cat = CATEGORIES[x['Internal Category']];
-  if (!cat) throw new Error(`Catégorie inconnue : ${x['Internal Category']} (${x.Name})`);
-  const fr = NOMS_FR[x['#']] || null;
   const paliers = [];
   for (let i = 1; i <= nb; i++) {
     paliers.push({
@@ -156,18 +159,43 @@ const succes = achievements.map(x => {
       titres: [...mots(x[`Tier ${i} Modifier`]), ...mots(x[`Tier ${i} Noun`])],
     });
   }
+  return { x, numero: x['#'], nomEn: x.Name, paliers };
+});
+
+// 2) Les lignes du wiki, rattachées par leurs paliers et leurs Miles.
+const asso = associer(FANDOM.rangs, tableur);
+if (asso.nonAssocies.length || asso.sansLigne.length) {
+  throw new Error(`Wiki : lignes non associées ${asso.nonAssocies.map(r => `${r.ligne} ${r.nom}`).join(', ') || 'aucune'} ; `
+    + `succès sans ligne ${asso.sansLigne.map(s => s.nomEn).join(', ') || 'aucun'}`);
+}
+
+// 3) Les succès complets.
+const succes = tableur.map(({ x, numero, paliers }) => {
+  const cat = CATEGORIES[x['Internal Category']];
+  if (!cat) throw new Error(`Catégorie inconnue : ${x['Internal Category']} (${x.Name})`);
+  const fr = asso.paires.get(numero);
   return {
     id: x['Internal Name'],
-    numero: x['#'],
+    numero,
     nomEn: x.Name,
-    nomFr: fr ? fr.replace(/^\?/, '') : null,
-    ...(fr && fr.startsWith('?') ? { nomFrNonOfficiel: true } : {}),
-    conditionFr: CONDITIONS_FR[x['#']] || (() => { throw new Error(`${x.Name} : condition en français manquante`); })(),
+    nomFr: fr.nom,
+    ...(fr.objectif ? { objectifFr: fr.objectif } : {}),
+    ...(fr.description ? { descriptionFr: fr.description } : {}),
+    conditionFr: CONDITIONS_FR[numero] || (() => { throw new Error(`${x.Name} : condition en français manquante`); })(),
     condition: x['Achievement Criteria'] || '',
     categorie: x['Internal Category'],
     pictogramme: cat[1],
     version: x['Version Added'],
-    paliers,
+    paliers: paliers.map((p, i) => {
+      const w = fr.paliers[i];
+      // Titre français affiché seulement si le wiki donne les deux parties ; sinon (« ? ») le titre anglais reste.
+      return {
+        ...p,
+        ...(w.primaire ? { titrePrimaireFr: w.primaire } : {}),
+        ...(w.secondaire ? { titreSecondaireFr: w.secondaire } : {}),
+        ...(w.primaire && w.secondaire ? { titresFr: [w.primaire, w.secondaire] } : {}),
+      };
+    }),
   };
 });
 
@@ -176,11 +204,14 @@ const donnees = {
   sources: [
     { nom: 'ACNH Data Spreadsheet, onglet Achievements (paliers, Miles, titres, version, identifiants internes)', url: 'https://tinyurl.com/acnh-sheet', licence: 'données communautaires, pas de licence indiquée' },
     { nom: 'Nookipedia, Nook Miles (recoupement des paliers et des Miles)', url: 'https://nookipedia.com/wiki/Nook_Miles', licence: 'CC BY-SA 4.0' },
-    { nom: 'millenium.org, liste des succès Miles Nook (noms français)', url: 'https://www.millenium.org/guide/361449.html', licence: 'contenu du site (noms officiels du jeu)' },
+    { nom: 'Wiki Animal Crossing Fandom, Miles Nook (noms, objectifs, descriptions et titres de passeport français)', url: 'https://animalcrossing.fandom.com/fr/wiki/Miles_Nook', licence: 'CC BY-SA' },
     { nom: 'nookmiles.carrd.co (ajouts de la 3.0)', url: 'https://nookmiles.carrd.co/', licence: 'site de fans' },
   ],
   categories: Object.fromEntries(Object.entries(CATEGORIES).map(([k, [nom, pictogramme]]) => [k, { nom, pictogramme }])),
   succes,
 };
 fs.writeFileSync(SORTIE, JSON.stringify(donnees, null, 1) + '\n');
+const SAUT = '\n  ';
+if (FANDOM.remarques.length) console.log('Remarques sur le wiki :' + SAUT + FANDOM.remarques.join(SAUT));
+if (asso.ecarts.length) console.log('Chiffres différents entre le wiki et le tableur (le tableur est gardé) :' + SAUT + asso.ecarts.join(SAUT));
 console.log(`${succes.length} succès, ${succes.reduce((s, x) => s + x.paliers.length, 0)} paliers → ${path.relative(RACINE, SORTIE)}`);

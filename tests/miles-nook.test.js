@@ -41,12 +41,24 @@ test('miles-nook.json : « Writing a Cookbook? » commence à 10 (notes de la 2.
   assert.deepStrictEqual(s.paliers.map(p => p.miles), [500, 1000, 2000]);
 });
 
-test('miles-nook.json : noms FR, 4 non officiels, 3 succès de la 3.0 en anglais, titres en anglais', () => {
+test('miles-nook.json : noms, objectifs et descriptions du wiki Fandom FR pour les 99 succès (hôtel compris)', () => {
   const d = D();
-  const sansFr = d.succes.filter(x => !x.nomFr).map(x => x.nomEn).sort();
-  assert.deepStrictEqual(sansFr, ['DIY Goods Wanted!', 'Decorate a Hotel Room', 'Take Tourists to the Hotel']);
-  assert.deepStrictEqual(d.succes.filter(x => x.nomFrNonOfficiel).map(x => x.nomFr).sort(),
-    ['Accro à l\'écran', 'Amitié florissante', 'L\'art en partage', 'Profane du Nookphone']);
+  assert.deepStrictEqual(d.succes.filter(x => !x.nomFr || !x.objectifFr || !x.descriptionFr).map(x => x.nomEn), []);
+  assert.deepStrictEqual(d.succes.filter(x => x.nomFrNonOfficiel), [], 'plus aucun nom marqué non officiel');
+  const nom = en => d.succes.find(x => x.nomEn === en).nomFr;
+  assert.equal(nom('NookPhone Life'), 'Accro à l\'écran');
+  assert.equal(nom("That's One Smart Phone"), 'Profane du NookPhone');
+  assert.equal(nom('True Patron of the Arts'), 'L\'art en partage');
+  assert.equal(nom('True Friends'), 'Amitié florissante');
+  assert.equal(nom('Decorate a Hotel Room'), 'Beauté intérieure');
+  assert.equal(nom('Take Tourists to the Hotel'), 'Des touristes étourdis');
+  assert.equal(nom('DIY Goods Wanted!'), "Port d'exportations");
+  // Descriptions déjà corrigées dans l'export (le wiki les avait inversées) : gardées, sans la note de travail.
+  const desc = en => d.succes.find(x => x.nomEn === en).descriptionFr;
+  assert.match(desc('Sprout Out Loud'), /^Plante des pousses potagères/);
+  assert.match(desc('Go Ahead. Be Shellfish!'), /coquillages/);
+  assert.ok(d.succes.every(x => !/ATTENTION/.test(x.descriptionFr)), 'pas de note de travail affichée');
+  assert.ok(d.sources.some(s => /Fandom/.test(s.nom) && /CC BY-SA/.test(s.licence)), 'crédit du wiki Fandom');
   const peche = d.succes.find(x => x.nomEn === 'Angling for Perfection!');
   assert.equal(peche.nomFr, 'Pêcheur sachant pêcher');
   assert.deepStrictEqual(peche.paliers[0].titres, ['Accomplished', 'Lad', 'Lass']);
@@ -122,4 +134,58 @@ test('miles-nook.json : une condition en français pour chacun des 99 succès (l
   }
   assert.match(d.succes.find(x => x.nomEn === 'Angling for Perfection!').conditionFr, /poissons/);
   assert.match(d.succes.find(x => x.nomEn === 'Decorate a Hotel Room').conditionFr, /hôtel/);
+});
+
+test('miles-nook.json : titres de passeport en français (wiki) quand ils sont connus, anglais sinon', () => {
+  const d = D();
+  const peche = d.succes.find(x => x.nomEn === 'Angling for Perfection!');
+  assert.deepStrictEqual(peche.paliers[0].titresFr, ["Marin d'eau douce", 'reconnu.e']);
+  assert.deepStrictEqual(peche.paliers[4].titresFr, ['Grosse prise', 'chevronné.e']);
+  let avec = 0;
+  for (const s of d.succes) for (const p of s.paliers) {
+    if (p.titresFr) { avec++; assert.equal(p.titresFr.length, 2, `${s.nomEn} : début et fin de titre`); }
+  }
+  assert.ok(avec > 250, `la plupart des paliers ont leur titre français (${avec})`);
+  // « ? » sur le wiki : pas de titre français, l'anglais reste (ex. paliers 2 et 3 des recettes de cuisine).
+  const cuisine = d.succes.find(x => x.nomEn === 'Writing a Cookbook?');
+  assert.deepStrictEqual(cuisine.paliers.map(p => p.titresFr || null), [['Commis.e', 'en apprentissage'], null, null]);
+  const tournoi = d.succes.find(x => x.nomEn === 'Fishing Tourney!');
+  assert.equal(tournoi.paliers[3].titresFr, undefined, '« (? sur le wiki) » compte comme « ? »');
+});
+
+test('bilanMiles : titres affichés en français quand le palier en a, sinon en anglais', async () => {
+  const { bilanMiles } = await charger();
+  const def = { id: 'X', paliers: [
+    { objectif: 1, miles: 300, titres: ['Accomplished', 'Lad', 'Lass'], titresFr: ["Marin d'eau douce", 'reconnu.e'] },
+    { objectif: 2, miles: 500, titres: ['Competent', 'Fishing Fan'] }] };
+  const b = bilanMiles([def], { elements: { 'miles-nook:X': { obtenu: true, palier: 2 } } });
+  assert.deepStrictEqual(b.titresAffiches, [
+    { mots: ["Marin d'eau douce", 'reconnu.e'], anglais: 'Accomplished · Lad · Lass', fr: true },
+    { mots: ['Competent', 'Fishing Fan'], anglais: 'Competent · Fishing Fan', fr: false }]);
+});
+
+test('association wiki → tableur : les 99 lignes, par les paliers et les Miles, écarts listés', () => {
+  const { lireFandom, associer } = require(path.join(RACINE, 'scripts', 'lib', 'associer-miles.js'));
+  const { rangs } = lireFandom(fs.readFileSync(path.join(RACINE, 'scripts', 'miles-nook-fr.tsv'), 'utf8'));
+  const r = associer(rangs, D().succes);
+  assert.equal(r.paires.size, 99);
+  assert.deepStrictEqual(r.nonAssocies, []);
+  assert.deepStrictEqual(r.sansLigne, []);
+  const avecEcart = [...new Set(r.ecarts.map(e => e.split(' / ')[0]))].sort();
+  assert.deepStrictEqual(avecEcart, ['Fun with Fences', 'Good Things in Store!', 'NookPhone Life', 'Remarkable Remodeler',
+    'Set Sail for Adventure', 'Shady Shakedown', 'Sprout Out Loud', "That's One Smart Phone"]);
+});
+
+test('association : succès à un seul palier identique départagés par leur place dans la liste', () => {
+  const { associer } = require(path.join(RACINE, 'scripts', 'lib', 'associer-miles.js'));
+  const un = (n, nom) => ({ ligne: n, nom, paliers: [{ nombre: '1', miles: 300, primaire: null, secondaire: null }] });
+  const s = n => ({ numero: n, nomEn: `S${n}`, paliers: [{ objectif: 1, miles: 300 }] });
+  const r = associer([un(1, 'A'), un(2, 'B'), un(3, 'C')], [s(1), s(2), s(3)]);
+  assert.deepStrictEqual([1, 2, 3].map(n => r.paires.get(n).nom), ['A', 'B', 'C']);
+  // Une ligne dont les chiffres ne collent pas avec sa place va au succès qui lui ressemble.
+  const r2 = associer([{ ligne: 1, nom: 'X', paliers: [{ nombre: '50', miles: 500 }] }, un(2, 'B')],
+    [s(1), { numero: 2, nomEn: 'S2', paliers: [{ objectif: 50, miles: 500 }] }]);
+  assert.equal(r2.paires.get(2).nom, 'X');
+  assert.deepStrictEqual(r2.nonAssocies.map(x => x.nom), []);
+  assert.equal(r2.paires.get(1).nom, 'B');
 });

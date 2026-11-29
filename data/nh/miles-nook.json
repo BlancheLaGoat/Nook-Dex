@@ -12,9 +12,9 @@
    "licence": "CC BY-SA 4.0"
   },
   {
-   "nom": "millenium.org, liste des succès Miles Nook (noms français)",
-   "url": "https://www.millenium.org/guide/361449.html",
-   "licence": "contenu du site (noms officiels du jeu)"
+   "nom": "Wiki Animal Crossing Fandom, Miles Nook (noms, objectifs, descriptions et titres de passeport français)",
+   "url": "https://animalcrossing.fandom.com/fr/wiki/Miles_Nook",
+   "licence": "CC BY-SA"
   },
   {
    "nom": "nookmiles.carrd.co (ajouts de la 3.0)",
@@ -93,7 +93,9 @@
    "id": "ImmigratetoIsland",
    "numero": 1,
    "nomEn": "(island name) Miles!",
-   "nomFr": "Miles de Bienvenue",
+   "nomFr": "Miles de bienvenue",
+   "objectifFr": "Débloqués en emménageant sur votre île au début du jeu",
+   "descriptionFr": "Tu as effectué un long voyage pour venir t’installer sur notre petite île, et tu nous as fait l’honneur d’intégrer le programme Miles Nook. Voici tes premiers miles pour fêter ça. Les premiers d’une longue série, oui, oui !",
    "conditionFr": "S'installer sur l'île et rejoindre le programme Miles Nook",
    "condition": "Unlock the Nook Mileage program",
    "categorie": "Event",
@@ -106,6 +108,12 @@
      "titres": [
       "Nook Inc.'s",
       "Patron"
+     ],
+     "titrePrimaireFr": "Chaland.e",
+     "titreSecondaireFr": "de Nook Inc.",
+     "titresFr": [
+      "Chaland.e",
+      "de Nook Inc."
      ]
     }
    ]
@@ -115,6 +123,8 @@
    "numero": 2,
    "nomEn": "Angling for Perfection!",
    "nomFr": "Pêcheur sachant pêcher",
+   "objectifFr": "Pêcher des poissons",
+   "descriptionFr": "La maîtrise de la pêche est une compétence incontournable sur une île, hm ? Nook Inc. soutient tous les résidents souhaitant se perfectionner dans l’art délicat de l’hameçon !",
    "conditionFr": "Attraper des poissons",
    "condition": "Collect a specified number of fish",
    "categorie": "Fish",
@@ -128,6 +138,12 @@
       "Accomplished",
       "Lad",
       "Lass"
+     ],
+     "titrePrimaireFr": "Marin d'eau douce",
+     "titreSecondaireFr": "reconnu.e",
+     "titresFr": [
+      "Marin d'eau douce",
+      "reconnu.e"
      ]
     },
     {
@@ -136,6 +152,12 @@
      "titres": [
       "Competent",
       "Fishing Fan"
+     ],
+     "titrePrimaireFr": "Pêcheur.euse à la mouche",
+     "titreSecondaireFr": "compétent.e",
+     "titresFr": [
+      "Pêcheur.euse à la mouche",
+      "compétent.e"
      ]
     },
     {
@@ -144,6 +166,12 @@
      "titres": [
       "Moderate",
       "Beach Bum"
+     ],
+     "titrePrimaireFr": "Pro du bronzage",
+     "titreSecondaireFr": "modéré.e",
+     "titresFr": [
+      "Pro du bronzage",
+      "modéré.e"
      ]
     },
     {
@@ -152,6 +180,12 @@
      "titres": [
       "Fierce",
       "Fisher"
+     ],
+     "titrePrimaireFr": "Pêcheur.euse",
+     "titreSecondaireFr": "féroce",
+     "titresFr": [
+      "Pêcheur.euse",
+      "féroce"
      ]
     },
     {
@@ -160,6 +194,12 @@
      "titres": [
       "Battle-Tested",
       "Catch of the Day"
+     ],
+     "titrePrimaireFr": "Grosse prise",
+     "titreSecondaireFr": "chevronné.e",
+     "titresFr": [
+      "Grosse prise",
+      "chevronné.e"
      ]
     }
    ]
@@ -169,6 +209,8 @@
    "numero": 3,
    "nomEn": "Island Ichthyologist",
    "nomFr": "Ichtyologue insulaire",
+   "objectifFr": "Pêcher un certain nombre de poissons différents",
+   "descriptionFr": "Remplis ta Bébêtopédie de poissons et accumule les miles au passage. Pourras-tu classer tous les types de poissons qui barbotent dans les eaux insulaires, hm ?",
    "conditionFr": "Enregistrer des espèces de poissons différentes dans l'encyclopédie",
    "condition": "Collect a specified number of unique fish",
    "categorie": "Fish",
@@ -181,6 +223,12 @@
      "titres": [
       "Small-Fry",
       "Pesca Pro"
+     ],
+     "titrePrimaireFr": "Ichtyophile",
+     "titreSecondaireFr": "du menu fretin",
+     "titresFr": [
+      "Ichtyophile",
+      "du menu fretin"
      ]
     },
     {
@@ -189,6 +237,12 @@
      "titres": [
       "Energetic",
       "Angler"
+     ],
+     "titrePrimaireFr": "Pêcheur/Pêcheuse à la ligne",
+     "titreSecondaireFr": "énergique",
+     "titresFr": [
+      "Pêcheur/Pêcheuse à la ligne",
+      "énergique"
      ]
     },
     {
@@ -197,6 +251,12 @@
      "titres": [
       "Pond-Raised",
       "Tropical Fish"
+     ],
+     "titrePrimaireFr": "Poisson tropical",
+     "titreSecondaireFr": "d'étang",
+     "titresFr": [
+      "Poisson tropical",
+      "d'étang"
      ]
     },
     {
@@ -205,6 +265,12 @@
      "titres": [
       "Hooked",
       "Reaction"
+     ],
+     "titrePrimaireFr": "Réaction",
+     "titreSecondaireFr": "hameçonné/hameçonnée",
+     "titresFr": [
+      "Réaction",
+      "hameçonné/hameçonnée"
      ]
     },
     {
@@ -213,6 +279,12 @@
      "titres": [
       "Pole-Fishing",
       "Expert"
+     ],
+     "titrePrimaireFr": "Expert/Experte",
+     "titreSecondaireFr": "du moulinet",
+     "titresFr": [
+      "Expert/Experte",
+      "du moulinet"
      ]
     }
    ]
@@ -221,7 +293,9 @@
    "id": "GreetAllVillager",
    "numero": 4,
    "nomEn": "Island Togetherness",
-   "nomFr": "Dis Bonjour !",
+   "nomFr": "Dis bonjour !",
+   "objectifFr": "Dire bonjour à tous les villageois de l'île un certain nombre de fois",
+   "descriptionFr": "Chez Nook Inc., l'entente des résidents nous tient à cœur. D'où notre programme « En-coucou-ragement », qui permet d'obtenir des miles en parlant à ses voisins. Glisse un bonjour à chacun tous les jours !",
    "conditionFr": "Parler à chacun de tes habitants dans la même journée (compté en jours)",
    "condition": "Talk to each one of your villagers every day",
    "categorie": "Communication",
@@ -234,6 +308,12 @@
      "titres": [
       "Unhindered",
       "Wallflower"
+     ],
+     "titrePrimaireFr": "Grand/Grande timide",
+     "titreSecondaireFr": "invétéré/invétérée",
+     "titresFr": [
+      "Grand/Grande timide",
+      "invétéré/invétérée"
      ]
     },
     {
@@ -242,6 +322,12 @@
      "titres": [
       "Unabashedly",
       "Shy Kid"
+     ],
+     "titrePrimaireFr": "Peureux/Peureuse",
+     "titreSecondaireFr": "sans complexe",
+     "titresFr": [
+      "Peureux/Peureuse",
+      "sans complexe"
      ]
     },
     {
@@ -250,6 +336,12 @@
      "titres": [
       "Respected",
       "One"
+     ],
+     "titrePrimaireFr": "Personne",
+     "titreSecondaireFr": "respecté/respectée",
+     "titresFr": [
+      "Personne",
+      "respecté/respectée"
      ]
     },
     {
@@ -259,6 +351,12 @@
       "Ludicrously Popular",
       "\"It\" Guy",
       "\"It\" Girl"
+     ],
+     "titrePrimaireFr": "Chouchou/Chouchoute",
+     "titreSecondaireFr": "ultrapopulaire",
+     "titresFr": [
+      "Chouchou/Chouchoute",
+      "ultrapopulaire"
      ]
     },
     {
@@ -267,6 +365,12 @@
      "titres": [
       "Natural",
       "Heart Stealer"
+     ],
+     "titrePrimaireFr": "Charmeur/Charmeuse",
+     "titreSecondaireFr": "né/née",
+     "titresFr": [
+      "Charmeur/Charmeuse",
+      "né/née"
      ]
     }
    ]
@@ -275,7 +379,9 @@
    "id": "CatchInsect",
    "numero": 5,
    "nomEn": "You've Got the Bug",
-   "nomFr": "Pas bêbête !",
+   "nomFr": "Pas bébête !",
+   "objectifFr": "Capturer un certain nombre d'insectes",
+   "descriptionFr": "Engrange les miles en capturant des bébêtes à tour de bras ! Chaque insecte attrapé est un insecte de moins pour venir farfouiller dans les chaussettes des malchanceux !",
    "conditionFr": "Attraper des insectes",
    "condition": "Collect a specified number of bugs",
    "categorie": "Insect",
@@ -288,6 +394,12 @@
      "titres": [
       "Freshly Delivered",
       "Egg"
+     ],
+     "titrePrimaireFr": "Œuf",
+     "titreSecondaireFr": "frais",
+     "titresFr": [
+      "Œuf",
+      "frais"
      ]
     },
     {
@@ -296,6 +408,12 @@
      "titres": [
       "Weak",
       "Grub"
+     ],
+     "titrePrimaireFr": "Larve",
+     "titreSecondaireFr": "encore faible",
+     "titresFr": [
+      "Larve",
+      "encore faible"
      ]
     },
     {
@@ -304,6 +422,12 @@
      "titres": [
       "Emerging",
       "Pupa"
+     ],
+     "titrePrimaireFr": "Nymphe",
+     "titreSecondaireFr": "en devenir",
+     "titresFr": [
+      "Nymphe",
+      "en devenir"
      ]
     },
     {
@@ -312,6 +436,12 @@
      "titres": [
       "Soaring",
       "Butterfly"
+     ],
+     "titrePrimaireFr": "Papillon",
+     "titreSecondaireFr": "parfait",
+     "titresFr": [
+      "Papillon",
+      "parfait"
      ]
     },
     {
@@ -320,6 +450,12 @@
      "titres": [
       "Complete",
       "Metamorphosis"
+     ],
+     "titrePrimaireFr": "Métamorphose",
+     "titreSecondaireFr": "terminé",
+     "titresFr": [
+      "Métamorphose",
+      "terminé"
      ]
     }
    ]
@@ -329,6 +465,8 @@
    "numero": 6,
    "nomEn": "Bugs Don't Bug Me",
    "nomFr": "Tout ce qui grouille",
+   "objectifFr": "Capturer un certain nombre d'insectes différents",
+   "descriptionFr": "Tu peux gagner des miles en remplissant la Bébêtopédie ! Essaie de débloquer toutes les entrées en trouvant le plus d'insectes possible. Thibou se fera une joie d'accueillir quelques bébêtes dans le musée, oui, oui !",
    "conditionFr": "Enregistrer des espèces d'insectes différentes dans l'encyclopédie",
    "condition": "Collect a specified number of unique bugs",
    "categorie": "Insect",
@@ -341,6 +479,12 @@
      "titres": [
       "Hobby-Level",
       "Bug Fan"
+     ],
+     "titrePrimaireFr": "Entomologiste",
+     "titreSecondaireFr": "dilettante",
+     "titresFr": [
+      "Entomologiste",
+      "dilettante"
      ]
     },
     {
@@ -349,6 +493,12 @@
      "titres": [
       "Night-Owl",
       "Insect"
+     ],
+     "titrePrimaireFr": "Insecte",
+     "titreSecondaireFr": "noctambule",
+     "titresFr": [
+      "Insecte",
+      "noctambule"
      ]
     },
     {
@@ -357,6 +507,12 @@
      "titres": [
       "Defiant",
       "Ant"
+     ],
+     "titrePrimaireFr": "Fourmi",
+     "titreSecondaireFr": "réfractaire",
+     "titresFr": [
+      "Fourmi",
+      "réfractaire"
      ]
     },
     {
@@ -365,6 +521,12 @@
      "titres": [
       "Polymorphing",
       "Creature"
+     ],
+     "titrePrimaireFr": "Créature",
+     "titreSecondaireFr": "polymorphe",
+     "titresFr": [
+      "Créature",
+      "polymorphe"
      ]
     },
     {
@@ -373,6 +535,12 @@
      "titres": [
       "Scarce",
       "Critter"
+     ],
+     "titrePrimaireFr": "Bestiole",
+     "titreSecondaireFr": "peu commun/commune",
+     "titresFr": [
+      "Bestiole",
+      "peu commun/commune"
      ]
     }
    ]
@@ -382,6 +550,8 @@
    "numero": 7,
    "nomEn": "Have a Nice DIY!",
    "nomFr": "Bricollection",
+   "objectifFr": "Obtenir un certain nombre de plans de bricolage",
+   "descriptionFr": "Si le bricolage te colle au cœur et au corps, sache que tu recevras une quantité de miles Nook basée sur le nombre de plans de bricolage que tu as obtenus. Ainsi va la vie avec Nook Inc., oui, oui !",
    "conditionFr": "Apprendre des recettes de bricolage",
    "condition": "Collect a specified number of DIY recipes",
    "categorie": "DIY",
@@ -394,6 +564,12 @@
      "titres": [
       "Trivia",
       "Representative"
+     ],
+     "titrePrimaireFr": "Représentant/Représentante",
+     "titreSecondaireFr": "plein/pleine d'anecdotes",
+     "titresFr": [
+      "Représentant/Représentante",
+      "plein/pleine d'anecdotes"
      ]
     },
     {
@@ -402,6 +578,12 @@
      "titres": [
       "Savvy",
       "Intellectual"
+     ],
+     "titrePrimaireFr": "Intellectuel/Intellectuelle",
+     "titreSecondaireFr": "drôlement calé/calée",
+     "titresFr": [
+      "Intellectuel/Intellectuelle",
+      "drôlement calé/calée"
      ]
     },
     {
@@ -410,6 +592,12 @@
      "titres": [
       "Understated",
       "Authority"
+     ],
+     "titrePrimaireFr": "Autorité",
+     "titreSecondaireFr": "discret/discrète",
+     "titresFr": [
+      "Autorité",
+      "discret/discrète"
      ]
     },
     {
@@ -418,6 +606,12 @@
      "titres": [
       "Knowledge-Thirsty",
       "Sidekick"
+     ],
+     "titrePrimaireFr": "Acolyte",
+     "titreSecondaireFr": "assoiffé/assoiffée de savoir",
+     "titresFr": [
+      "Acolyte",
+      "assoiffé/assoiffée de savoir"
      ]
     },
     {
@@ -427,6 +621,12 @@
       "Clever",
       "Father",
       "Mother"
+     ],
+     "titrePrimaireFr": "Père/Mère",
+     "titreSecondaireFr": "brillant/brillante",
+     "titresFr": [
+      "Père/Mère",
+      "brillant/brillante"
      ]
     }
    ]
@@ -436,6 +636,8 @@
    "numero": 8,
    "nomEn": "Deep Dive",
    "nomFr": "Le fin du fin des fonds",
+   "objectifFr": "Capturer un certain nombre de créatures marines",
+   "descriptionFr": "Les flots scintillants qui entourent notre île abritent toutes sortes de créatures fascinantes. Enfile ta combinaison, plonge et récupère de quoi gagner quelques miles. Ce n'est pas la mer à boire, hm ?",
    "conditionFr": "Attraper des créatures marines en plongée",
    "condition": "Collect a specified number of sea creatures",
    "categorie": "Seafood",
@@ -448,6 +650,12 @@
      "titres": [
       "Midsummer",
       "Swimmer"
+     ],
+     "titrePrimaireFr": "Nageur/Nageuse",
+     "titreSecondaireFr": "d'été",
+     "titresFr": [
+      "Nageur/Nageuse",
+      "d'été"
      ]
     },
     {
@@ -456,6 +664,12 @@
      "titres": [
       "Bodyboardin'",
       "Beachcomber"
+     ],
+     "titrePrimaireFr": "Prospecteur/Prospectrice",
+     "titreSecondaireFr": "fan de baignade",
+     "titresFr": [
+      "Prospecteur/Prospectrice",
+      "fan de baignade"
      ]
     },
     {
@@ -464,6 +678,12 @@
      "titres": [
       "Aquatic",
       "Jetsam"
+     ],
+     "titrePrimaireFr": "Bois flotté",
+     "titreSecondaireFr": "maritime",
+     "titresFr": [
+      "Bois flotté",
+      "maritime"
      ]
     },
     {
@@ -472,6 +692,12 @@
      "titres": [
       "Splashy",
       "Winner"
+     ],
+     "titrePrimaireFr": "Géant/Géante",
+     "titreSecondaireFr": "flottant/flottante",
+     "titresFr": [
+      "Géant/Géante",
+      "flottant/flottante"
      ]
     },
     {
@@ -480,6 +706,12 @@
      "titres": [
       "Deep-Sea",
       "Monster"
+     ],
+     "titrePrimaireFr": "Monstre",
+     "titreSecondaireFr": "des abysses",
+     "titresFr": [
+      "Monstre",
+      "des abysses"
      ]
     }
    ]
@@ -489,6 +721,8 @@
    "numero": 9,
    "nomEn": "Underwater Understudy",
    "nomFr": "La bosse de l'abysse",
+   "objectifFr": "Capturer un certain nombre de créatures marines différentes",
+   "descriptionFr": "Il y a tant de créatures à découvrir dans les fonds marins, hm ? Alors plonge à leur recherche, capture quelques spécimens et remplis ta Bébêtopédie, oui, oui !",
    "conditionFr": "Enregistrer des espèces de créatures marines différentes dans l'encyclopédie",
    "condition": "Collect a specified number of unique sea creatures",
    "categorie": "Seafood",
@@ -501,6 +735,12 @@
      "titres": [
       "Cerulean",
       "Diver"
+     ],
+     "titrePrimaireFr": "Plongeur/Plongeuse",
+     "titreSecondaireFr": "céruléen/céruléenne",
+     "titresFr": [
+      "Plongeur/Plongeuse",
+      "céruléen/céruléenne"
      ]
     },
     {
@@ -509,6 +749,12 @@
      "titres": [
       "Fresh",
       "Ingredient"
+     ],
+     "titrePrimaireFr": "Diversité",
+     "titreSecondaireFr": "iodé/iodée",
+     "titresFr": [
+      "Diversité",
+      "iodé/iodée"
      ]
     },
     {
@@ -518,6 +764,12 @@
       "Surfing",
       "Pa",
       "Ma"
+     ],
+     "titrePrimaireFr": "Pôpa/Môman",
+     "titreSecondaireFr": "planchiste",
+     "titresFr": [
+      "Pôpa/Môman",
+      "planchiste"
      ]
     },
     {
@@ -526,6 +778,12 @@
      "titres": [
       "Waterlogged",
       "Seaweed"
+     ],
+     "titrePrimaireFr": "Algue",
+     "titreSecondaireFr": "marin/marine",
+     "titresFr": [
+      "Algue",
+      "marin/marine"
      ]
     },
     {
@@ -535,6 +793,12 @@
       "Seaside",
       "Darling",
       "Honey"
+     ],
+     "titrePrimaireFr": "Chéri/Chérie",
+     "titreSecondaireFr": "côtier/côtière",
+     "titresFr": [
+      "Chéri/Chérie",
+      "côtier/côtière"
      ]
     }
    ]
@@ -544,6 +808,8 @@
    "numero": 10,
    "nomEn": "DIY Tools",
    "nomFr": "Bricolage d'outillage",
+   "objectifFr": "Fabriquer un certain nombre d'outils",
+   "descriptionFr": "Si tes outils cassent, fabriques-en d'autres ! En plus, tu obtiendras des miles en fonction du nombre d'outils fabriqués. Entre nous, tu as déjà vu un marché plus intéressant, hm ?",
    "conditionFr": "Fabriquer des outils à l'établi",
    "condition": "Craft a specified number of tools",
    "categorie": "DIY",
@@ -556,6 +822,12 @@
      "titres": [
       "Creative",
       "Enthusiast"
+     ],
+     "titrePrimaireFr": "Enthousiaste",
+     "titreSecondaireFr": "créatif/créative",
+     "titresFr": [
+      "Enthousiaste",
+      "créatif/créative"
      ]
     },
     {
@@ -564,6 +836,12 @@
      "titres": [
       "Crafty",
       "Club Member"
+     ],
+     "titrePrimaireFr": "Adhérent/Adhérente",
+     "titreSecondaireFr": "doué/douée de ses mains",
+     "titresFr": [
+      "Adhérent/Adhérente",
+      "doué/douée de ses mains"
      ]
     },
     {
@@ -572,6 +850,12 @@
      "titres": [
       "Hip",
       "Virtuoso"
+     ],
+     "titrePrimaireFr": "Virtuose",
+     "titreSecondaireFr": "dans le vent",
+     "titresFr": [
+      "Virtuose",
+      "dans le vent"
      ]
     },
     {
@@ -580,6 +864,12 @@
      "titres": [
       "Bona Fide",
       "Technician"
+     ],
+     "titrePrimaireFr": "Technicien/Technicienne",
+     "titreSecondaireFr": "qualifié/qualifiée",
+     "titresFr": [
+      "Technicien/Technicienne",
+      "qualifié/qualifiée"
      ]
     },
     {
@@ -588,6 +878,12 @@
      "titres": [
       "Relentless",
       "Meister"
+     ],
+     "titrePrimaireFr": "Formateur/Formatrice",
+     "titreSecondaireFr": "acharné/acharnée",
+     "titresFr": [
+      "Formateur/Formatrice",
+      "acharné/acharnée"
      ]
     }
    ]
@@ -597,6 +893,8 @@
    "numero": 11,
    "nomEn": "DIY Furniture",
    "nomFr": "Bricolage de meubles",
+   "objectifFr": "Fabriquer un certain nombre de meubles",
+   "descriptionFr": "Voici un marché où tout le monde est gagnant, re-gagnant et re-re-gagnant ! Tu bricoles des meubles (gagnant), tu en profites chez toi (re-gagnant) et tu gagnes des miles (re-re-gagnant) !",
    "conditionFr": "Fabriquer des meubles à l'établi",
    "condition": "Craft a specified number of DIY furniture",
    "categorie": "DIY",
@@ -609,6 +907,12 @@
      "titres": [
       "Handmade",
       "Resident"
+     ],
+     "titrePrimaireFr": "Résident/Résidente",
+     "titreSecondaireFr": "manuel/manuelle",
+     "titresFr": [
+      "Résident/Résidente",
+      "manuel/manuelle"
      ]
     },
     {
@@ -617,6 +921,12 @@
      "titres": [
       "Emergent",
       "Artisan"
+     ],
+     "titrePrimaireFr": "Artisan/Artisane",
+     "titreSecondaireFr": "prometteur/prometteuse",
+     "titresFr": [
+      "Artisan/Artisane",
+      "prometteur/prometteuse"
      ]
     },
     {
@@ -625,6 +935,12 @@
      "titres": [
       "Picky",
       "Crafter"
+     ],
+     "titrePrimaireFr": "Bricoleur/Bricoleuse",
+     "titreSecondaireFr": "tatillon/tatillonne",
+     "titresFr": [
+      "Bricoleur/Bricoleuse",
+      "tatillon/tatillonne"
      ]
     },
     {
@@ -634,6 +950,12 @@
       "Humbly Begun",
       "Master",
       "Matriarch"
+     ],
+     "titrePrimaireFr": "Maître/Maîtresse",
+     "titreSecondaireFr": "parti/partie de rien",
+     "titresFr": [
+      "Maître/Maîtresse",
+      "parti/partie de rien"
      ]
     },
     {
@@ -643,6 +965,12 @@
       "Destructive-Creative",
       "King",
       "Queen"
+     ],
+     "titrePrimaireFr": "Roi/Reine",
+     "titreSecondaireFr": "révolutionnaire",
+     "titresFr": [
+      "Roi/Reine",
+      "révolutionnaire"
      ]
     }
    ]
@@ -652,6 +980,8 @@
    "numero": 12,
    "nomEn": "Furniture Freshener",
    "nomFr": "Déco perso",
+   "objectifFr": "Personnaliser un certain nombre d'objets",
+   "descriptionFr": "Apporter une touche personnelle à ses meubles, voilà qui mérite bien quelques miles. Plus tu personnaliseras tes objets, plus tu obtiendras de miles, oui, oui.",
    "conditionFr": "Personnaliser des meubles ou des outils à l'établi",
    "condition": "Customize a specified number of furniture or tools using the workbench",
    "categorie": "DIY",
@@ -664,6 +994,12 @@
      "titres": [
       "Unique",
       "Eccentric"
+     ],
+     "titrePrimaireFr": "Excentrique",
+     "titreSecondaireFr": "inimitable",
+     "titresFr": [
+      "Excentrique",
+      "inimitable"
      ]
     },
     {
@@ -672,6 +1008,12 @@
      "titres": [
       "Change-It-Up",
       "Challenger"
+     ],
+     "titrePrimaireFr": "Challenger",
+     "titreSecondaireFr": "impatient/impatiente",
+     "titresFr": [
+      "Challenger",
+      "impatient/impatiente"
      ]
     },
     {
@@ -680,6 +1022,12 @@
      "titres": [
       "Detail-Oriented",
       "Engineer"
+     ],
+     "titrePrimaireFr": "Ingénieur/Ingénieure",
+     "titreSecondaireFr": "minutieux/minutieuse",
+     "titresFr": [
+      "Ingénieur/Ingénieure",
+      "minutieux/minutieuse"
      ]
     },
     {
@@ -688,6 +1036,12 @@
      "titres": [
       "Mold-Breaking",
       "Modder"
+     ],
+     "titrePrimaireFr": "Bidouilleur/Bidouilleuse",
+     "titreSecondaireFr": "novateur/novatrice",
+     "titresFr": [
+      "Bidouilleur/Bidouilleuse",
+      "novateur/novatrice"
      ]
     },
     {
@@ -696,6 +1050,12 @@
      "titres": [
       "Remodeling",
       "Inspiration"
+     ],
+     "titrePrimaireFr": "Muse",
+     "titreSecondaireFr": "de la personnalisation",
+     "titresFr": [
+      "Muse",
+      "de la personnalisation"
      ]
     }
    ]
@@ -704,7 +1064,9 @@
    "id": "StrikeWood",
    "numero": 13,
    "nomEn": "Rough-hewn",
-   "nomFr": "Bûcherons bûcheur",
+   "nomFr": "Bûcheron/bûcheur",
+   "objectifFr": "Récupérer un certain nombre de bois",
+   "descriptionFr": "Le développement insulaire, chez Nook Inc., c'est notre passion. Il nous faut donc des matériaux ! C'est pourquoi nous offrons des miles à tous les apprentis bûcherons en fonction de la quantité de bois récupérée !",
    "conditionFr": "Récupérer du bois en tapant sur les arbres",
    "condition": "Chop a specified number of wood from trees",
    "categorie": "DIY",
@@ -717,6 +1079,12 @@
      "titres": [
       "Specific",
       "Producer"
+     ],
+     "titrePrimaireFr": "Producteur/Productrice",
+     "titreSecondaireFr": "spécifique",
+     "titresFr": [
+      "Producteur/Productrice",
+      "spécifique"
      ]
     },
     {
@@ -725,6 +1093,12 @@
      "titres": [
       "Aggressive",
       "Problem Solver"
+     ],
+     "titrePrimaireFr": "Médiateur/Médiatrice",
+     "titreSecondaireFr": "agressif/agressive",
+     "titresFr": [
+      "Médiateur/Médiatrice",
+      "agressif/agressive"
      ]
     },
     {
@@ -733,6 +1107,12 @@
      "titres": [
       "Sharp",
       "Guard"
+     ],
+     "titrePrimaireFr": "Garde",
+     "titreSecondaireFr": "tranchant/tranchante",
+     "titresFr": [
+      "Garde",
+      "tranchant/tranchante"
      ]
     },
     {
@@ -741,6 +1121,12 @@
      "titres": [
       "Pointy",
       "Tack"
+     ],
+     "titrePrimaireFr": "Stratège",
+     "titreSecondaireFr": "affûté/affûtée",
+     "titresFr": [
+      "Stratège",
+      "affûté/affûtée"
      ]
     },
     {
@@ -749,6 +1135,12 @@
      "titres": [
       "Productive",
       "Superhero"
+     ],
+     "titrePrimaireFr": "Super-héros/Super-héroïne",
+     "titreSecondaireFr": "productif/productive",
+     "titresFr": [
+      "Super-héros/Super-héroïne",
+      "productif/productive"
      ]
     }
    ]
@@ -758,6 +1150,8 @@
    "numero": 14,
    "nomEn": "Writing a Cookbook?",
    "nomFr": "Les recettes du bonheur",
+   "objectifFr": "Apprendre un certain nombre de recettes",
+   "descriptionFr": "Voici quelques miles en récompense des mille et une recettes de ton répertoire. Sois sympa, fais-en aussi profiter les narines et les papilles de tes voisins, hmm ?",
    "conditionFr": "Apprendre des recettes de cuisine",
    "condition": "Learn a specified number of cooking DIY recipes",
    "categorie": "Cooking",
@@ -770,6 +1164,12 @@
      "titres": [
       "Ever-Improving",
       "Test Chef"
+     ],
+     "titrePrimaireFr": "Commis.e",
+     "titreSecondaireFr": "en apprentissage",
+     "titresFr": [
+      "Commis.e",
+      "en apprentissage"
      ]
     },
     {
@@ -795,6 +1195,8 @@
    "numero": 15,
    "nomEn": "Mmm-Mmm-Miles!",
    "nomFr": "Délices de miles",
+   "objectifFr": "Réaliser un certain nombre de recettes",
+   "descriptionFr": "Rassembler des ingrédients pour concocter de délicieuses créations culinaires, c’est amusant, non ? Et en plus, ça peut te rapporter des miles, oui oui !",
    "conditionFr": "Cuisiner des plats",
    "condition": "Cook a specified number of foods",
    "categorie": "Cooking",
@@ -847,7 +1249,9 @@
    "id": "BreakTool",
    "numero": 16,
    "nomEn": "Trashed Tools",
-   "nomFr": "La casse ça paye",
+   "nomFr": "La casse, ça paye",
+   "objectifFr": "Briser un certain nombre d'outils",
+   "descriptionFr": "Il n'y a que les outils poussiéreux qui ne cassent pas ! Ta fréquence de destruction d'outils illustre mieux que toute autre chose ton âpreté à la tâche ! Voici des miles Nook calculés au prorata des outils brisés.",
    "conditionFr": "Casser des outils à force de les utiliser",
    "condition": "Break a specified number of tools",
    "categorie": "HHA",
@@ -860,6 +1264,12 @@
      "titres": [
       "Rascally",
       "Clown"
+     ],
+     "titrePrimaireFr": "Clown",
+     "titreSecondaireFr": "espiègle",
+     "titresFr": [
+      "Clown",
+      "espiègle"
      ]
     },
     {
@@ -868,6 +1278,12 @@
      "titres": [
       "Overboard",
       "Crusher"
+     ],
+     "titrePrimaireFr": "Briseur",
+     "titreSecondaireFr": "impétueux",
+     "titresFr": [
+      "Briseur",
+      "impétueux"
      ]
     },
     {
@@ -876,6 +1292,12 @@
      "titres": [
       "Rowdy",
       "Punk"
+     ],
+     "titrePrimaireFr": "Punk",
+     "titreSecondaireFr": "chahuteur",
+     "titresFr": [
+      "Punk",
+      "chahuteur"
      ]
     },
     {
@@ -884,6 +1306,12 @@
      "titres": [
       "Rough-And-Tumble",
       "Meanie"
+     ],
+     "titrePrimaireFr": "Sbire",
+     "titreSecondaireFr": "tumultueux",
+     "titresFr": [
+      "Sbire",
+      "tumultueux"
      ]
     },
     {
@@ -892,6 +1320,12 @@
      "titres": [
       "Chaotic",
       "Ruiner"
+     ],
+     "titrePrimaireFr": "Démolisseur",
+     "titreSecondaireFr": "chaotique",
+     "titresFr": [
+      "Démolisseur",
+      "chaotique"
      ]
     }
    ]
@@ -901,6 +1335,8 @@
    "numero": 17,
    "nomEn": "Rock-Splitting Champ",
    "nomFr": "Des cailloux à la pelle",
+   "objectifFr": "Frapper un rocher 8 fois de suite",
+   "descriptionFr": "Tu as mis huit vigoureux coups de pelle sur un rocher et une surprise en a jailli ! Mais sache que démolir la caillasse est une activité doublement rentable, puisqu'elle te rapporte aussi des miles Nook, oui, oui !",
    "conditionFr": "Taper un rocher à la pelle et en tirer les 8 matériaux",
    "condition": "Hit a rock with your shovel and obtain all 8 materials from that rock",
    "categorie": "HHA",
@@ -913,6 +1349,12 @@
      "titres": [
       "Sports-Minded",
       "Muscle"
+     ],
+     "titrePrimaireFr": "Muscle",
+     "titreSecondaireFr": "athlétique",
+     "titresFr": [
+      "Muscle",
+      "athlétique"
      ]
     }
    ]
@@ -922,6 +1364,8 @@
    "numero": 18,
    "nomEn": "Bona Fide Bone Finder!",
    "nomFr": "Fossiles, vrais miles",
+   "objectifFr": "Déterrer un fossile",
+   "descriptionFr": "Bravo, tu as déterré ton premier fossile ! Il n'y a qu'un moyen de célébrer dignement un tel événement, et c'est de recevoir des miles Nook... Puis de reprendre sa pelle à la recherche d'autres fossiles, oui, oui !",
    "conditionFr": "Déterrer ton premier fossile",
    "condition": "Dig up your first fossil",
    "categorie": "HHA",
@@ -934,6 +1378,12 @@
      "titres": [
       "Discovered",
       "Fossil"
+     ],
+     "titrePrimaireFr": "Fossile",
+     "titreSecondaireFr": "déterré",
+     "titresFr": [
+      "Fossile",
+      "déterré"
      ]
     }
    ]
@@ -942,7 +1392,9 @@
    "id": "JudgeFossil",
    "numero": 19,
    "nomEn": "Fossil Assessment",
-   "nomFr": "Expertise de Fossiles",
+   "nomFr": "Expertise de fossiles",
+   "objectifFr": "Faire expertiser un certain nombre de fossiles",
+   "descriptionFr": "T'as creusé, t'as déterré, t'as fait expertiser, et tu ramasses des miles dans ton panier ! Plus tu montreras de nouveaux fossiles à l'ami Thibou, et plus tu recevras de miles, alors ne lésine pas sur les coups de pelle !",
    "conditionFr": "Faire expertiser des fossiles par Thibou",
    "condition": "Have Blathers assess a specified number of fossils",
    "categorie": "HHA",
@@ -955,6 +1407,12 @@
      "titres": [
       "Anonymous",
       "Something Or Other"
+     ],
+     "titrePrimaireFr": "Je-ne-sais-quoi",
+     "titreSecondaireFr": "anonyme",
+     "titresFr": [
+      "Je-ne-sais-quoi",
+      "anonyme"
      ]
     },
     {
@@ -963,6 +1421,12 @@
      "titres": [
       "Ancient",
       "Truth"
+     ],
+     "titrePrimaireFr": "Vérité",
+     "titreSecondaireFr": "ancien",
+     "titresFr": [
+      "Vérité",
+      "ancien"
      ]
     },
     {
@@ -971,6 +1435,12 @@
      "titres": [
       "History-Loving",
       "Researcher"
+     ],
+     "titrePrimaireFr": "Chercheur",
+     "titreSecondaireFr": "passionné d'Histoire",
+     "titresFr": [
+      "Chercheur",
+      "passionné d'Histoire"
      ]
     },
     {
@@ -979,6 +1449,12 @@
      "titres": [
       "Evolving",
       "Scatterbrain"
+     ],
+     "titrePrimaireFr": "Tête de linotte",
+     "titreSecondaireFr": "en évolution",
+     "titresFr": [
+      "Tête de linotte",
+      "en évolution"
      ]
     },
     {
@@ -987,6 +1463,12 @@
      "titres": [
       "Historic",
       "Discovery"
+     ],
+     "titrePrimaireFr": "Découverte",
+     "titreSecondaireFr": "historique",
+     "titresFr": [
+      "Découverte",
+      "historique"
      ]
     }
    ]
@@ -996,6 +1478,8 @@
    "numero": 20,
    "nomEn": "Nice to Meet You, Gyroid!",
    "nomFr": "Oh, un gyroïde !",
+   "objectifFr": "Trouver un gyroïde",
+   "descriptionFr": "Tu as trouvé ton premier gyroïde ! Pour fêter ça, voici quelques miles pour toi, oui oui. J’espère que ça te motivera à trouver de plus en plus de ces créatures aussi mystérieuses que fascinantes…",
    "conditionFr": "Déterrer ton premier gyroïde",
    "condition": "Dig up your first gyroid",
    "categorie": "HHA",
@@ -1017,6 +1501,8 @@
    "numero": 21,
    "nomEn": "Gyroid Getter",
    "nomFr": "À la chasse aux gyroïdes",
+   "objectifFr": "Trouver un certain nombre de gyroïdes",
+   "descriptionFr": "Collectionne toutes sortes de gyroïdes et gagne des miles au passage ! D’ailleurs, une fois qu’on a eu des gyroïdes chez soi, il est difficile de se passer de leur présence attachante…",
    "conditionFr": "Toucher des gyroïdes différents",
    "condition": "Touch specified number of unique gyroids",
    "categorie": "HHA",
@@ -1053,7 +1539,9 @@
    "id": "SellWeed",
    "numero": 22,
    "nomEn": "Greedy Weeder",
-   "nomFr": "Adieu la mauvaise herbe",
+   "nomFr": "Adieu, la mauvaise herbe",
+   "objectifFr": "Vendre un certain nombre de mauvaises herbes",
+   "descriptionFr": "Nook Inc. salue tes efforts paysagistes. Nook Inc. te remercie d'avoir vendu des mauvaises herbes en t'offrant des miles Nook. Oui, oui : Nook Inc. est comme ça !",
    "conditionFr": "Vendre des mauvaises herbes",
    "condition": "Sell a specified number of weeds",
    "categorie": "Plant",
@@ -1066,6 +1554,12 @@
      "titres": [
       "Messy",
       "Lawn Clippings"
+     ],
+     "titrePrimaireFr": "Faucheur de gazon",
+     "titreSecondaireFr": "désordonné",
+     "titresFr": [
+      "Faucheur de gazon",
+      "désordonné"
      ]
     },
     {
@@ -1074,6 +1568,12 @@
      "titres": [
       "Omnivorous",
       "Custodian"
+     ],
+     "titrePrimaireFr": "Gardien",
+     "titreSecondaireFr": "omnivore",
+     "titresFr": [
+      "Gardien",
+      "omnivore"
      ]
     },
     {
@@ -1082,6 +1582,12 @@
      "titres": [
       "Herbivorous",
       "Sorter"
+     ],
+     "titrePrimaireFr": "Trieur",
+     "titreSecondaireFr": "herbivore",
+     "titresFr": [
+      "Trieur",
+      "herbivore"
      ]
     },
     {
@@ -1090,6 +1596,12 @@
      "titres": [
       "Vigorous",
       "Sprout"
+     ],
+     "titrePrimaireFr": "Jeune pousse",
+     "titreSecondaireFr": "vigoureux",
+     "titresFr": [
+      "Jeune pousse",
+      "vigoureux"
      ]
     },
     {
@@ -1098,6 +1610,12 @@
      "titres": [
       "Wild",
       "Beast"
+     ],
+     "titrePrimaireFr": "Bête",
+     "titreSecondaireFr": "de la vie sauvage",
+     "titresFr": [
+      "Bête",
+      "de la vie sauvage"
      ]
     }
    ]
@@ -1107,6 +1625,8 @@
    "numero": 23,
    "nomEn": "Flower Power",
    "nomFr": "Flower Power",
+   "objectifFr": "Planter un certain nombre de fleurs",
+   "descriptionFr": "Planter des fleurs embellit notre île et rapporte des miles... Alors plantes-en un maximum ! Quand on sème, on ne compte pas, non, non !",
    "conditionFr": "Planter des graines de fleurs (replanter des fleurs ne compte pas)",
    "condition": "Plant a specified number of flower seeds (digging up and replanting existing flowers does not count)",
    "categorie": "Plant",
@@ -1119,6 +1639,12 @@
      "titres": [
       "Greenhouse",
       "Flower"
+     ],
+     "titrePrimaireFr": "Fleur",
+     "titreSecondaireFr": "de serre",
+     "titresFr": [
+      "Fleur",
+      "de serre"
      ]
     },
     {
@@ -1127,6 +1653,12 @@
      "titres": [
       "Thorny",
       "Rose"
+     ],
+     "titrePrimaireFr": "Rose",
+     "titreSecondaireFr": "à épines",
+     "titresFr": [
+      "Rose",
+      "à épines"
      ]
     },
     {
@@ -1135,6 +1667,12 @@
      "titres": [
       "Heavenly",
       "Rejuvenator"
+     ],
+     "titrePrimaireFr": "Bouffée d'oxygène",
+     "titreSecondaireFr": "salvateur",
+     "titresFr": [
+      "Bouffée d'oxygène",
+      "salvateur"
      ]
     },
     {
@@ -1143,6 +1681,12 @@
      "titres": [
       "Sweet-Smelling",
       "Blossom"
+     ],
+     "titrePrimaireFr": "Buisson",
+     "titreSecondaireFr": "parfumé",
+     "titresFr": [
+      "Buisson",
+      "parfumé"
      ]
     },
     {
@@ -1152,6 +1696,12 @@
       "Gorgeous",
       "Groom",
       "Bride"
+     ],
+     "titrePrimaireFr": "Bosquet",
+     "titreSecondaireFr": "magnifique",
+     "titresFr": [
+      "Bosquet",
+      "magnifique"
      ]
     }
    ]
@@ -1161,6 +1711,8 @@
    "numero": 24,
    "nomEn": "Flower Tender",
    "nomFr": "L'arroseur arrosé",
+   "objectifFr": "Arroser un certain nombre de fleurs",
+   "descriptionFr": "Arrose les fleurs de l'île et je t'arroserai de miles Nook ! Marché conclu, hm ?",
    "conditionFr": "Arroser des fleurs",
    "condition": "Water a specified number of flowers",
    "categorie": "Plant",
@@ -1173,6 +1725,12 @@
      "titres": [
       "Refined",
       "Caretaker"
+     ],
+     "titrePrimaireFr": "Concierge",
+     "titreSecondaireFr": "raffiné",
+     "titresFr": [
+      "Concierge",
+      "raffiné"
      ]
     },
     {
@@ -1181,6 +1739,12 @@
      "titres": [
       "Detailed",
       "Keeper"
+     ],
+     "titrePrimaireFr": "Philanthrope",
+     "titreSecondaireFr": "appliqué",
+     "titresFr": [
+      "Philanthrope",
+      "appliqué"
      ]
     },
     {
@@ -1189,6 +1753,12 @@
      "titres": [
       "Careful",
       "Gardener"
+     ],
+     "titrePrimaireFr": "Main verte",
+     "titreSecondaireFr": "soigneux",
+     "titresFr": [
+      "Main verte",
+      "soigneux"
      ]
     },
     {
@@ -1197,6 +1767,12 @@
      "titres": [
       "Caretaking",
       "Ringleader"
+     ],
+     "titrePrimaireFr": "Meneur",
+     "titreSecondaireFr": "attentionné",
+     "titresFr": [
+      "Meneur",
+      "attentionné"
      ]
     },
     {
@@ -1205,6 +1781,12 @@
      "titres": [
       "Flower-Loving",
       "Boss"
+     ],
+     "titrePrimaireFr": "Boss",
+     "titreSecondaireFr": "fan de fleurs",
+     "titresFr": [
+      "Boss",
+      "fan de fleurs"
      ]
     }
    ]
@@ -1214,6 +1796,8 @@
    "numero": 25,
    "nomEn": "Tomorrow's Trees Today",
    "nomFr": "Forestation",
+   "objectifFr": "Planter un certain nombre d'arbres",
+   "descriptionFr": "Pour subvenir à nos besoins en ressources tout en conservant la viabilité écologique de l'île, il nous faut des arbres, beaucoup d'arbres ! Plus tu en planteras, plus tu obtiendras de miles !",
    "conditionFr": "Planter des arbres (planter un fruit ou replanter un arbre ne compte pas)",
    "condition": "Plant a specified number of trees (planting fruits or replanting existing trees does not count)",
    "categorie": "Plant",
@@ -1226,6 +1810,12 @@
      "titres": [
       "Outdoorsy",
       "Defender"
+     ],
+     "titrePrimaireFr": "Jardinier",
+     "titreSecondaireFr": "bucolique",
+     "titresFr": [
+      "Jardinier",
+      "bucolique"
      ]
     },
     {
@@ -1234,6 +1824,12 @@
      "titres": [
       "Organic",
       "Dietitian"
+     ],
+     "titrePrimaireFr": "Paysagiste",
+     "titreSecondaireFr": "naturel",
+     "titresFr": [
+      "Paysagiste",
+      "naturel"
      ]
     },
     {
@@ -1242,6 +1838,12 @@
      "titres": [
       "Hay-Feverish",
       "Sneezer"
+     ],
+     "titrePrimaireFr": "Horticulteur",
+     "titreSecondaireFr": "allergique au pollen",
+     "titresFr": [
+      "Horticulteur",
+      "allergique au pollen"
      ]
     }
    ]
@@ -1251,6 +1853,8 @@
    "numero": 26,
    "nomEn": "Pick of the Bunch",
    "nomFr": "Corne d'abondance",
+   "objectifFr": "Vendre un certain nombre de fruits",
+   "descriptionFr": "Le commerce de fruits, c'est juteux, oui, oui ! Alors vends-en et tu obtiendras des miles par-dessus le marché. Petit tuyau : si tu vends le fruit spécifique de notre île sur d'autres, les clochettes pleuvront !",
    "conditionFr": "Vendre des fruits",
    "condition": "Sell a specified number of fruits",
    "categorie": "Plant",
@@ -1263,6 +1867,12 @@
      "titres": [
       "Inexperienced",
       "Observationist"
+     ],
+     "titrePrimaireFr": "Relation",
+     "titreSecondaireFr": "pas mûr",
+     "titresFr": [
+      "Relation",
+      "pas mûr"
      ]
     },
     {
@@ -1271,6 +1881,12 @@
      "titres": [
       "Precocious",
       "Bounty"
+     ],
+     "titrePrimaireFr": "Récolte",
+     "titreSecondaireFr": "précoce",
+     "titresFr": [
+      "Récolte",
+      "précoce"
      ]
     },
     {
@@ -1279,6 +1895,12 @@
      "titres": [
       "Seasonal",
       "Tree"
+     ],
+     "titrePrimaireFr": "Fruit",
+     "titreSecondaireFr": "de saison",
+     "titresFr": [
+      "Fruit",
+      "de saison"
      ]
     },
     {
@@ -1287,6 +1909,12 @@
      "titres": [
       "Mature",
       "Kind"
+     ],
+     "titrePrimaireFr": "Variété",
+     "titreSecondaireFr": "bien mûr",
+     "titresFr": [
+      "Variété",
+      "bien mûr"
      ]
     },
     {
@@ -1295,6 +1923,12 @@
      "titres": [
       "Rotten",
       "Scent"
+     ],
+     "titrePrimaireFr": "Parfum",
+     "titreSecondaireFr": "putride",
+     "titresFr": [
+      "Parfum",
+      "putride"
      ]
     }
    ]
@@ -1304,6 +1938,8 @@
    "numero": 27,
    "nomEn": "Fruit Roots",
    "nomFr": "Fruits pour tous les goûts",
+   "objectifFr": "Planter les fruits demandés (ordre sans importance)",
+   "descriptionFr": "Les fruits cultivés à [nom de l'île] sont un régal, mais il existe d'autres variétés dans ce vaste monde. À chaque nouvelle variété que tu plantes sur cette île, tu empoches des miles Nook !",
    "conditionFr": "Planter chaque sorte de fruit : cerise, orange, poire, pêche, pomme et noix de coco",
    "condition": "Plant each type of fruit (cherry, orange, pear, peach, apple, and coconut)",
    "categorie": "Plant",
@@ -1316,6 +1952,12 @@
      "titres": [
       "Twin's",
       "Other Half"
+     ],
+     "titrePrimaireFr": "Cerise",
+     "titreSecondaireFr": "jumeau",
+     "titresFr": [
+      "Cerise",
+      "jumeau"
      ]
     },
     {
@@ -1324,6 +1966,12 @@
      "titres": [
       "Total",
       "Freshman"
+     ],
+     "titrePrimaireFr": "Orange",
+     "titreSecondaireFr": "gorgé de soleil",
+     "titresFr": [
+      "Orange",
+      "gorgé de soleil"
      ]
     },
     {
@@ -1332,6 +1980,12 @@
      "titres": [
       "Unpearable",
       "Pear"
+     ],
+     "titrePrimaireFr": "Poire",
+     "titreSecondaireFr": "de verger",
+     "titresFr": [
+      "Poire",
+      "de verger"
      ]
     },
     {
@@ -1340,6 +1994,12 @@
      "titres": [
       "Plucky",
       "Star"
+     ],
+     "titrePrimaireFr": "Pêche",
+     "titreSecondaireFr": "charnu",
+     "titresFr": [
+      "Pêche",
+      "charnu"
      ]
     },
     {
@@ -1349,6 +2009,12 @@
       "Crisp",
       "Mr. Popular",
       "Ms. Popular"
+     ],
+     "titrePrimaireFr": "Pomme",
+     "titreSecondaireFr": "croquant",
+     "titresFr": [
+      "Pomme",
+      "croquant"
      ]
     },
     {
@@ -1357,6 +2023,12 @@
      "titres": [
       "Tropically Grown",
       "Coconut"
+     ],
+     "titrePrimaireFr": "Noix de coco",
+     "titreSecondaireFr": "des tropiques",
+     "titresFr": [
+      "Noix de coco",
+      "des tropiques"
      ]
     }
    ]
@@ -1366,6 +2038,8 @@
    "numero": 28,
    "nomEn": "Shrubbery Hubbubbery",
    "nomFr": "La passion des pousses",
+   "objectifFr": "Planter un certain nombre d'arbustes",
+   "descriptionFr": "Planter des arbustes de différentes sortes, c'est l'assurance de vivre au milieu des fleurs en toute saison, oui, oui ! Alors variez les plaisirs et récoltez une avalanche de miles et de beauté.",
    "conditionFr": "Planter des arbustes (replanter un arbuste ne compte pas)",
    "condition": "Plant a specified number of shrubs (replanting existing shrubs does not count)",
    "categorie": "Plant",
@@ -1378,6 +2052,12 @@
      "titres": [
       "Verdant",
       "Wonder"
+     ],
+     "titrePrimaireFr": "Efflorescence",
+     "titreSecondaireFr": "verdoyant",
+     "titresFr": [
+      "Efflorescence",
+      "verdoyant"
      ]
     },
     {
@@ -1386,6 +2066,12 @@
      "titres": [
       "Unrestrained",
       "Sentinel"
+     ],
+     "titrePrimaireFr": "Tuteur",
+     "titreSecondaireFr": "en liberté",
+     "titresFr": [
+      "Tuteur",
+      "en liberté"
      ]
     },
     {
@@ -1394,6 +2080,12 @@
      "titres": [
       "Surprising",
       "Snake"
+     ],
+     "titrePrimaireFr": "Serpent",
+     "titreSecondaireFr": "surprenant",
+     "titresFr": [
+      "Serpent",
+      "surprenant"
      ]
     }
    ]
@@ -1403,6 +2095,8 @@
    "numero": 29,
    "nomEn": "Sprout Out Loud",
    "nomFr": "Retour à la terre",
+   "objectifFr": "Planter un certain nombre de légumes",
+   "descriptionFr": "Plante des pousses potagères partout sur l’île pour récolter une profusion de produits frais ! Que ce soit dans un petit jardin ou un grand champ, apporte ton soutien à l’initiative agricole de Nook Inc. ! Oui oui !",
    "conditionFr": "Planter des pousses de légumes (replanter ne compte pas)",
    "condition": "Plant a specified number of produce sprouts (replanting existing sprouts does not count)",
    "categorie": "Vegetable",
@@ -1456,6 +2150,8 @@
    "numero": 30,
    "nomEn": "Executive Producer",
    "nomFr": "Frais les légumes",
+   "objectifFr": "Récolter un certain nombre de légumes",
+   "descriptionFr": "Rien de plus gratifiant que de récolter de beaux légumes obtenus à la sueur de son front, oui oui ! Alors va vite profiter du fruit de ton labeur… citrouilles, carottes, cannes à sucre et pommes de terre",
    "conditionFr": "Récolter des légumes",
    "condition": "Harvest a specified number of produce",
    "categorie": "Vegetable",
@@ -1508,7 +2204,9 @@
    "id": "SellShell",
    "numero": 31,
    "nomEn": "Go Ahead. Be Shellfish!",
-   "nomFr": "Les Fruits de la mer",
+   "nomFr": "Les fruits de la mer",
+   "objectifFr": "Vendre un certain nombre de coquillages",
+   "descriptionFr": "Nook Inc. entend favoriser le commerce de coquillages en récompensant les vendeurs avec des miles ! Alors bonne collecte à toi, et n'hésite pas à faire d'une pierre deux coups en visant en priorité les plus chers !",
    "conditionFr": "Vendre des coquillages",
    "condition": "Sell a specified number of seashells",
    "categorie": "Fish",
@@ -1521,6 +2219,12 @@
      "titres": [
       "Shell-Grabbing",
       "Shell Fan"
+     ],
+     "titrePrimaireFr": "Bigorneau",
+     "titreSecondaireFr": "des fonds marins",
+     "titresFr": [
+      "Bigorneau",
+      "des fonds marins"
      ]
     },
     {
@@ -1529,6 +2233,12 @@
      "titres": [
       "Seashore",
       "Seashell Seller"
+     ],
+     "titrePrimaireFr": "Palourde",
+     "titreSecondaireFr": "vide",
+     "titresFr": [
+      "Palourde",
+      "vide"
      ]
     },
     {
@@ -1537,6 +2247,12 @@
      "titres": [
       "Shifty",
       "Shellector"
+     ],
+     "titrePrimaireFr": "Praire",
+     "titreSecondaireFr": "nacré",
+     "titresFr": [
+      "Praire",
+      "nacré"
      ]
     },
     {
@@ -1545,6 +2261,12 @@
      "titres": [
       "Over-Shelled",
       "Shell Master"
+     ],
+     "titrePrimaireFr": "Huître",
+     "titreSecondaireFr": "perlier",
+     "titresFr": [
+      "Huître",
+      "perlier"
      ]
     },
     {
@@ -1554,6 +2276,12 @@
       "Shellfish",
       "Shellaborator",
       "Shellarina"
+     ],
+     "titrePrimaireFr": "Conque",
+     "titreSecondaireFr": "en porcelaine",
+     "titresFr": [
+      "Conque",
+      "en porcelaine"
      ]
     }
    ]
@@ -1563,6 +2291,8 @@
    "numero": 32,
    "nomEn": "Clam and Collected",
    "nomFr": "Pêche à la palourde",
+   "objectifFr": "Déterrer un certain nombre de palourdes",
+   "descriptionFr": "Si t'as des palourdes dans la poche, les miles Nook sont tout proches ! Oui, oui, les palourdes rapportent des miles... Recevoir un cadeau pour se balader sur la plage, tu avoueras que c'est royal !",
    "conditionFr": "Déterrer des palourdes",
    "condition": "Dig up a specified number of clams",
    "categorie": "Fish",
@@ -1575,6 +2305,12 @@
      "titres": [
       "Tidal",
       "Season"
+     ],
+     "titrePrimaireFr": "Saison",
+     "titreSecondaireFr": "des grandes marées",
+     "titresFr": [
+      "Saison",
+      "des grandes marées"
      ]
     },
     {
@@ -1583,6 +2319,12 @@
      "titres": [
       "Ready",
       "Coast Dweller"
+     ],
+     "titrePrimaireFr": "Plagiste",
+     "titreSecondaireFr": "pas lourd",
+     "titresFr": [
+      "Plagiste",
+      "pas lourd"
      ]
     },
     {
@@ -1591,6 +2333,12 @@
      "titres": [
       "Buried",
       "Genius"
+     ],
+     "titrePrimaireFr": "Génie",
+     "titreSecondaireFr": "ensablé",
+     "titresFr": [
+      "Génie",
+      "ensablé"
      ]
     },
     {
@@ -1599,6 +2347,12 @@
      "titres": [
       "Rare",
       "Prodigy"
+     ],
+     "titrePrimaireFr": "Prodige",
+     "titreSecondaireFr": "rare",
+     "titresFr": [
+      "Prodige",
+      "rare"
      ]
     },
     {
@@ -1607,6 +2361,12 @@
      "titres": [
       "Water's Edge",
       "Mermaid"
+     ],
+     "titrePrimaireFr": "Sirène",
+     "titreSecondaireFr": "du littoral",
+     "titresFr": [
+      "Sirène",
+      "du littoral"
      ]
     }
    ]
@@ -1616,6 +2376,8 @@
    "numero": 33,
    "nomEn": "Trash Fishin'",
    "nomFr": "Déchets pêchés",
+   "objectifFr": "Pêcher un certain nombre de détritus",
+   "descriptionFr": "Tu travailles si dur pour que notre île reste propre... que tu en arrives à nettoyer les rivières à la canne à pêche ! Tu as bien mérité quelques miles Nook pour cela, oui, oui !",
    "conditionFr": "Pêcher des déchets (canettes, pneus, bottes)",
    "condition": "Fish a specified number of trash (cans, tires, or boots)",
    "categorie": "Fish",
@@ -1628,6 +2390,12 @@
      "titres": [
       "Untossable",
       "Trash"
+     ],
+     "titrePrimaireFr": "Balayeur",
+     "titreSecondaireFr": "fait pour durer",
+     "titresFr": [
+      "Balayeur",
+      "fait pour durer"
      ]
     },
     {
@@ -1636,6 +2404,12 @@
      "titres": [
       "Eco-Friendly",
       "Ecologist"
+     ],
+     "titrePrimaireFr": "Écolo",
+     "titreSecondaireFr": "responsable",
+     "titresFr": [
+      "Écolo",
+      "responsable"
      ]
     },
     {
@@ -1644,6 +2418,12 @@
      "titres": [
       "Waterway",
       "Cleaner"
+     ],
+     "titrePrimaireFr": "Nettoyeur",
+     "titreSecondaireFr": "des cours d'eau",
+     "titresFr": [
+      "Nettoyeur",
+      "des cours d'eau"
      ]
     }
    ]
@@ -1653,6 +2433,8 @@
    "numero": 34,
    "nomEn": "Cast Master",
    "nomFr": "Maître-pêcheur",
+   "objectifFr": "Pêcher un certain nombre de poissons d'affilée",
+   "descriptionFr": "Lance soigneusement ta ligne si tu veux remonter cette récompense en miles... pour laquelle tu devras pêcher plusieurs poissons d'affilée sans en laisser s'échapper un seul !",
    "conditionFr": "Pêcher des poissons d'affilée sans en laisser filer un seul",
    "condition": "Fish a specified number of fish in a single streak without any getting away",
    "categorie": "Fish",
@@ -1665,6 +2447,12 @@
      "titres": [
       "Mistakenly Caught",
       "Fish"
+     ],
+     "titrePrimaireFr": "Poisson",
+     "titreSecondaireFr": "attrapé par erreur",
+     "titresFr": [
+      "Poisson",
+      "attrapé par erreur"
      ]
     },
     {
@@ -1673,6 +2461,12 @@
      "titres": [
       "Bait-Snatching",
       "Frenzy"
+     ],
+     "titrePrimaireFr": "Frénésie",
+     "titreSecondaireFr": "mordeur",
+     "titresFr": [
+      "Frénésie",
+      "mordeur"
      ]
     },
     {
@@ -1681,6 +2475,12 @@
      "titres": [
       "Wave-Tossed",
       "Life-Form"
+     ],
+     "titrePrimaireFr": "Forme de vie",
+     "titreSecondaireFr": "aquatique",
+     "titresFr": [
+      "Forme de vie",
+      "aquatique"
      ]
     }
    ]
@@ -1690,6 +2490,8 @@
    "numero": 35,
    "nomEn": "Dream House",
    "nomFr": "Maison de rêve",
+   "objectifFr": "Construire puis agrandir sa maison un certain nombre de fois",
+   "descriptionFr": "Aucune maison n'est plus confortable que celle qu'on s'est construite soi-même ! Pour le confort de tous, j'ai décidé de donner des miles Nook à ceux qui construisent ou agrandissent leur propre maison !",
    "conditionFr": "Agrandir ta maison",
    "condition": "Expand your home a specified number of times",
    "categorie": "Event",
@@ -1702,6 +2504,12 @@
      "titres": [
       "One-Room",
       "Loner"
+     ],
+     "titrePrimaireFr": "Solitaire",
+     "titreSecondaireFr": "à une pièce",
+     "titresFr": [
+      "Solitaire",
+      "à une pièce"
      ]
     },
     {
@@ -1710,6 +2518,12 @@
      "titres": [
       "Single-Occupant",
       "Beginner"
+     ],
+     "titrePrimaireFr": "Jeune premier/première",
+     "titreSecondaireFr": "qui vit seul",
+     "titresFr": [
+      "Jeune premier/première",
+      "qui vit seul"
      ]
     },
     {
@@ -1718,6 +2532,12 @@
      "titres": [
       "Homey",
       "Sentiment"
+     ],
+     "titrePrimaireFr": "Sensation",
+     "titreSecondaireFr": "douillet",
+     "titresFr": [
+      "Sensation",
+      "douillet"
      ]
     },
     {
@@ -1726,6 +2546,12 @@
      "titres": [
       "Second-Floor",
       "Landlord"
+     ],
+     "titrePrimaireFr": "Propriétaire",
+     "titreSecondaireFr": "du premier étage",
+     "titresFr": [
+      "Propriétaire",
+      "du premier étage"
      ]
     },
     {
@@ -1734,6 +2560,12 @@
      "titres": [
       "Basement",
       "Backbone"
+     ],
+     "titrePrimaireFr": "Pilier",
+     "titreSecondaireFr": "du sous-sol",
+     "titresFr": [
+      "Pilier",
+      "du sous-sol"
      ]
     }
    ]
@@ -1743,6 +2575,8 @@
    "numero": 36,
    "nomEn": "Decorated Decorator",
    "nomFr": "Décorateur décoré",
+   "objectifFr": "Obtenir la note S de l'Académie des Joyeux Décorateurs",
+   "descriptionFr": "L'Académie des Joyeux Décorateurs t'a décerné un S ! Voici quelques miles Nook pour remercier la source d'inspiration décoratrice principale de l'île !",
    "conditionFr": "Obtenir le rang S à l'Académie des Joyeux Décorateurs",
    "condition": "Get an S ranking from the Happy Home Academy",
    "categorie": "Event",
@@ -1755,6 +2589,12 @@
      "titres": [
       "Happy",
       "Overachiever"
+     ],
+     "titrePrimaireFr": "Surdoué",
+     "titreSecondaireFr": "heureux",
+     "titresFr": [
+      "Surdoué",
+      "heureux"
      ]
     }
    ]
@@ -1764,6 +2604,8 @@
    "numero": 37,
    "nomEn": "Hoard Reward",
    "nomFr": "De l'art de meubler",
+   "objectifFr": "Placer un certain nombre de meubles dans sa maison",
+   "descriptionFr": "Offre des meubles à ta maison ! Nook Inc. t'offre des miles en fonction du nombre de meubles d'intérieur que tu possèdes. Ton foyer gagne en confort, et tes miles décollent !",
    "conditionFr": "Placer des meubles dans ta maison",
    "condition": "Place a specified number of furniture in your house",
    "categorie": "Event",
@@ -1776,6 +2618,12 @@
      "titres": [
       "Interior",
       "Sort"
+     ],
+     "titrePrimaireFr": "Type.Nana",
+     "titreSecondaireFr": "d'intérieur",
+     "titresFr": [
+      "Type.Nana",
+      "d'intérieur"
      ]
     },
     {
@@ -1784,6 +2632,12 @@
      "titres": [
       "Tentative",
       "Remodeler"
+     ],
+     "titrePrimaireFr": "Redécorateur/Redécoratrice",
+     "titreSecondaireFr": "à ses heures",
+     "titresFr": [
+      "Redécorateur/Redécoratrice",
+      "à ses heures"
      ]
     },
     {
@@ -1792,6 +2646,12 @@
      "titres": [
       "Comparative",
       "Sundries Fan"
+     ],
+     "titrePrimaireFr": "Fan de bibelots",
+     "titreSecondaireFr": "relatif",
+     "titresFr": [
+      "Fan de bibelots",
+      "relatif"
      ]
     },
     {
@@ -1800,6 +2660,12 @@
      "titres": [
       "Assumed",
       "Appliance Fan"
+     ],
+     "titrePrimaireFr": "Fan d'électroménager",
+     "titreSecondaireFr": "assumé.e",
+     "titresFr": [
+      "Fan d'électroménager",
+      "assumé.e"
      ]
     },
     {
@@ -1808,6 +2674,12 @@
      "titres": [
       "Abounding",
       "Interior-Design Fan"
+     ],
+     "titrePrimaireFr": "Fan de déco",
+     "titreSecondaireFr": "nanti.e",
+     "titresFr": [
+      "Fan de déco",
+      "nanti.e"
      ]
     }
    ]
@@ -1817,6 +2689,8 @@
    "numero": 38,
    "nomEn": "Good Things in Store!",
    "nomFr": "Un peu d'ordre",
+   "objectifFr": "Ranger un certain nombre de meubles dans son espace de rangement",
+   "descriptionFr": "Tu recevras des miles en fonction du nombre d'objets placés dans ton espace de rangement ! La vie sur notre île n'en sera que plus plaisante encore, oui, oui.",
    "conditionFr": "Ranger des objets dans le stockage de ta maison",
    "condition": "Store a specified number of items in your house storage",
    "categorie": "Event",
@@ -1829,6 +2703,12 @@
      "titres": [
       "Overstuffed",
       "Stylist"
+     ],
+     "titrePrimaireFr": "Styliste",
+     "titreSecondaireFr": "surchargé",
+     "titresFr": [
+      "Styliste",
+      "surchargé"
      ]
     },
     {
@@ -1837,6 +2717,12 @@
      "titres": [
       "Partially Obscured",
       "Talent"
+     ],
+     "titrePrimaireFr": "Talent",
+     "titreSecondaireFr": "dissimulé",
+     "titresFr": [
+      "Talent",
+      "dissimulé"
      ]
     },
     {
@@ -1845,6 +2731,12 @@
      "titres": [
       "At-Capacity",
       "Manager"
+     ],
+     "titrePrimaireFr": "Gérant",
+     "titreSecondaireFr": "à la limite",
+     "titresFr": [
+      "Gérant",
+      "à la limite"
      ]
     },
     {
@@ -1853,6 +2745,12 @@
      "titres": [
       "Self-Possessed",
       "Coordinator"
+     ],
+     "titrePrimaireFr": "Coordinateur",
+     "titreSecondaireFr": "maître de lui-même",
+     "titresFr": [
+      "Coordinateur",
+      "maître de lui-même"
      ]
     },
     {
@@ -1861,6 +2759,12 @@
      "titres": [
       "Invulnerable",
       "Life Hacker"
+     ],
+     "titrePrimaireFr": "Débrouillard",
+     "titreSecondaireFr": "invulnérable",
+     "titresFr": [
+      "Débrouillard",
+      "invulnérable"
      ]
     }
    ]
@@ -1870,6 +2774,8 @@
    "numero": 39,
    "nomEn": "Remarkable Remodeler",
    "nomFr": "Déco à la chaîne",
+   "objectifFr": "Modifier sa maison un certain nombre de fois",
+   "descriptionFr": "Tu viens de redécorer ta maison, n'est-ce pas ? Elle est méconnaissable ! Je t'offre des miles chaque fois que tu la remodifies, alors laisse libre cours à ton imagination !",
    "conditionFr": "Changer l'extérieur de ta maison",
    "condition": "Remodel your home's exterior a specified number of times",
    "categorie": "Event",
@@ -1882,6 +2788,12 @@
      "titres": [
       "Home",
       "Transformer"
+     ],
+     "titrePrimaireFr": "Transformiste",
+     "titreSecondaireFr": "de maison",
+     "titresFr": [
+      "Transformiste",
+      "de maison"
      ]
     },
     {
@@ -1890,6 +2802,12 @@
      "titres": [
       "Dreamy",
       "Dreamer"
+     ],
+     "titrePrimaireFr": "Rêveur",
+     "titreSecondaireFr": "onirique",
+     "titresFr": [
+      "Rêveur",
+      "onirique"
      ]
     },
     {
@@ -1898,6 +2816,12 @@
      "titres": [
       "Quintessential",
       "Space"
+     ],
+     "titrePrimaireFr": "Espace",
+     "titreSecondaireFr": "quintessentiel",
+     "titresFr": [
+      "Espace",
+      "quintessentiel"
      ]
     }
    ]
@@ -1907,6 +2831,8 @@
    "numero": 40,
    "nomEn": "Smile Isle",
    "nomFr": "Aider son prochain",
+   "objectifFr": "Rendre service aux villageois un certain nombre de fois",
+   "descriptionFr": "Une bonne action trouve sa récompense dans les yeux embués de reconnaissance émue de la personne à qui on rend service. Ceci dit, quelques miles Nook ne nuisent pas, non, non !",
    "conditionFr": "Rendre service aux habitants (par exemple rapporter un objet perdu)",
    "condition": "Fulfill a specified number of requests from residents (such as returning lost items)",
    "categorie": "Communication",
@@ -1919,6 +2845,12 @@
      "titres": [
       "Kindly",
       "Standard"
+     ],
+     "titrePrimaireFr": "M./Mme Tout-le-monde",
+     "titreSecondaireFr": "aimable",
+     "titresFr": [
+      "M./Mme Tout-le-monde",
+      "aimable"
      ]
     },
     {
@@ -1927,6 +2859,12 @@
      "titres": [
       "Reliable",
       "Ally"
+     ],
+     "titrePrimaireFr": "Allié",
+     "titreSecondaireFr": "fiable",
+     "titresFr": [
+      "Allié",
+      "fiable"
      ]
     },
     {
@@ -1935,6 +2873,12 @@
      "titres": [
       "Generous",
       "Supervisor"
+     ],
+     "titrePrimaireFr": "Superviseur",
+     "titreSecondaireFr": "généreux",
+     "titresFr": [
+      "Superviseur",
+      "généreux"
      ]
     },
     {
@@ -1943,6 +2887,12 @@
      "titres": [
       "Exalted",
       "Savior"
+     ],
+     "titrePrimaireFr": "Sauveur",
+     "titreSecondaireFr": "exalté",
+     "titresFr": [
+      "Sauveur",
+      "exalté"
      ]
     },
     {
@@ -1952,6 +2902,12 @@
       "Foolhardy",
       "Hero",
       "Heroine"
+     ],
+     "titrePrimaireFr": "Héros",
+     "titreSecondaireFr": "intrépide",
+     "titresFr": [
+      "Héros",
+      "intrépide"
      ]
     }
    ]
@@ -1961,6 +2917,8 @@
    "numero": 41,
    "nomEn": "Reaction Ruler",
    "nomFr": "La tactique des mimiques",
+   "objectifFr": "Apprendre un certain nombre de mimiques",
+   "descriptionFr": "Tu as appris une mimique ! Quel meilleur moyen de fêter ça qu'en t'offrant des... miles Nook, hm ? Les mimiques t'aident à t'exprimer, je ne peux donc que t'encourager à les apprendre.",
    "conditionFr": "Apprendre des gestes",
    "condition": "Learn a specified number of reactions",
    "categorie": "Communication",
@@ -1973,6 +2931,12 @@
      "titres": [
       "Overacting",
       "Neophyte"
+     ],
+     "titrePrimaireFr": "Novice",
+     "titreSecondaireFr": "cabotineur",
+     "titresFr": [
+      "Novice",
+      "cabotineur"
      ]
     },
     {
@@ -1981,6 +2945,12 @@
      "titres": [
       "Apprentice",
       "Dancer"
+     ],
+     "titrePrimaireFr": "Danseur",
+     "titreSecondaireFr": "apprenti",
+     "titresFr": [
+      "Danseur",
+      "apprenti"
      ]
     },
     {
@@ -1989,6 +2959,12 @@
      "titres": [
       "Dad-Joking",
       "Semiprofessional"
+     ],
+     "titrePrimaireFr": "Semi-pro",
+     "titreSecondaireFr": "à l'humour douteux",
+     "titresFr": [
+      "Semi-pro",
+      "à l'humour douteux"
      ]
     },
     {
@@ -1997,6 +2973,12 @@
      "titres": [
       "Solo",
       "Comedian"
+     ],
+     "titrePrimaireFr": "Humoriste",
+     "titreSecondaireFr": "solo",
+     "titresFr": [
+      "Humoriste",
+      "solo"
      ]
     },
     {
@@ -2005,6 +2987,12 @@
      "titres": [
       "Super-Popular",
       "Mega Star"
+     ],
+     "titrePrimaireFr": "Méga star",
+     "titreSecondaireFr": "en haut de l'affiche",
+     "titresFr": [
+      "Méga star",
+      "en haut de l'affiche"
      ]
     }
    ]
@@ -2013,7 +3001,9 @@
    "id": "TakePicture",
    "numero": 42,
    "nomEn": "Island Shutterbug",
-   "nomFr": "Y'a pas photo",
+   "nomFr": "Y a pas photo",
+   "objectifFr": "Prendre une photo",
+   "descriptionFr": "N'hésite pas à dégainer ton appareil photo, à faire sortir le petit oiseau, et à montrer tes clichés autour de toi ! Compositions avant-gardistes ou photos compulsives, il n'y a pas de mauvaise occasion. Non, non !",
    "conditionFr": "Prendre ta première photo avec l'appli Appareil photo du NookPhone (la capture d'écran ne compte pas)",
    "condition": "Awarded the first time you take a photo using the camera app on the NookPhone (screenshot button does not count, must use the app)",
    "categorie": "Smartphone",
@@ -2026,6 +3016,12 @@
      "titres": [
       "Photogenic",
       "Photographer"
+     ],
+     "titrePrimaireFr": "Photographe",
+     "titreSecondaireFr": "photogénique",
+     "titresFr": [
+      "Photographe",
+      "photogénique"
      ]
     }
    ]
@@ -2035,6 +3031,8 @@
    "numero": 43,
    "nomEn": "Edit Credit",
    "nomFr": "Passeport en ordre",
+   "objectifFr": "Modifier son passeport",
+   "descriptionFr": "Certaines informations du passeport peuvent être modifiées ! Nook Inc. encourage la personnalisation en donnant des miles Nook à ceux qui font l'effort de s'approprier... leur identité. Oui, oui !",
    "conditionFr": "Modifier ton passeport pour la première fois",
    "condition": "Awarded the first time you edit your passport.",
    "categorie": "Smartphone",
@@ -2047,6 +3045,12 @@
      "titres": [
       "Future",
       "Traveler"
+     ],
+     "titrePrimaireFr": "Voyageur/Voyageuse",
+     "titreSecondaireFr": "du futur",
+     "titresFr": [
+      "Voyageur/Voyageuse",
+      "du futur"
      ]
     }
    ]
@@ -2056,7 +3060,8 @@
    "numero": 44,
    "nomEn": "NookPhone Life",
    "nomFr": "Accro à l'écran",
-   "nomFrNonOfficiel": true,
+   "objectifFr": "Utiliser son NookPhone 10 fois",
+   "descriptionFr": "Ça y est, tu as ton NookPhone bien en main ? Si tu lis ça, probablement ! Continue à en exploiter les merveilleuses possibilités et tu recevras des miles Nook en récompense !",
    "conditionFr": "Ouvrir ton NookPhone 10 fois",
    "condition": "Awarded after the 10th time you open your NookPhone",
    "categorie": "Smartphone",
@@ -2069,6 +3074,12 @@
      "titres": [
       "Smartphone",
       "Savant"
+     ],
+     "titrePrimaireFr": "Utilisateur/Utilisatrice",
+     "titreSecondaireFr": "du NookPhone",
+     "titresFr": [
+      "Utilisateur/Utilisatrice",
+      "du NookPhone"
      ]
     }
    ]
@@ -2077,8 +3088,9 @@
    "id": "BootPhone",
    "numero": 45,
    "nomEn": "That's One Smart Phone",
-   "nomFr": "Profane du Nookphone",
-   "nomFrNonOfficiel": true,
+   "nomFr": "Profane du NookPhone",
+   "objectifFr": "Utiliser son NookPhone 1 000 fois",
+   "descriptionFr": "Le rêve, pour un fabricant de smartphone, c'est que le client s'en serve au maximum de son potentiel. C'est du moins le point de vue de Nook Inc. Du coup voici des miles juste pour avoir utilisé ton appareil !",
    "conditionFr": "Ouvrir ton NookPhone 1 000 fois",
    "condition": "Awarded after the 1000th time you open your NookPhone",
    "categorie": "Smartphone",
@@ -2091,6 +3103,12 @@
      "titres": [
       "Digital-Age",
       "Child"
+     ],
+     "titrePrimaireFr": "Galopin/Fillette",
+     "titreSecondaireFr": "de la génération Z",
+     "titresFr": [
+      "Galopin/Fillette",
+      "de la génération Z"
      ]
     }
    ]
@@ -2100,6 +3118,8 @@
    "numero": 46,
    "nomEn": "Shop to It",
    "nomFr": "Amples emplettes",
+   "objectifFr": "Acheter des choses sur Nook Shopping un certain nombre de fois",
+   "descriptionFr": "Ce n'est pas parce qu'on vit sur une île qu'il faut se priver des petits plaisirs de la vie, non, non. N'hésite donc pas à utiliser Nook Shopping. En plus, cela te rapportera des miles !",
    "conditionFr": "Commander dans le catalogue Nook Shopping",
    "condition": "Number of times you've ordered from the Nook Shopping catalog",
    "categorie": "Smartphone",
@@ -2112,6 +3132,12 @@
      "titres": [
       "Internet",
       "Surfer"
+     ],
+     "titrePrimaireFr": "Surfeur",
+     "titreSecondaireFr": "sur Internet",
+     "titresFr": [
+      "Surfeur",
+      "sur Internet"
      ]
     },
     {
@@ -2120,6 +3146,12 @@
      "titres": [
       "Connected",
       "Reviewer"
+     ],
+     "titrePrimaireFr": "Éditeur",
+     "titreSecondaireFr": "connecté",
+     "titresFr": [
+      "Éditeur",
+      "connecté"
      ]
     },
     {
@@ -2128,6 +3160,12 @@
      "titres": [
       "Widely Accepted",
       "Connector"
+     ],
+     "titrePrimaireFr": "Intermédiaire",
+     "titreSecondaireFr": "renommé",
+     "titresFr": [
+      "Intermédiaire",
+      "renommé"
      ]
     },
     {
@@ -2136,6 +3174,12 @@
      "titres": [
       "Disconnected",
       "Worrywart"
+     ],
+     "titrePrimaireFr": "Éternel angoissé",
+     "titreSecondaireFr": "hors ligne",
+     "titresFr": [
+      "Éternel angoissé",
+      "hors ligne"
      ]
     },
     {
@@ -2144,6 +3188,12 @@
      "titres": [
       "Always-On",
       "Bigwig"
+     ],
+     "titrePrimaireFr": "Gros bonnet",
+     "titreSecondaireFr": "toujours en ligne",
+     "titresFr": [
+      "Gros bonnet",
+      "toujours en ligne"
      ]
     }
    ]
@@ -2153,6 +3203,8 @@
    "numero": 47,
    "nomEn": "Growing Collection",
    "nomFr": "Collectionnite",
+   "objectifFr": "Ajouter un certain nombre d'objets au catalogue",
+   "descriptionFr": "Tu sais que chaque meuble et chaque tenue que tu achètes vient s'ajouter à ton catalogue Nook Shopping. Mais savais-tu qu'en enrichissant ton catalogue tu pouvais gagner des miles ? Maintenant, oui, oui !",
    "conditionFr": "Ajouter des meubles différents à ton catalogue",
    "condition": "Number of unique furniture pieces you've added to your catalog",
    "categorie": "Smartphone",
@@ -2165,6 +3217,12 @@
      "titres": [
       "Casual",
       "Materialist"
+     ],
+     "titrePrimaireFr": "Avare",
+     "titreSecondaireFr": "du dimanche",
+     "titresFr": [
+      "Avare",
+      "du dimanche"
      ]
     },
     {
@@ -2173,6 +3231,12 @@
      "titres": [
       "Curious",
       "Force"
+     ],
+     "titrePrimaireFr": "Force",
+     "titreSecondaireFr": "fouineur",
+     "titresFr": [
+      "Force",
+      "fouineur"
      ]
     },
     {
@@ -2181,6 +3245,12 @@
      "titres": [
       "Greedy",
       "Collector"
+     ],
+     "titrePrimaireFr": "Collectionneur",
+     "titreSecondaireFr": "mercantile",
+     "titresFr": [
+      "Collectionneur",
+      "mercantile"
      ]
     },
     {
@@ -2189,6 +3259,12 @@
      "titres": [
       "Materialistic",
       "Avatar"
+     ],
+     "titrePrimaireFr": "Avatar",
+     "titreSecondaireFr": "matérialiste",
+     "titresFr": [
+      "Avatar",
+      "matérialiste"
      ]
     },
     {
@@ -2197,6 +3273,12 @@
      "titres": [
       "Legendary",
       "Walking Dictionary"
+     ],
+     "titrePrimaireFr": "Dico ambulant",
+     "titreSecondaireFr": "de légende",
+     "titresFr": [
+      "Dico ambulant",
+      "de légende"
      ]
     }
    ]
@@ -2205,7 +3287,9 @@
    "id": "AchieveAppQuest",
    "numero": 48,
    "nomEn": "Nook Miles for Miles!",
-   "nomFr": "Chaîne de Miles",
+   "nomFr": "Chaîne de miles",
+   "objectifFr": "Gagner des miles Nook en remplissant les objectifs Miles Nook +",
+   "descriptionFr": "Voilà que gagner des miles rapporte des miles, à présent ! C'est une histoire sans fin ! Ma foi, continue sur ta lancée, nous verrons bien où tout cela nous mène !",
    "conditionFr": "Réussir des tâches Miles Nook+",
    "condition": "Number of Nook Miles+ goals you've completed",
    "categorie": "Smartphone",
@@ -2218,6 +3302,12 @@
      "titres": [
       "So-Called",
       "Ground Traveler"
+     ],
+     "titrePrimaireFr": "Baroudeur",
+     "titreSecondaireFr": "autoproclamé",
+     "titresFr": [
+      "Baroudeur",
+      "autoproclamé"
      ]
     },
     {
@@ -2226,6 +3316,12 @@
      "titres": [
       "Novice",
       "Rookie"
+     ],
+     "titrePrimaireFr": "Néophyte",
+     "titreSecondaireFr": "débutant",
+     "titresFr": [
+      "Néophyte",
+      "débutant"
      ]
     },
     {
@@ -2234,6 +3330,12 @@
      "titres": [
       "Wide-Ranging",
       "Hobbyist"
+     ],
+     "titrePrimaireFr": "Passionné",
+     "titreSecondaireFr": "touche-à-tout",
+     "titresFr": [
+      "Passionné",
+      "touche-à-tout"
      ]
     },
     {
@@ -2242,6 +3344,12 @@
      "titres": [
       "Perfectionist",
       "Go-Getter"
+     ],
+     "titrePrimaireFr": "Fonceur",
+     "titreSecondaireFr": "perfectionniste",
+     "titresFr": [
+      "Fonceur",
+      "perfectionniste"
      ]
     },
     {
@@ -2250,6 +3358,12 @@
      "titres": [
       "Year-Round",
       "Dynamo"
+     ],
+     "titrePrimaireFr": "Bosseur",
+     "titreSecondaireFr": "infatigable",
+     "titresFr": [
+      "Bosseur",
+      "infatigable"
      ]
     }
    ]
@@ -2259,6 +3373,8 @@
    "numero": 49,
    "nomEn": "First-Time Buyer",
    "nomFr": "L'achat qui rapporte",
+   "objectifFr": "Acheter un objet",
+   "descriptionFr": "Tu ne recevras pas de miles à chacun de tes achats sur l'île, mais il convient de célébrer le premier d'entre eux ! Voici quelques miles de la part de Nook Inc.",
    "conditionFr": "Acheter un objet dans une boutique pour la première fois",
    "condition": "Awarded the first time you purchase an item from a shop",
    "categorie": "Money",
@@ -2271,6 +3387,12 @@
      "titres": [
       "Full-Fledged",
       "Consumer"
+     ],
+     "titrePrimaireFr": "Consommateur/Consommatrice",
+     "titreSecondaireFr": "accompli",
+     "titresFr": [
+      "Consommateur/Consommatrice",
+      "accompli"
      ]
     }
    ]
@@ -2280,6 +3402,8 @@
    "numero": 50,
    "nomEn": "Seller of Unwanted Stuff",
    "nomFr": "Seconde main",
+   "objectifFr": "Vendre un objet",
+   "descriptionFr": "Vendre ce dont tu n'as pas besoin est un excellent moyen de se débarrasser du superflu tout en ramassant quelques clochettes ! Et même, pour ta première vente, quelques miles supplémentaires !",
    "conditionFr": "Vendre un objet dans une boutique pour la première fois",
    "condition": "Awarded the first time you sell an item to a shop",
    "categorie": "Money",
@@ -2292,6 +3416,12 @@
      "titres": [
       "Down-And-Out",
       "Eventuality"
+     ],
+     "titrePrimaireFr": "Fauché",
+     "titreSecondaireFr": "potentiel",
+     "titresFr": [
+      "Fauché",
+      "potentiel"
      ]
     }
    ]
@@ -2301,6 +3431,8 @@
    "numero": 51,
    "nomEn": "Moving Fees Paid!",
    "nomFr": "Prêt payé !",
+   "objectifFr": "Rembourser ses frais d'installation",
+   "descriptionFr": "Merci d'avoir réglé tous tes frais d'installation sur l'île, il y a de quoi être fier ! Voici quelques miles Nook en guise de cadeau bien mérité !",
    "conditionFr": "Payer tes frais d'installation avec des Miles Nook",
    "condition": "Awarded when you pay off your initial loan using Nook Miles",
    "categorie": "Money",
@@ -2313,6 +3445,12 @@
      "titres": [
       "Autonomous",
       "Life"
+     ],
+     "titrePrimaireFr": "Avant-gardiste",
+     "titreSecondaireFr": "libre",
+     "titresFr": [
+      "Avant-gardiste",
+      "libre"
      ]
     }
    ]
@@ -2322,6 +3460,8 @@
    "numero": 52,
    "nomEn": "Bell Ringer",
    "nomFr": "Perce-oseille",
+   "objectifFr": "Dépenser un certain nombre de clochettes",
+   "descriptionFr": "Quand tu dépenses tes clochettes, tu fais tourner l'économie de l'île, oui, oui ! Pour t'encourager à ouvrir les vannes de ton porte-monnaie, je te récompenserai en miles Nook à hauteur de tes dépenses !",
    "conditionFr": "Dépenser des clochettes dans les boutiques",
    "condition": "Number of total bells you've spent in shops",
    "categorie": "Money",
@@ -2334,6 +3474,12 @@
      "titres": [
       "Invested",
       "Shopaholic"
+     ],
+     "titrePrimaireFr": "Client compulsif",
+     "titreSecondaireFr": "volontaire",
+     "titresFr": [
+      "Client compulsif",
+      "volontaire"
      ]
     },
     {
@@ -2342,6 +3488,12 @@
      "titres": [
       "Thrifty",
       "Family Member"
+     ],
+     "titrePrimaireFr": "Connaissance",
+     "titreSecondaireFr": "économe",
+     "titresFr": [
+      "Connaissance",
+      "économe"
      ]
     },
     {
@@ -2350,6 +3502,12 @@
      "titres": [
       "Covetous",
       "Personality"
+     ],
+     "titrePrimaireFr": "Personnalité",
+     "titreSecondaireFr": "cupide",
+     "titresFr": [
+      "Personnalité",
+      "cupide"
      ]
     },
     {
@@ -2358,6 +3516,12 @@
      "titres": [
       "Wasteful",
       "Celebrity"
+     ],
+     "titrePrimaireFr": "Célébrité",
+     "titreSecondaireFr": "dépensier",
+     "titresFr": [
+      "Célébrité",
+      "dépensier"
      ]
     },
     {
@@ -2366,6 +3530,12 @@
      "titres": [
       "Name-Dropping",
       "VIP"
+     ],
+     "titrePrimaireFr": "VIP",
+     "titreSecondaireFr": "prétentieux",
+     "titresFr": [
+      "VIP",
+      "prétentieux"
      ]
     }
    ]
@@ -2375,6 +3545,8 @@
    "numero": 53,
    "nomEn": "Miles for Stalkholders",
    "nomFr": "Capitalisme vert",
+   "objectifFr": "Acheter des navets à Porcelette",
+   "descriptionFr": "J'ai décidé de donner des miles Nook aux résidents qui investissent dans le navet. Achète à bas prix, revends à la hausse et empoche la différence ! (Attention, les navets pourrissent au bout d'une semaine.)",
    "conditionFr": "Acheter des navets pour la première fois",
    "condition": "Awarded the first time you purchase turnips",
    "categorie": "Money",
@@ -2387,6 +3559,12 @@
      "titres": [
       "Weekend",
       "Stalkholder"
+     ],
+     "titrePrimaireFr": "Boursicoteur",
+     "titreSecondaireFr": "du week-end",
+     "titresFr": [
+      "Boursicoteur",
+      "du week-end"
      ]
     }
    ]
@@ -2396,6 +3574,8 @@
    "numero": 54,
    "nomEn": "Cornering the Stalk Market",
    "nomFr": "Clochettisation des navets",
+   "objectifFr": "Gagner un certain nombre de clochettes en vendant des navets",
+   "descriptionFr": "Je me suis penché sur tes spéculations sur le cours du navet et... la récolte de tes transactions maraîchères est juteuse ! Accepte donc quelques miles pour ta contribution à l'économie de l'île.",
    "conditionFr": "Gagner des clochettes en revendant des navets",
    "condition": "Number of total bells you've profited from selling turnips",
    "categorie": "Money",
@@ -2408,6 +3588,12 @@
      "titres": [
       "Status-Minded",
       "Speculator"
+     ],
+     "titrePrimaireFr": "Spéculateur/Spéculatrice",
+     "titreSecondaireFr": "terre-à-terre",
+     "titresFr": [
+      "Spéculateur/Spéculatrice",
+      "terre-à-terre"
      ]
     },
     {
@@ -2416,6 +3602,12 @@
      "titres": [
       "Avaricious",
       "Moneybags"
+     ],
+     "titrePrimaireFr": "Affairiste",
+     "titreSecondaireFr": "près de ses sous",
+     "titresFr": [
+      "Affairiste",
+      "près de ses sous"
      ]
     },
     {
@@ -2424,6 +3616,12 @@
      "titres": [
       "Upstart",
       "Trader"
+     ],
+     "titrePrimaireFr": "Trader",
+     "titreSecondaireFr": "arriviste",
+     "titresFr": [
+      "Trader",
+      "arriviste"
      ]
     },
     {
@@ -2432,6 +3630,12 @@
      "titres": [
       "Worldwide",
       "Bellionaire"
+     ],
+     "titrePrimaireFr": "Roi/Reine de la bourse",
+     "titreSecondaireFr": "incontesté",
+     "titresFr": [
+      "Roi/Reine de la bourse",
+      "incontesté"
      ]
     },
     {
@@ -2440,6 +3644,12 @@
      "titres": [
       "Shadowy",
       "Fixer"
+     ],
+     "titrePrimaireFr": "Négociateur/Négociatrice",
+     "titreSecondaireFr": "de l'ombre",
+     "titresFr": [
+      "Négociateur/Négociatrice",
+      "de l'ombre"
      ]
     }
    ]
@@ -2448,7 +3658,9 @@
    "id": "RepayLoan",
    "numero": 55,
    "nomEn": "No More Loan Payments!",
-   "nomFr": "Crédit c'est fini !",
+   "nomFr": "Crédit, c'est fini",
+   "objectifFr": "Rembourser le 1er prêt de sa maison",
+   "descriptionFr": "Tu as compris le système ? Qui dit « emprunt remboursé » dit « miles Nook dans la popoche » ! Merci d'avoir fait appel aux services de Nook Inc. !",
    "conditionFr": "Rembourser ton premier prêt immobilier en clochettes",
    "condition": "Awarded after paying off your first house loan with bells",
    "categorie": "Money",
@@ -2461,6 +3673,12 @@
      "titres": [
       "Responsible",
       "Bill Payer"
+     ],
+     "titrePrimaireFr": "Contribuable",
+     "titreSecondaireFr": "informé",
+     "titresFr": [
+      "Contribuable",
+      "informé"
      ]
     }
    ]
@@ -2470,6 +3688,8 @@
    "numero": 56,
    "nomEn": "Bulletin-Board Benefit",
    "nomFr": "Avantages de l'affichage",
+   "objectifFr": "Écrire un message sur le panneau d'affichage",
+   "descriptionFr": "Un premier message sur le panneau d'affichage vaut bien quelques miles Nook, tant ce panneau est un excellent moyen de communiquer avec les autres résidents. À utiliser sans modération, non, non !",
    "conditionFr": "Écrire ton premier message sur le panneau d'affichage",
    "condition": "Awarded the first time you post a message on your town bulletin board",
    "categorie": "Communication",
@@ -2482,6 +3702,12 @@
      "titres": [
       "Rumormongering",
       "Influencer"
+     ],
+     "titrePrimaireFr": "Influenceur/Influenceuse",
+     "titreSecondaireFr": "ragoteur",
+     "titresFr": [
+      "Influenceur/Influenceuse",
+      "ragoteur"
      ]
     }
    ]
@@ -2491,6 +3717,8 @@
    "numero": 57,
    "nomEn": "Popular Pen Pal",
    "nomFr": "L'amitié n'attend pas",
+   "objectifFr": "Envoyer un certain nombre de cartes postales",
+   "descriptionFr": "Envoie des cartes à tes amis et tu ne recevras pas que leur indéfectible amitié... Tu recevras aussi des miles ! Il faudrait être timbré pour ne pas en profiter !",
    "conditionFr": "Envoyer des lettres",
    "condition": "Number of letters you've sent",
    "categorie": "Communication",
@@ -2504,6 +3732,12 @@
       "Art-School",
       "Boy",
       "Girl"
+     ],
+     "titrePrimaireFr": "Gamin/Gamine",
+     "titreSecondaireFr": "versé dans les arts",
+     "titresFr": [
+      "Gamin/Gamine",
+      "versé dans les arts"
      ]
     },
     {
@@ -2512,6 +3746,12 @@
      "titres": [
       "Science-y",
       "Student"
+     ],
+     "titrePrimaireFr": "Étudiant/Étudiante",
+     "titreSecondaireFr": "scientifique",
+     "titresFr": [
+      "Étudiant/Étudiante",
+      "scientifique"
      ]
     },
     {
@@ -2520,6 +3760,12 @@
      "titres": [
       "Liberal-Arts",
       "Poet"
+     ],
+     "titrePrimaireFr": "Poète/Poétesse",
+     "titreSecondaireFr": "féru d'humanités",
+     "titresFr": [
+      "Poète/Poétesse",
+      "féru d'humanités"
      ]
     },
     {
@@ -2528,6 +3774,12 @@
      "titres": [
       "Subculture",
       "Denizen"
+     ],
+     "titrePrimaireFr": "Autochtone",
+     "titreSecondaireFr": "de la sous-culture",
+     "titresFr": [
+      "Autochtone",
+      "de la sous-culture"
      ]
     },
     {
@@ -2536,6 +3788,12 @@
      "titres": [
       "Deadline",
       "Writer"
+     ],
+     "titrePrimaireFr": "Écrivain",
+     "titreSecondaireFr": "de dernière minute",
+     "titresFr": [
+      "Écrivain",
+      "de dernière minute"
      ]
     }
    ]
@@ -2545,6 +3803,8 @@
    "numero": 58,
    "nomEn": "Flea Flicker",
    "nomFr": "Attrape-puces",
+   "objectifFr": "Capturer un certain nombre de puces sur les villageois",
+   "descriptionFr": "Les puces sont une véritable plaie. Si tu vois un camarade insulaire aux prises avec ce fléau, n'hésite pas à l'aider. D'abord, une bonne action n'est jamais perdue, mais en plus, ça te rapportera des miles !",
    "conditionFr": "Attraper les puces d'un habitant",
    "condition": "Number of times you've caught fleas off a villager",
    "categorie": "Insect",
@@ -2557,6 +3817,12 @@
      "titres": [
       "Tidy",
       "Wild Child"
+     ],
+     "titrePrimaireFr": "Sauvageon",
+     "titreSecondaireFr": "ordonné",
+     "titresFr": [
+      "Sauvageon",
+      "ordonné"
      ]
     },
     {
@@ -2565,6 +3831,12 @@
      "titres": [
       "Highly Aware",
       "Neatnik"
+     ],
+     "titrePrimaireFr": "Fée du logis",
+     "titreSecondaireFr": "impliqué",
+     "titresFr": [
+      "Fée du logis",
+      "impliqué"
      ]
     },
     {
@@ -2573,6 +3845,12 @@
      "titres": [
       "Fastidious",
       "Character"
+     ],
+     "titrePrimaireFr": "Personnage",
+     "titreSecondaireFr": "pointilleux",
+     "titresFr": [
+      "Personnage",
+      "pointilleux"
      ]
     }
    ]
@@ -2582,6 +3860,8 @@
    "numero": 59,
    "nomEn": "Cicada Memories",
    "nomFr": "Souvenirs et mues",
+   "objectifFr": "Capturer une mue de cigale",
+   "descriptionFr": "Ah, les mues de cigale sont synonymes d'été. Elles ne sont guère utiles, mais constituent autant d'inoubliables souvenirs de la belle saison. Alors collectionne-les : des souvenirs, on en a jamais trop !",
    "conditionFr": "Attraper ta première mue de cigale",
    "condition": "Awarded the first time you catch a cicada shell",
    "categorie": "Insect",
@@ -2594,6 +3874,12 @@
      "titres": [
       "Shell-Less",
       "Being"
+     ],
+     "titrePrimaireFr": "Altesse",
+     "titreSecondaireFr": "sorti de sa coquille",
+     "titresFr": [
+      "Altesse",
+      "sorti de sa coquille"
      ]
     }
    ]
@@ -2603,6 +3889,8 @@
    "numero": 60,
    "nomEn": "Netting Better!",
    "nomFr": "Les belles guêpes !",
+   "objectifFr": "Capturer 5 guêpes à la suite",
+   "descriptionFr": "Je suis toujours ébahi quand j'apprends que quelqu'un est parvenu à capturer cinq guêpes à la suite. Les mots me manquent pour commenter cet exploit, alors j'offre des miles à quiconque le réalise, oui, oui !",
    "conditionFr": "Attraper 5 guêpes d'affilée sans t'enfuir ni te faire piquer",
    "condition": "Awarded the first time you catch five wasps in a row without running away or getting stung",
    "categorie": "Insect",
@@ -2615,6 +3903,12 @@
      "titres": [
       "Accurate",
       "Deadeye"
+     ],
+     "titrePrimaireFr": "Tireur d'élite",
+     "titreSecondaireFr": "infaillible",
+     "titresFr": [
+      "Tireur d'élite",
+      "infaillible"
      ]
     }
    ]
@@ -2624,6 +3918,8 @@
    "numero": 61,
    "nomEn": "Pit-y Party",
    "nomFr": "Je pense, donc je puits",
+   "objectifFr": "Enterrer un piège",
+   "descriptionFr": "Tu as creusé le premier trou d'une longue série et ceci mérite bien quelques miles Nook en cadeau. Mais n'oublie pas : s'il est bon de faire son trou, il ne faut pas tomber dedans !",
    "conditionFr": "Enterrer ta première graine de trappe",
    "condition": "Awarded the first time you bury a pitfall seed",
    "categorie": "HHA",
@@ -2636,6 +3932,12 @@
      "titres": [
       "Wild-Child",
       "Troublemaker"
+     ],
+     "titrePrimaireFr": "Perturbateur/Perturbatrice",
+     "titreSecondaireFr": "farouche",
+     "titresFr": [
+      "Perturbateur/Perturbatrice",
+      "farouche"
      ]
     }
    ]
@@ -2645,6 +3947,8 @@
    "numero": 62,
    "nomEn": "Taking the Sting Out",
    "nomFr": "Des miles dard-dard",
+   "objectifFr": "S'évanouir suite à deux piqûres de guêpes",
+   "descriptionFr": "Les piqûres de guêpes sont douloureuses ! Et si tu te fais encore piquer avant d'avoir guéri, tu t'évanouiras ! Certes, tu gagneras quelques miles, mais prends quand même un remède et oublie ce mauvais moment.",
    "conditionFr": "Te faire piquer par une guêpe pour la première fois",
    "condition": "Awarded the first time you get stung by a wasp",
    "categorie": "Negative",
@@ -2657,6 +3961,12 @@
      "titres": [
       "Teary-Eyed",
       "Crybaby"
+     ],
+     "titrePrimaireFr": "Pleurnicheur/Pleurnicheuse",
+     "titreSecondaireFr": "fleur bleue",
+     "titresFr": [
+      "Pleurnicheur/Pleurnicheuse",
+      "fleur bleue"
      ]
     }
    ]
@@ -2666,6 +3976,8 @@
    "numero": 63,
    "nomEn": "Faint of Heart",
    "nomFr": "Évanoui ? Oui, oui !",
+   "objectifFr": "S'évanouir suite à une attaque",
+   "descriptionFr": "L'île abrite de viles et rampantes créatures qui feraient tourner la tête aux plus aguerris. Peut-être qu'en les approchant avec un filet, les risques d'évanouissement sont moindres...",
    "conditionFr": "T'évanouir pour la première fois à cause d'un scorpion ou d'une tarentule",
    "condition": "Awarded the first time you get knocked out by a Scorpion or Tarantula",
    "categorie": "Negative",
@@ -2678,6 +3990,12 @@
      "titres": [
       "Risen",
       "Phoenix"
+     ],
+     "titrePrimaireFr": "Phénomène",
+     "titreSecondaireFr": "recrudescent",
+     "titresFr": [
+      "Phénomène",
+      "recrudescent"
      ]
     }
    ]
@@ -2687,6 +4005,8 @@
    "numero": 64,
    "nomEn": "Overcoming Pitfalls",
    "nomFr": "Au fond du trou",
+   "objectifFr": "Tomber dans un piège",
+   "descriptionFr": "Dans la vie, il y a des hauts et des bas, des montagnes et des trous. Lorsqu'on dégringole dans un des seconds, le plus important est de retenir la leçon. Tiens, quelques miles Nook pour te consoler.",
    "conditionFr": "Tomber dans une trappe pour la première fois",
    "condition": "Awarded the first time you fall into a pitfall hole",
    "categorie": "Negative",
@@ -2699,6 +4019,12 @@
      "titres": [
       "Trapped",
       "Reckless One"
+     ],
+     "titrePrimaireFr": "Téméraire",
+     "titreSecondaireFr": "piégé",
+     "titresFr": [
+      "Téméraire",
+      "piégé"
      ]
     }
    ]
@@ -2708,6 +4034,8 @@
    "numero": 65,
    "nomEn": "Faked Out!",
    "nomFr": "Faussaire de famille",
+   "objectifFr": "Essayer de donner une contrefaçon au musée",
+   "descriptionFr": "Oh, tu t'es fait gruger ? Le chef-d'œuvre acheté à prix d'or s'est avéré une vulgaire contrefaçon et ça te mine ? Ne pleure pas, c'est ton flair d'expert qui se développe ! Tiens, voici quelques miles pour te consoler.",
    "conditionFr": "Donner une fausse œuvre d'art au musée",
    "condition": "Donated a fake piece of art",
    "categorie": "Negative",
@@ -2720,6 +4048,12 @@
      "titres": [
       "Plausible",
       "Fake"
+     ],
+     "titrePrimaireFr": "Faussaire",
+     "titreSecondaireFr": "plausible",
+     "titresFr": [
+      "Faussaire",
+      "plausible"
      ]
     }
    ]
@@ -2729,6 +4063,8 @@
    "numero": 66,
    "nomEn": "Lost Treasure",
    "nomFr": "Trésor englouti",
+   "objectifFr": "Faire éclater un ballon au-dessus de l'eau et couler le cadeau",
+   "descriptionFr": "Un ballon qui éclate juste au-dessus de l'eau, et le cadeau coule à pic ! C'est triste, bien sûr, mais je suis prêt à t'offrir des miles pour t'aider à remonter la pente !",
    "conditionFr": "Faire tomber dans l'eau un cadeau abattu au lance-pierre, pour la première fois",
    "condition": "Awarded the first time a balloon present you shot lands in a body of water",
    "categorie": "Negative",
@@ -2741,6 +4077,12 @@
      "titres": [
       "Catchable",
       "Klutz"
+     ],
+     "titrePrimaireFr": "Empoté/Empotée",
+     "titreSecondaireFr": "tombé/tombée à l'eau",
+     "titresFr": [
+      "Empoté/Empotée",
+      "tombé/tombée à l'eau"
      ]
     }
    ]
@@ -2750,6 +4092,8 @@
    "numero": 67,
    "nomEn": "It's Raining Treasure!",
    "nomFr": "Cadeaux du ciel",
+   "objectifFr": "Récupérer un certain nombre de cadeaux",
+   "descriptionFr": "Qui envoie ces cadeaux suspendus à des ballons sur notre île ? Mystère ! Ce qui est sûr en revanche, c'est que tu peux obtenir des miles en faisant éclater les ballons et en récupérant le contenu des cadeaux !",
    "conditionFr": "Abattre des ballons au lance-pierre",
    "condition": "Number of balloons you've shot down with a slingshot",
    "categorie": "LandMaking",
@@ -2762,6 +4106,12 @@
      "titres": [
       "Easy-Breezy",
       "Slingshot Ace"
+     ],
+     "titrePrimaireFr": "Pro du lance-pierre",
+     "titreSecondaireFr": "décontracté/décontractée",
+     "titresFr": [
+      "Pro du lance-pierre",
+      "décontracté/décontractée"
      ]
     },
     {
@@ -2770,6 +4120,12 @@
      "titres": [
       "Atmospheric",
       "Floaty Thing"
+     ],
+     "titrePrimaireFr": "Voltigeur/Voltigeuse",
+     "titreSecondaireFr": "atmosphérique",
+     "titresFr": [
+      "Voltigeur/Voltigeuse",
+      "atmosphérique"
      ]
     },
     {
@@ -2778,6 +4134,12 @@
      "titres": [
       "Restless",
       "Hunter"
+     ],
+     "titrePrimaireFr": "Pisteur/Pisteuse",
+     "titreSecondaireFr": "sans relâche",
+     "titresFr": [
+      "Pisteur/Pisteuse",
+      "sans relâche"
      ]
     },
     {
@@ -2786,6 +4148,12 @@
      "titres": [
       "Flying",
       "Paradise"
+     ],
+     "titrePrimaireFr": "Paradis",
+     "titreSecondaireFr": "volant/volante",
+     "titresFr": [
+      "Paradis",
+      "volant/volante"
      ]
     },
     {
@@ -2794,6 +4162,12 @@
      "titres": [
       "Elusive",
       "Vagabond"
+     ],
+     "titrePrimaireFr": "Flâneur/Flâneuse",
+     "titreSecondaireFr": "insaisissable",
+     "titresFr": [
+      "Flâneur/Flâneuse",
+      "insaisissable"
      ]
     }
    ]
@@ -2803,6 +4177,8 @@
    "numero": 68,
    "nomEn": "Fun with Fences",
    "nomFr": "L'allure de la clôture",
+   "objectifFr": "Placer 20 clôtures",
+   "descriptionFr": "Quoi de plus charmant qu'un petit jardin bien clôturé ? Nook Inc. subventionne les résidents qui posent de belles clôtures en leur donnant... des miles Nook ! Oui, oui !",
    "conditionFr": "Poser des clôtures",
    "condition": "Awarded the first time you place a fence",
    "categorie": "LandMaking",
@@ -2815,6 +4191,12 @@
      "titres": [
       "Efficient",
       "Partitioner"
+     ],
+     "titrePrimaireFr": "Séparateur/Séparatrice",
+     "titreSecondaireFr": "efficace",
+     "titresFr": [
+      "Séparateur/Séparatrice",
+      "efficace"
      ]
     }
    ]
@@ -2824,6 +4206,8 @@
    "numero": 69,
    "nomEn": "Snowmaestro",
    "nomFr": "Artiste en neige",
+   "objectifFr": "Fabriquer des bonshommes de neige parfaits",
+   "descriptionFr": "Que vois-je ? Obtenir des miles Nook pour confection de nombreux bonshommes de neige de qualité supérieure ? C'est que ça rapporte, de faire mumuse dans la neige !",
    "conditionFr": "Faire des bonshommes de neige parfaits",
    "condition": "Number of perfect snow-people you've built",
    "categorie": "LandMaking",
@@ -2836,6 +4220,12 @@
      "titres": [
       "Cold-Sensitive",
       "Sprite"
+     ],
+     "titrePrimaireFr": "Elfe",
+     "titreSecondaireFr": "sensible au froid",
+     "titresFr": [
+      "Elfe",
+      "sensible au froid"
      ]
     },
     {
@@ -2844,6 +4234,12 @@
      "titres": [
       "Snow",
       "Angel"
+     ],
+     "titrePrimaireFr": "Ange",
+     "titreSecondaireFr": "de neige",
+     "titresFr": [
+      "Ange",
+      "de neige"
      ]
     },
     {
@@ -2852,6 +4248,12 @@
      "titres": [
       "Cool",
       "Imp"
+     ],
+     "titrePrimaireFr": "Démon/Démone",
+     "titreSecondaireFr": "givré/givrée",
+     "titresFr": [
+      "Démon/Démone",
+      "givré/givrée"
      ]
     }
    ]
@@ -2861,6 +4263,8 @@
    "numero": 70,
    "nomEn": "Wishes Come True",
    "nomFr": "Vœux pas pieux",
+   "objectifFr": "Faire un certain nombre de vœux lors du passage d'étoiles filantes",
+   "descriptionFr": "Tu as demandé des miles Nook la dernière fois que tu as vu une étoile filante ? Non ? Parce que Nook Inc. est là pour exaucer tes vœux. Plus de vœux, plus de miles, oui, oui !",
    "conditionFr": "Faire un vœu sur des étoiles filantes",
    "condition": "Number of shooting stars you've wished on",
    "categorie": "LandMaking",
@@ -2873,6 +4277,12 @@
      "titres": [
       "Late-Night",
       "Meteorite"
+     ],
+     "titrePrimaireFr": "Étoile",
+     "titreSecondaireFr": "de minuit",
+     "titresFr": [
+      "Étoile",
+      "de minuit"
      ]
     },
     {
@@ -2881,6 +4291,12 @@
      "titres": [
       "Wishful",
       "Legend"
+     ],
+     "titrePrimaireFr": "Légende",
+     "titreSecondaireFr": "plein.e d'espoir",
+     "titresFr": [
+      "Légende",
+      "plein.e d'espoir"
      ]
     },
     {
@@ -2889,6 +4305,12 @@
      "titres": [
       "Overnight",
       "Superstar"
+     ],
+     "titrePrimaireFr": "Superstar",
+     "titreSecondaireFr": "du jour au lendemain",
+     "titresFr": [
+      "Superstar",
+      "du jour au lendemain"
      ]
     }
    ]
@@ -2898,6 +4320,8 @@
    "numero": 71,
    "nomEn": "Exterior Decorator",
    "nomFr": "Terre meuble",
+   "objectifFr": "Placer des meubles à l'extérieur",
+   "descriptionFr": "Il est impératif de disposer des meubles et de la décoration à l'extérieur si on veut donner un peu de cachet à notre île. C'est pourquoi, chez Nook Inc., nous offrons des miles à tous ceux qui participent !",
    "conditionFr": "Placer des meubles à l'extérieur",
    "condition": "Awarded the first time you place some furniture outside",
    "categorie": "LandMaking",
@@ -2910,6 +4334,12 @@
      "titres": [
       "Outdoor-Loving",
       "Decorating Fiend"
+     ],
+     "titrePrimaireFr": "Décorateur.trice",
+     "titreSecondaireFr": "d'extérieur",
+     "titresFr": [
+      "Décorateur.trice",
+      "d'extérieur"
      ]
     }
    ]
@@ -2918,7 +4348,9 @@
    "id": "ChangeSymbol",
    "numero": 72,
    "nomEn": "(island name) Icons",
-   "nomFr": "(Nom de ville) dans l'âme",
+   "nomFr": "[Nom de l'île] dans l'âme",
+   "objectifFr": "Changer le drapeau et l'hymne de l'île",
+   "descriptionFr": "Le bureau des résidents recherche toujours de nouvelles idées pour renouveler le drapeau et l'hymne de l'île. Nous avons quelques miles Nook en réserve pour récompenser ceux qui contribuent !",
    "conditionFr": "Changer le drapeau puis la mélodie de l'île pour la première fois",
    "condition": "Awarded for changing your island flag and town tune for the first time.",
    "categorie": "LandMaking",
@@ -2931,6 +4363,12 @@
      "titres": [
       "Flapping",
       "Flag Waver"
+     ],
+     "titrePrimaireFr": "Porte-drapeau",
+     "titreSecondaireFr": "claquant/claquante",
+     "titresFr": [
+      "Porte-drapeau",
+      "claquant/claquante"
      ]
     },
     {
@@ -2939,6 +4377,12 @@
      "titres": [
       "Humming",
       "Musician"
+     ],
+     "titrePrimaireFr": "Musicien.ne",
+     "titreSecondaireFr": "fredonnant",
+     "titresFr": [
+      "Musicien.ne",
+      "fredonnant"
      ]
     }
    ]
@@ -2948,6 +4392,8 @@
    "numero": 73,
    "nomEn": "Island Designer",
    "nomFr": "Remod'île",
+   "objectifFr": "Utiliser les permis de Remod'île",
+   "descriptionFr": "Nous encourageons les résidents à utiliser l'application Remod'île pour donner de la personnalité à notre île. La première utilisation d'un permis (route, cours d'eau ou falaise) te rapporte des miles Nook !",
    "conditionFr": "Avec l'appli Remod'île : poser un chemin, modifier l'eau, puis construire ou détruire une falaise",
    "condition": "Awarded the first time you use the Island Designer app to place a path, add/remove water, and build/destroy a cliff",
    "categorie": "LandMaking",
@@ -2960,6 +4406,12 @@
      "titres": [
       "Trailblazing",
       "Runner"
+     ],
+     "titrePrimaireFr": "Coureur/Coureuse",
+     "titreSecondaireFr": "tout-terrain",
+     "titresFr": [
+      "Coureur/Coureuse",
+      "tout-terrain"
      ]
     },
     {
@@ -2968,6 +4420,12 @@
      "titres": [
       "Swept-Away",
       "Pioneer"
+     ],
+     "titrePrimaireFr": "Bâtisseur/Bâtisseuse",
+     "titreSecondaireFr": "à la dérive",
+     "titresFr": [
+      "Bâtisseur/Bâtisseuse",
+      "à la dérive"
      ]
     },
     {
@@ -2976,6 +4434,12 @@
      "titres": [
       "Cliffhanging",
       "Creator"
+     ],
+     "titrePrimaireFr": "Fabricant/Fabricante",
+     "titreSecondaireFr": "au bord du gouffre",
+     "titresFr": [
+      "Fabricant/Fabricante",
+      "au bord du gouffre"
      ]
     }
    ]
@@ -2985,6 +4449,8 @@
    "numero": 74,
    "nomEn": "Wispy Island Secrets",
    "nomFr": "Follement secret",
+   "objectifFr": "Aider Follet un certain nombre de fois",
+   "descriptionFr": "Si tu découvres un des secrets de l'île, mieux vaut le garder pour toi. Tu n'es pas ici pour faire déguerpir tous les résidents en panique. Je suis à peu près sûr que ça figure dans ton contrat d'installation.",
    "conditionFr": "Aider Follet à retrouver les morceaux de son esprit",
    "condition": "Number of times you've helped Wisp find the parts of his spirit",
    "categorie": "Communication",
@@ -2997,6 +4463,12 @@
      "titres": [
       "Cowardly",
       "Ghost"
+     ],
+     "titrePrimaireFr": "Fantôme",
+     "titreSecondaireFr": "froussard/froussarde",
+     "titresFr": [
+      "Fantôme",
+      "froussard/froussarde"
      ]
     },
     {
@@ -3005,6 +4477,12 @@
      "titres": [
       "Supernatural",
       "Soul"
+     ],
+     "titrePrimaireFr": "Âme",
+     "titreSecondaireFr": "surnaturel/surnaturelle",
+     "titresFr": [
+      "Âme",
+      "surnaturel/surnaturelle"
      ]
     },
     {
@@ -3013,6 +4491,12 @@
      "titres": [
       "Soulful",
       "Soul Mate"
+     ],
+     "titrePrimaireFr": "Âme sœur",
+     "titreSecondaireFr": "spirituel/spirituelle",
+     "titresFr": [
+      "Âme sœur",
+      "spirituel/spirituelle"
      ]
     }
    ]
@@ -3022,6 +4506,8 @@
    "numero": 75,
    "nomEn": "Gulliver's Travails",
    "nomFr": "Au secours du naufragé",
+   "objectifFr": "Aider Gulliver un certain nombre de fois",
+   "descriptionFr": "« Balade en bord de mer », ça commence par B-A, et tu l'as prouvé en aidant cette malheureuse mouette, offrant ainsi un exemple de générosité à tous les résidents. Ce bienfait ne sera pas perdu, non, non !",
    "conditionFr": "Aider Gulliver à réparer son communicateur",
    "condition": "Number of times you've helped Gulliver fix his communicator",
    "categorie": "Communication",
@@ -3034,6 +4520,12 @@
      "titres": [
       "Flightless",
       "Fowl"
+     ],
+     "titrePrimaireFr": "Oiseau sauvage",
+     "titreSecondaireFr": "incapable de voler",
+     "titresFr": [
+      "Oiseau sauvage",
+      "incapable de voler"
      ]
     },
     {
@@ -3042,6 +4534,12 @@
      "titres": [
       "Perennial",
       "Lost One"
+     ],
+     "titrePrimaireFr": "Naufragé/Naufragée",
+     "titreSecondaireFr": "perpétuel/perpétuelle",
+     "titresFr": [
+      "Naufragé/Naufragée",
+      "perpétuel/perpétuelle"
      ]
     },
     {
@@ -3050,6 +4548,12 @@
      "titres": [
       "Off-Season",
       "Migratory Bird"
+     ],
+     "titrePrimaireFr": "Oiseau migrateur",
+     "titreSecondaireFr": "hors saison",
+     "titresFr": [
+      "Oiseau migrateur",
+      "hors saison"
      ]
     }
    ]
@@ -3059,6 +4563,8 @@
    "numero": 76,
    "nomEn": "K.K. Mania",
    "nomFr": "GG, Kéké !",
+   "objectifFr": "Assister à un certain nombre de concerts de Kéké Laglisse",
+   "descriptionFr": "Kéké participe au rayonnement de notre île grâce à sa musique inimitable. Ce n'est donc que justice si nous le soutenons à notre tour. Assiste à ses concerts et nous t'offrirons des miles !",
    "conditionFr": "Assister aux concerts de Kéké",
    "condition": "Number of K.K. shows you've attended",
    "categorie": "Communication",
@@ -3071,6 +4577,12 @@
      "titres": [
       "Fickle",
       "Music-Lover"
+     ],
+     "titrePrimaireFr": "Mélomane",
+     "titreSecondaireFr": "changeant/changeante",
+     "titresFr": [
+      "Mélomane",
+      "changeant/changeante"
      ]
     },
     {
@@ -3079,6 +4591,12 @@
      "titres": [
       "Covert",
       "Supporter"
+     ],
+     "titrePrimaireFr": "Supporter/Supportrice",
+     "titreSecondaireFr": "secret/secrète",
+     "titresFr": [
+      "Supporter/Supportrice",
+      "secret/secrète"
      ]
     },
     {
@@ -3087,6 +4605,12 @@
      "titres": [
       "Regular",
       "Fan"
+     ],
+     "titrePrimaireFr": "Fan",
+     "titreSecondaireFr": "régulier/régulière",
+     "titresFr": [
+      "Fan",
+      "régulier/régulière"
      ]
     },
     {
@@ -3095,6 +4619,12 @@
      "titres": [
       "The Definition of",
       "Pop Star"
+     ],
+     "titrePrimaireFr": "Groupie",
+     "titreSecondaireFr": "au sens propre",
+     "titresFr": [
+      "Groupie",
+      "au sens propre"
      ]
     },
     {
@@ -3103,6 +4633,12 @@
      "titres": [
       "Longtime",
       "Follower"
+     ],
+     "titrePrimaireFr": "Admirateur/Admiratrice",
+     "titreSecondaireFr": "depuis longtemps",
+     "titresFr": [
+      "Admirateur/Admiratrice",
+      "depuis longtemps"
      ]
     }
    ]
@@ -3112,7 +4648,8 @@
    "numero": 77,
    "nomEn": "True Patron of the Arts",
    "nomFr": "L'art en partage",
-   "nomFrNonOfficiel": true,
+   "objectifFr": "Acheter un certain nombre d'œuvres d'art",
+   "descriptionFr": "Plus [Nom de l'île] accueillera d'œuvres d'art, plus son prestige culturel s'accroîtra. C'est pourquoi Nook Inc. récompense les fins connaisseurs en leur distribuant des miles !",
    "conditionFr": "Acheter à Rounard des œuvres d'art qui s'avèrent authentiques",
    "condition": "Number of times you've purchased art that turned out to be real",
    "categorie": "Communication",
@@ -3125,6 +4662,12 @@
      "titres": [
       "Shady",
       "Seller"
+     ],
+     "titrePrimaireFr": "Vendeur/Vendeuse",
+     "titreSecondaireFr": "louche",
+     "titresFr": [
+      "Vendeur/Vendeuse",
+      "louche"
      ]
     },
     {
@@ -3133,6 +4676,12 @@
      "titres": [
       "Discerning",
       "Aficionado"
+     ],
+     "titrePrimaireFr": "Amateur/Amatrice d'art",
+     "titreSecondaireFr": "averti/avertie",
+     "titresFr": [
+      "Amateur/Amatrice d'art",
+      "averti/avertie"
      ]
     },
     {
@@ -3141,6 +4690,12 @@
      "titres": [
       "Bold",
       "Artistic Statement"
+     ],
+     "titrePrimaireFr": "Œil de lynx",
+     "titreSecondaireFr": "courageux/courageuse",
+     "titresFr": [
+      "Œil de lynx",
+      "courageux/courageuse"
      ]
     }
    ]
@@ -3150,6 +4705,8 @@
    "numero": 78,
    "nomEn": "You Otter Know",
    "nomFr": "Paie ton pétoncle",
+   "objectifFr": "Donner un certain nombre de pétoncles à Pascal",
+   "descriptionFr": "Si tu tombes sur un bonhomme du genre relax qui flotte sur l'eau, pense à lui offrir quelques pétoncles. Qui sait ce qu'il t'apprendra en échange... sans compter le petit cadeau que tu pourrais y gagner !",
    "conditionFr": "Donner des pétoncles à Pascal",
    "condition": "Number of times you've given scallops to Pascal",
    "categorie": "Communication",
@@ -3162,6 +4719,12 @@
      "titres": [
       "Kind",
       "Cynic"
+     ],
+     "titrePrimaireFr": "Cynique",
+     "titreSecondaireFr": "bienveillant/bienveillante",
+     "titresFr": [
+      "Cynique",
+      "bienveillant/bienveillante"
      ]
     },
     {
@@ -3170,6 +4733,12 @@
      "titres": [
       "Hungry",
       "Philosopher"
+     ],
+     "titrePrimaireFr": "Philosophe",
+     "titreSecondaireFr": "affamé/affamée",
+     "titresFr": [
+      "Philosophe",
+      "affamé/affamée"
      ]
     },
     {
@@ -3178,6 +4747,12 @@
      "titres": [
       "Oceanic",
       "Existentialist"
+     ],
+     "titrePrimaireFr": "Existentialiste",
+     "titreSecondaireFr": "de la mer",
+     "titresFr": [
+      "Existentialiste",
+      "de la mer"
      ]
     }
    ]
@@ -3187,6 +4762,8 @@
    "numero": 79,
    "nomEn": "Set Sail for Adventure",
    "nomFr": "Larguez les amarres",
+   "objectifFr": "Effectuer des voyages avec Amiral",
+   "descriptionFr": "Embarque pour un voyage maritime spécial avec un vieux loup de mer afin de vivre des aventures palpitantes et d’obtenir des objets rares, oui oui !",
    "conditionFr": "Partir en excursion avec Amiral",
    "condition": "Number of times you've gone on a Kapp'n tour",
    "categorie": "Communication",
@@ -3199,6 +4776,12 @@
      "titres": [
       "Sun-Kissed",
       "Boater"
+     ],
+     "titrePrimaireFr": "Loup.ve de mer",
+     "titreSecondaireFr": "bronzé.e",
+     "titresFr": [
+      "Loup.ve de mer",
+      "bronzé.e"
      ]
     },
     {
@@ -3207,6 +4790,12 @@
      "titres": [
       "Household",
       "Provider"
+     ],
+     "titrePrimaireFr": "Ravitailleur.se",
+     "titreSecondaireFr": "à domicile",
+     "titresFr": [
+      "Ravitailleur.se",
+      "à domicile"
      ]
     },
     {
@@ -3240,6 +4829,8 @@
    "numero": 80,
    "nomEn": "Come Home to the Roost",
    "nomFr": "Un café et ça repart",
+   "objectifFr": "Consommer des cafés au Perchoir",
+   "descriptionFr": "Le Perchoir, situé au 1er étage du musée, ne sert que du café d’exception, oui oui. Va donc y savourer une tasse, et gagne des miles en prime !",
    "conditionFr": "Prendre un café chez Robusto (compté en jours)",
    "condition": "Number of days you've gotten coffee from Brewster",
    "categorie": "Communication",
@@ -3252,6 +4843,12 @@
      "titres": [
       "Aromatic",
       "Beans"
+     ],
+     "titrePrimaireFr": "Grain",
+     "titreSecondaireFr": "torréfié",
+     "titresFr": [
+      "Grain",
+      "torréfié"
      ]
     },
     {
@@ -3293,6 +4890,8 @@
    "numero": 81,
    "nomEn": "Stretch to Refresh!",
    "nomFr": "1, 2, 3, on se bouge !",
+   "objectifFr": "Faire des séances d’aérobic (1 par jour comptée)",
+   "descriptionFr": "La santé de nos résidents est notre priorité n°1, oui oui ! Alors nous proposons chaque jour des séances d’aérobic sur la place. Et une fois par jour, tu auras droit à quelques miles en récompense de ta participation !",
    "conditionFr": "Participer à l'échauffement collectif (compté en jours)",
    "condition": "Number of days you've participated in group stretching",
    "categorie": "Communication",
@@ -3305,6 +4904,12 @@
      "titres": [
       "Peppy",
       "Kids"
+     ],
+     "titrePrimaireFr": "Sportif.ve",
+     "titreSecondaireFr": "impétueux.se",
+     "titresFr": [
+      "Sportif.ve",
+      "impétueux.se"
      ]
     },
     {
@@ -3345,7 +4950,9 @@
    "id": "CoordinateHotelRoom",
    "numero": 82,
    "nomEn": "Decorate a Hotel Room",
-   "nomFr": null,
+   "nomFr": "Beauté intérieure",
+   "objectifFr": "Décorer un certain nombre de chambres dans l'Hôtel (3.0)",
+   "descriptionFr": "L'hôtel est à la recherche d'esthètes prêts à décorer des chambres. Ils seront rémunérés en miles en fonction du nombre de jours de travail. Mais la vraie récompense, c'est dans les yeux des clients qu'ils la trouveront !",
    "conditionFr": "Décorer des chambres de l'hôtel",
    "condition": "",
    "categorie": "Hotel",
@@ -3358,6 +4965,12 @@
      "titres": [
       "Chill",
       "Organizer"
+     ],
+     "titrePrimaireFr": "Aménageur/Aménageuse",
+     "titreSecondaireFr": "relax",
+     "titresFr": [
+      "Aménageur/Aménageuse",
+      "relax"
      ]
     },
     {
@@ -3382,7 +4995,9 @@
    "id": "GuideNoRoomNPC",
    "numero": 83,
    "nomEn": "Take Tourists to the Hotel",
-   "nomFr": null,
+   "nomFr": "Des touristes étourdis",
+   "objectifFr": "? (3.0 — conduire des touristes sans réservation à l'hôtel)",
+   "descriptionFr": "Parfois, des touristes emportés par leur enthousiasme oublient de réserver une chambre lorsqu'ils viennent en visite. Si tu as la gentillesse de les conduire à l'hôtel, il y aura des miles pour toi !",
    "conditionFr": "Accompagner à l'hôtel des touristes perdus",
    "condition": "",
    "categorie": "Hotel",
@@ -3419,7 +5034,9 @@
    "id": "DIYTrade",
    "numero": 84,
    "nomEn": "DIY Goods Wanted!",
-   "nomFr": null,
+   "nomFr": "Port d'exportations",
+   "objectifFr": "? (3.0 — « DIY Goods Wanted! » : déposer des créations dans la boîte près de la jetée)",
+   "descriptionFr": "Nous rassemblons des produits fabriqués à la main pour mettre l'île en valeur ! Merci de déposer vos créations dans la boîte près de la jetée. Il y a des récompenses et des miles à la clé, oui oui !",
    "conditionFr": "Déposer les objets de bricolage demandés dans la boîte du ponton",
    "condition": "",
    "categorie": "Hotel",
@@ -3474,7 +5091,8 @@
    "numero": 85,
    "nomEn": "True Friends",
    "nomFr": "Amitié florissante",
-   "nomFrNonOfficiel": true,
+   "objectifFr": "Se lier d'amitié avec un certain nombre de villageois",
+   "descriptionFr": "Nook Inc. est toujours ravi de voir les résidents de l'île prendre plaisir à être ensemble ! Les bonnes relations sont le ciment d'un développement insulaire épanoui !",
    "conditionFr": "Devenir très ami avec des habitants",
    "condition": "Number of villagers you've become good friends with",
    "categorie": "Communication",
@@ -3487,6 +5105,12 @@
      "titres": [
       "Soothing",
       "Pal"
+     ],
+     "titrePrimaireFr": "Ami/Amie",
+     "titreSecondaireFr": "réconfortant/réconfortante",
+     "titresFr": [
+      "Ami/Amie",
+      "réconfortant/réconfortante"
      ]
     },
     {
@@ -3495,6 +5119,12 @@
      "titres": [
       "Friendly",
       "Buddy"
+     ],
+     "titrePrimaireFr": "Pote",
+     "titreSecondaireFr": "au grand cœur",
+     "titresFr": [
+      "Pote",
+      "au grand cœur"
      ]
     },
     {
@@ -3503,6 +5133,12 @@
      "titres": [
       "Friendship",
       "Seeker"
+     ],
+     "titrePrimaireFr": "Coqueluche",
+     "titreSecondaireFr": "de la bande",
+     "titresFr": [
+      "Coqueluche",
+      "de la bande"
      ]
     }
    ]
@@ -3512,6 +5148,8 @@
    "numero": 86,
    "nomEn": "Birthday Celebration",
    "nomFr": "Fête d'anniversaire",
+   "objectifFr": "Fêter un certain nombre d'anniversaires des villageois",
+   "descriptionFr": "Fêter l'anniversaire d'un autre résident est une des grandes joies de la vie. Nook Inc. tient à s'associer au lien chaleureux qui unit ses chers clients en t'offrant ces miles Nook. De rien, ça nous fait plaisir !",
    "conditionFr": "Assister à l'anniversaire d'habitants",
    "condition": "Number of villager birthdays you've attended",
    "categorie": "Communication",
@@ -3524,6 +5162,12 @@
      "titres": [
       "Untamed",
       "Party Animal"
+     ],
+     "titrePrimaireFr": "Fêtard/Fêtarde",
+     "titreSecondaireFr": "indomptable",
+     "titresFr": [
+      "Fêtard/Fêtarde",
+      "indomptable"
      ]
     },
     {
@@ -3532,6 +5176,12 @@
      "titres": [
       "Growing",
       "Youth"
+     ],
+     "titrePrimaireFr": "Jouvenceau/Jouvencelle",
+     "titreSecondaireFr": "en pleine croissance",
+     "titresFr": [
+      "Jouvenceau/Jouvencelle",
+      "en pleine croissance"
      ]
     },
     {
@@ -3540,6 +5190,12 @@
      "titres": [
       "Grown",
       "Adult"
+     ],
+     "titrePrimaireFr": "Adulte",
+     "titreSecondaireFr": "raisonnable",
+     "titresFr": [
+      "Adulte",
+      "raisonnable"
      ]
     }
    ]
@@ -3549,6 +5205,8 @@
    "numero": 87,
    "nomEn": "Happy Birthday!",
    "nomFr": "Joyeux anniversaire !",
+   "objectifFr": "Jouer au jeu le jour de son anniversaire",
+   "descriptionFr": "Joyeux anniversai-reeeuh ! Nos miles les plus sincè-reeeuh ! Joyeux anniversai-reeeuh ! Offre-toi un truc supe-reeeuh !",
    "conditionFr": "Jouer le jour de ton anniversaire",
    "condition": "Awarded the first time you play on your character's birthday",
    "categorie": "Event",
@@ -3562,6 +5220,12 @@
       "Celebratory",
       "Birthday Boy",
       "Birthday Girl"
+     ],
+     "titrePrimaireFr": "Star du jour",
+     "titreSecondaireFr": "prêt/prête pour la fête",
+     "titresFr": [
+      "Star du jour",
+      "prêt/prête pour la fête"
      ]
     }
    ]
@@ -3571,6 +5235,8 @@
    "numero": 88,
    "nomEn": "Fishing Tourney!",
    "nomFr": "Tournoi de pêche !",
+   "objectifFr": "Participer au tournoi de pêche à chaque saison",
+   "descriptionFr": "Je t'encourage à participer au tournoi de pêche qui a lieu chaque printemps, été, automne et hiver ! Je t'offrirai des miles Nook la première fois que tu participeras au tournoi de chaque saison.",
    "conditionFr": "Participer à un tournoi de pêche à chaque saison",
    "condition": "Awarded the first time you attend a fishing tourney in each season",
    "categorie": "Fish",
@@ -3583,6 +5249,12 @@
      "titres": [
       "Spring-Born",
       "Free Spirit"
+     ],
+     "titrePrimaireFr": "Esprit libre",
+     "titreSecondaireFr": "printanier/printanière",
+     "titresFr": [
+      "Esprit libre",
+      "printanier/printanière"
      ]
     },
     {
@@ -3591,6 +5263,12 @@
      "titres": [
       "Summer-Born",
       "Chiller"
+     ],
+     "titrePrimaireFr": "Frileux/Frileuse",
+     "titreSecondaireFr": "estival/estivale",
+     "titresFr": [
+      "Frileux/Frileuse",
+      "estival/estivale"
      ]
     },
     {
@@ -3599,6 +5277,12 @@
      "titres": [
       "Fall-Born",
       "Free-Wheeler"
+     ],
+     "titrePrimaireFr": "Roue libre",
+     "titreSecondaireFr": "automnal/automnale",
+     "titresFr": [
+      "Roue libre",
+      "automnal/automnale"
      ]
     },
     {
@@ -3607,7 +5291,8 @@
      "titres": [
       "Winter-Born",
       "Overheater"
-     ]
+     ],
+     "titreSecondaireFr": "hivernal/hivernale"
     }
    ]
   },
@@ -3615,7 +5300,9 @@
    "id": "AttendInsectConvention",
    "numero": 89,
    "nomEn": "Bug-Off!",
-   "nomFr": "Insectosafari",
+   "nomFr": "Insectosafari !",
+   "objectifFr": "Participer à l'insectosafari à chaque période",
+   "descriptionFr": "Quel est l'événement estival que tout le monde attend avec impatience ? Oui, oui... c'est l'insectosafari ! Nook Inc. t'offrira des miles Nook si tu y participes, alors surtout, n'hésite pas !",
    "conditionFr": "Participer à un concours d'insectes à chaque saison",
    "condition": "Awarded the first time you attend a bug-off tourney in each season",
    "categorie": "Insect",
@@ -3628,6 +5315,12 @@
      "titres": [
       "Adolescent",
       "Youngster"
+     ],
+     "titrePrimaireFr": "Jeunesse",
+     "titreSecondaireFr": "adolescent/adolescente",
+     "titresFr": [
+      "Jeunesse",
+      "adolescent/adolescente"
      ]
     },
     {
@@ -3636,6 +5329,12 @@
      "titres": [
       "Rebellious",
       "Rebel"
+     ],
+     "titrePrimaireFr": "Rebelle",
+     "titreSecondaireFr": "vachement rebelle",
+     "titresFr": [
+      "Rebelle",
+      "vachement rebelle"
      ]
     },
     {
@@ -3644,6 +5343,12 @@
      "titres": [
       "Solitary",
       "Lone Wolf"
+     ],
+     "titrePrimaireFr": "Individualiste",
+     "titreSecondaireFr": "revendiqué/revendiquée",
+     "titresFr": [
+      "Individualiste",
+      "revendiqué/revendiquée"
      ]
     },
     {
@@ -3652,6 +5357,12 @@
      "titres": [
       "Standoffish",
       "Individual"
+     ],
+     "titrePrimaireFr": "Quidam",
+     "titreSecondaireFr": "réservé/réservée",
+     "titresFr": [
+      "Quidam",
+      "réservé/réservée"
      ]
     }
    ]
@@ -3661,6 +5372,8 @@
    "numero": 90,
    "nomEn": "Countdown Celebration",
    "nomFr": "Nouvel an, nouveaux miles",
+   "objectifFr": "Assister au décompte du Nouvel An",
+   "descriptionFr": "Quelle meilleure façon de fêter la nouvelle année qu'en encaissant quelques miles Nook tout beaux, tout chauds, hm ? Ça, c'est de la prime de nouvel an !",
    "conditionFr": "Participer à la fête du Nouvel An",
    "condition": "Awarded for attending the new year holiday event",
    "categorie": "Event",
@@ -3673,6 +5386,12 @@
      "titres": [
       "Countdown",
       "Merrymaker"
+     ],
+     "titrePrimaireFr": "Animateur/Animatrice",
+     "titreSecondaireFr": "du compte à rebours",
+     "titresFr": [
+      "Animateur/Animatrice",
+      "du compte à rebours"
      ]
     }
    ]
@@ -3681,7 +5400,9 @@
    "id": "UseCloset",
    "numero": 91,
    "nomEn": "Making a Change",
-   "nomFr": "Armoir à mode",
+   "nomFr": "Armoire à mode",
+   "objectifFr": "Changer de vêtements en utilisant un meuble qui le permet",
+   "descriptionFr": "Il ne suffit pas d'avoir une armoire pour être un agent de la dernière mode, il faut aussi s'en servir ! Pour encourager les vocations, j'offre des miles Nook à quiconque dispose d'une armoire et change de tenue. Oui oui !",
    "conditionFr": "Changer de tenue avec une armoire pour la première fois",
    "condition": "Awarded the first time you use a wardrobe to change your character's outfit",
    "categorie": "MyDesign",
@@ -3694,6 +5415,12 @@
      "titres": [
       "Trendy",
       "Model"
+     ],
+     "titrePrimaireFr": "Mannequin",
+     "titreSecondaireFr": "branché/branchée",
+     "titresFr": [
+      "Mannequin",
+      "branché/branchée"
      ]
     }
    ]
@@ -3703,6 +5430,8 @@
    "numero": 92,
    "nomEn": "First Custom Design!",
    "nomFr": "Changement de décor",
+   "objectifFr": "Créer un motif avec l'appli motifs persos",
+   "descriptionFr": "Il suffit d'apprendre à utiliser l'appli de motifs persos, et à toi les habits et les meubles uniques ! Et surtout, plein de bons moments en perspective, oui, oui !",
    "conditionFr": "Créer ou modifier un motif avec l'appli Motifs pour la première fois",
    "condition": "Awarded the first time you use the Custom Design app to edit or create a design",
    "categorie": "MyDesign",
@@ -3715,6 +5444,12 @@
      "titres": [
       "Aspiring",
       "Artist"
+     ],
+     "titrePrimaireFr": "Artiste",
+     "titreSecondaireFr": "ambitieux/ambitieuse",
+     "titresFr": [
+      "Artiste",
+      "ambitieux/ambitieuse"
      ]
     }
    ]
@@ -3724,6 +5459,8 @@
    "numero": 93,
    "nomEn": "Custom Design Pro!",
    "nomFr": "Pro des motifs",
+   "objectifFr": "Créer un motif avec la version pro de l'appli motifs persos",
+   "descriptionFr": "Tu as adopté la version pro de l'appli des motifs persos, ce qui fait de toi... rien de moins qu'un pro des motifs persos ! Oui, oui ! Voici des miles Nook, pour fêter ça !",
    "conditionFr": "Créer ou modifier un motif avec l'appli Motifs Pro pour la première fois",
    "condition": "Awarded the first time you use the Custom Design pro app to edit or create a design",
    "categorie": "MyDesign",
@@ -3736,6 +5473,12 @@
      "titres": [
       "Pro",
       "Designer"
+     ],
+     "titrePrimaireFr": "Designeur/Designeuse",
+     "titreSecondaireFr": "pro",
+     "titresFr": [
+      "Designeur/Designeuse",
+      "pro"
      ]
     }
    ]
@@ -3745,6 +5488,8 @@
    "numero": 94,
    "nomEn": "Paydirt!",
    "nomFr": "Six pièces sous terre",
+   "objectifFr": "Déterrer des clochettes",
+   "descriptionFr": "Tu ne t'attendais pas à déterrer des clochettes, hm ? Mais si on ne trouve plus de trésors sur une ancienne île déserte, où va le monde ? Ces miles Nook, en tout cas, ils vont directement dans ta poche !",
    "conditionFr": "Déterrer des clochettes dans un point brillant pour la première fois",
    "condition": "Awarded the first time you dig up bells from a shining spot",
    "categorie": "Money",
@@ -3757,6 +5502,12 @@
      "titres": [
       "Lucky",
       "Type"
+     ],
+     "titrePrimaireFr": "Du genre",
+     "titreSecondaireFr": "chanceux/chanceuse",
+     "titresFr": [
+      "Du genre",
+      "chanceux/chanceuse"
      ]
     }
    ]
@@ -3766,6 +5517,8 @@
    "numero": 95,
    "nomEn": "Shady Shakedown",
    "nomFr": "Mobilier perché",
+   "objectifFr": "Débusquer un certain nombre de meubles des arbres",
+   "descriptionFr": "On raconte qu'un plaisantin s'amuse à cacher des meubles dans le feuillage des arbres ! Plus tu en débusques en secouant leur tronc, plus tu reçois de miles !",
    "conditionFr": "Trouver des meubles en secouant les arbres",
    "condition": "Number of furniture pieces you've found from shaking trees",
    "categorie": "Plant",
@@ -3778,6 +5531,12 @@
      "titres": [
       "Carefree",
       "Figure"
+     ],
+     "titrePrimaireFr": "Être",
+     "titreSecondaireFr": "insouciant/insouciante",
+     "titresFr": [
+      "Être",
+      "insouciant/insouciante"
      ]
     },
     {
@@ -3786,6 +5545,12 @@
      "titres": [
       "Jovial",
       "Brute"
+     ],
+     "titrePrimaireFr": "Brute",
+     "titreSecondaireFr": "jovial/joviale",
+     "titresFr": [
+      "Brute",
+      "jovial/joviale"
      ]
     },
     {
@@ -3794,6 +5559,12 @@
      "titres": [
       "Spirited",
       "Gifted One"
+     ],
+     "titrePrimaireFr": "Élu/Élue",
+     "titreSecondaireFr": "fougueux/fougueuse",
+     "titresFr": [
+      "Élu/Élue",
+      "fougueux/fougueuse"
      ]
     },
     {
@@ -3802,6 +5573,12 @@
      "titres": [
       "Factual",
       "Outlaw"
+     ],
+     "titrePrimaireFr": "Hors-la-loi",
+     "titreSecondaireFr": "indéniable",
+     "titresFr": [
+      "Hors-la-loi",
+      "indéniable"
      ]
     },
     {
@@ -3810,6 +5587,12 @@
      "titres": [
       "Inspirational",
       "Statement"
+     ],
+     "titrePrimaireFr": "Déclaration",
+     "titreSecondaireFr": "encourageant/encourageante",
+     "titresFr": [
+      "Déclaration",
+      "encourageant/encourageante"
      ]
     }
    ]
@@ -3819,6 +5602,8 @@
    "numero": 96,
    "nomEn": "Golden Milestone",
    "nomFr": "Des outils en or",
+   "objectifFr": "Obtenir des outils en or (ordre sans importance)",
+   "descriptionFr": "Les chemins qui mènent aux outils en or sont variés et secrets... mais sache que mettre la main sur ces petits bijoux te rapportera aussi des miles Nook !",
    "conditionFr": "S'équiper de chaque outil en or : pelle, filet, canne à pêche, arrosoir, hache et lance-pierre",
    "condition": "Awarded for each unique golden tool you've equipped (shovel, net, fishing rod, watering can, axe, and slingshot)",
    "categorie": "HHA",
@@ -3831,6 +5616,12 @@
      "titres": [
       "Shining",
       "Jewel"
+     ],
+     "titrePrimaireFr": "Joyau",
+     "titreSecondaireFr": "éblouissant/éblouissante",
+     "titresFr": [
+      "Joyau",
+      "éblouissant/éblouissante"
      ]
     },
     {
@@ -3839,6 +5630,12 @@
      "titres": [
       "Top-Notch",
       "Luminary"
+     ],
+     "titrePrimaireFr": "Sommité",
+     "titreSecondaireFr": "au pinacle",
+     "titresFr": [
+      "Sommité",
+      "au pinacle"
      ]
     },
     {
@@ -3847,6 +5644,12 @@
      "titres": [
       "Ultimate",
       "Miracle"
+     ],
+     "titrePrimaireFr": "Miracle",
+     "titreSecondaireFr": "suprême",
+     "titresFr": [
+      "Miracle",
+      "suprême"
      ]
     },
     {
@@ -3856,6 +5659,12 @@
       "Royal",
       "Prince",
       "Princess"
+     ],
+     "titrePrimaireFr": "Prince/Princesse",
+     "titreSecondaireFr": "majestueux/majestueuse",
+     "titresFr": [
+      "Prince/Princesse",
+      "majestueux/majestueuse"
      ]
     },
     {
@@ -3865,6 +5674,12 @@
       "Glittering",
       "Emperor",
       "Empress"
+     ],
+     "titrePrimaireFr": "Empereur/Impératrice",
+     "titreSecondaireFr": "étincelant/étincelante",
+     "titresFr": [
+      "Empereur/Impératrice",
+      "étincelant/étincelante"
      ]
     },
     {
@@ -3873,6 +5688,12 @@
      "titres": [
       "Radiant",
       "Supreme Being"
+     ],
+     "titrePrimaireFr": "Divinité",
+     "titreSecondaireFr": "rayonnant/rayonnante",
+     "titresFr": [
+      "Divinité",
+      "rayonnant/rayonnante"
      ]
     }
    ]
@@ -3882,6 +5703,8 @@
    "numero": 97,
    "nomEn": "Island and Yourland",
    "nomFr": "Le bonjour aux voisins",
+   "objectifFr": "Visiter des îles",
+   "descriptionFr": "La vie insulaire n'est pas synonyme d'isolement ! Rends visite aux habitants des îles avoisinantes et tu obtiendras des miles. Nook Inc. encourage les tempéraments aventureux, oui, oui !",
    "conditionFr": "Visiter l'île d'un autre joueur (les îles mystères ne comptent pas)",
    "condition": "Number of times you've visited another player's island (does not count mystery islands using Nook Miles Tickets)",
    "categorie": "Communication",
@@ -3894,6 +5717,12 @@
      "titres": [
       "Traveling",
       "Person"
+     ],
+     "titrePrimaireFr": "Individu",
+     "titreSecondaireFr": "itinérant/itinérante",
+     "titresFr": [
+      "Individu",
+      "itinérant/itinérante"
      ]
     },
     {
@@ -3902,6 +5731,12 @@
      "titres": [
       "Occasional",
       "Tourist"
+     ],
+     "titrePrimaireFr": "Touriste",
+     "titreSecondaireFr": "occasionnel/occasionnelle",
+     "titresFr": [
+      "Touriste",
+      "occasionnel/occasionnelle"
      ]
     },
     {
@@ -3910,6 +5745,12 @@
      "titres": [
       "Global",
       "Wanderer"
+     ],
+     "titrePrimaireFr": "Promeneur/Promeneuse",
+     "titreSecondaireFr": "intercontinental/intercontinentale",
+     "titresFr": [
+      "Promeneur/Promeneuse",
+      "intercontinental/intercontinentale"
      ]
     }
    ]
@@ -3919,6 +5760,8 @@
    "numero": 98,
    "nomEn": "Host the Most",
    "nomFr": "Promouvoir son île",
+   "objectifFr": "Accueillir des amis sur son île",
+   "descriptionFr": "Nous offrons des miles pour encourager les habitants à inviter nos voisins des autres îles à nous rendre visite ! Alors n'hésite pas : plus on est de fous, plus on rit... et plus on reçoit de miles !",
    "conditionFr": "Recevoir d'autres joueurs sur ton île",
    "condition": "Number of other players that have visited your island",
    "categorie": "Communication",
@@ -3931,6 +5774,12 @@
      "titres": [
       "Hospitable",
       "Friend"
+     ],
+     "titrePrimaireFr": "Camarade",
+     "titreSecondaireFr": "accueillant/accueillante",
+     "titresFr": [
+      "Camarade",
+      "accueillant/accueillante"
      ]
     },
     {
@@ -3939,6 +5788,12 @@
      "titres": [
       "Lonely",
       "Chum"
+     ],
+     "titrePrimaireFr": "Copain/Copine",
+     "titreSecondaireFr": "solitaire",
+     "titresFr": [
+      "Copain/Copine",
+      "solitaire"
      ]
     },
     {
@@ -3947,6 +5802,12 @@
      "titres": [
       "Well-Known",
       "Partier"
+     ],
+     "titrePrimaireFr": "Festoyeur/Festoyeuse",
+     "titreSecondaireFr": "notoire",
+     "titresFr": [
+      "Festoyeur/Festoyeuse",
+      "notoire"
      ]
     }
    ]
@@ -3956,6 +5817,8 @@
    "numero": 99,
    "nomEn": "Active Island Resident",
    "nomFr": "Labeur quotidien",
+   "objectifFr": "Jouer un certain nombre de jours",
+   "descriptionFr": "La vie insulaire s'apprécie avant tout au jour le jour. C'est pourquoi, chez Nook Inc., nous tenons à récompenser l'assiduité en offrant des miles en fonction du nombre de journées où tu participes activement !",
    "conditionFr": "Jouer des jours différents",
    "condition": "Number of total unique days you've played the game",
    "categorie": "Event",
@@ -3968,6 +5831,12 @@
      "titres": [
       "Self-Paced",
       "Chill Soul"
+     ],
+     "titrePrimaireFr": "Convive",
+     "titreSecondaireFr": "serein/sereine",
+     "titresFr": [
+      "Convive",
+      "serein/sereine"
      ]
     },
     {
@@ -3976,6 +5845,12 @@
      "titres": [
       "Active",
       "Specialist"
+     ],
+     "titrePrimaireFr": "Spécialiste",
+     "titreSecondaireFr": "actif",
+     "titresFr": [
+      "Spécialiste",
+      "actif"
      ]
     },
     {
@@ -3984,6 +5859,12 @@
      "titres": [
       "Sleepless",
       "Adventurer"
+     ],
+     "titrePrimaireFr": "Aventurier/Aventurière",
+     "titreSecondaireFr": "insomniaque",
+     "titresFr": [
+      "Aventurier/Aventurière",
+      "insomniaque"
      ]
     },
     {
@@ -3992,6 +5873,12 @@
      "titres": [
       "Nicknamed",
       "Gamer"
+     ],
+     "titrePrimaireFr": "Gamer/Gameuse",
+     "titreSecondaireFr": "au surnom connu",
+     "titresFr": [
+      "Gamer/Gameuse",
+      "au surnom connu"
      ]
     },
     {
@@ -4000,6 +5887,12 @@
      "titres": [
       "Ready-Made",
       "MVP"
+     ],
+     "titrePrimaireFr": "Champion",
+     "titreSecondaireFr": "instantané/instantanée",
+     "titresFr": [
+      "Champion",
+      "instantané/instantanée"
      ]
     }
    ]

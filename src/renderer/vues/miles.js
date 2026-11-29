@@ -4,7 +4,7 @@
 import { h, vider, ajouterA } from '../lib/dom.js';
 import { etat, donneesCategorie, surChangement, planifierSauvegarde, signaler } from '../lib/etat.js';
 import { etatSucces, cocherPalierMiles, compteurMiles, bilanMiles, cleSucces } from '../lib/miles.js';
-import { medaille, nonOfficiel, enteteSucces } from './succes.js';
+import { medaille, enteteSucces } from './succes.js';
 
 // Réglages de la page, gardés le temps de la session.
 const choix = { recherche: '', etat: 'tous', categorie: '' };
@@ -29,10 +29,10 @@ function ligneSucces(def, e) {
     medaille(rang, def.pictogramme, 40, e.termine ? 'terminé' : `${e.palier} palier${e.palier > 1 ? 's' : ''} sur ${def.paliers.length}`),
     h('div', { class: 'succes-texte' },
       h('div', { class: 'succes-nom' }, h('strong', {}, nom), ' ',
-        def.nomFrNonOfficiel ? nonOfficiel("Nom français déduit (correspondance pas encore vérifiée dans le jeu).") : null,
-        !def.nomFr ? h('span', { class: 'non-officiel', title: "Pas encore de nom français connu (succès de la mise à jour 3.0)." }, 'nom anglais') : null,
         def.nomFr ? h('span', { class: 'aide' }, ` · ${def.nomEn}`) : null),
-      h('div', { class: 'aide', title: def.condition ? `En anglais : ${def.condition}` : '' }, def.conditionFr || def.condition),
+      // Description du jeu (texte de Tom Nook, wiki Animal Crossing Fandom), puis l'objectif.
+      def.descriptionFr ? h('div', { class: 'succes-description' }, def.descriptionFr) : null,
+      h('div', { class: 'aide', title: def.condition ? `En anglais : ${def.condition}` : '' }, '🎯 ', def.objectifFr || def.conditionFr || def.condition),
       h('div', { class: 'succes-paliers' }, def.paliers.map((p, k) => h('button', {
         class: `badge-palier${e.palier > k ? ' atteint' : ''}`, 'data-cle': `${def.id}-p${k + 1}`,
         'aria-pressed': e.palier > k ? 'true' : 'false',
@@ -50,7 +50,8 @@ function ligneSucces(def, e) {
           h('span', {}, ` ${nombre(e.valeur)} / ${nombre(e.prochain.objectif)}`),
           h('div', { class: 'barre' }, h('div', { style: { width: `${Math.round(e.avance * 100)}%` } })),
           e.manque === 0 ? h('span', { class: 'aide' }, ' objectif atteint : coche le palier') : null] : null) : null,
-      e.prochain && e.prochain.titres.length ? h('div', { class: 'aide' }, `Prochain palier : ${nombre(e.prochain.miles)} Miles, titres « ${e.prochain.titres.join(' » / « ')} »`) : null));
+      e.prochain && (e.prochain.titresFr || e.prochain.titres.length) ? h('div', { class: 'aide', title: `En anglais : ${e.prochain.titres.join(' · ')}` },
+        `Prochain palier : ${nombre(e.prochain.miles)} Miles, titre « ${(e.prochain.titresFr || e.prochain.titres).join(' » + « ')} »`) : null));
 }
 
 export async function afficherMiles(conteneur, jeu) {
@@ -78,7 +79,7 @@ export async function afficherMiles(conteneur, jeu) {
       if (choix.etat === 'a-faire' && e.termine) return false;
       if (choix.etat === 'en-cours' && !(e.palier > 0 && !e.termine)) return false;
       if (choix.etat === 'termines' && !e.termine) return false;
-      return !q || sansAccents(`${e.def.nomFr || ''} ${e.def.nomEn} ${e.def.conditionFr || ''} ${e.def.condition}`).includes(q);
+      return !q || sansAccents(`${e.def.nomFr || ''} ${e.def.nomEn} ${e.def.objectifFr || ''} ${e.def.conditionFr || ''} ${e.def.descriptionFr || ''} ${e.def.condition}`).includes(q);
     });
 
     ajouterA(conteneur,
@@ -86,11 +87,11 @@ export async function afficherMiles(conteneur, jeu) {
       h('div', { class: 'bandeau' },
         h('div', { class: 'bloc' }, h('div', { class: 'grand-chiffre' }, nombre(bilan.miles)), h('div', {}, 'Miles gagnés avec les paliers cochés')),
         h('div', { class: 'bloc' }, h('div', { class: 'grand-chiffre' }, `${bilan.paliers}`), h('div', {}, `paliers sur ${defs.reduce((s, d) => s + d.paliers.length, 0)}`)),
-        h('div', { class: 'bloc' }, h('div', { class: 'grand-chiffre' }, `${bilan.titres.length}`), h('div', {}, 'mots de titre de passeport'))),
-      bilan.titres.length ? h('details', { class: 'carte succes-titres' },
-        h('summary', {}, `🛂 Titres de passeport débloqués (${bilan.titres.length})`),
-        h('p', { class: 'aide' }, 'En anglais pour l\'instant : leurs noms français ne sont pas encore connus.'),
-        h('div', { class: 'liste-mini', lang: 'en' }, bilan.titres.map(t => h('span', { class: 'evasion-pastille' }, t)))) : null,
+        h('div', { class: 'bloc' }, h('div', { class: 'grand-chiffre' }, `${bilan.titresAffiches.length}`), h('div', {}, 'titres de passeport débloqués'))),
+      bilan.titresAffiches.length ? h('details', { class: 'carte succes-titres' },
+        h('summary', {}, `🛂 Titres de passeport débloqués (${bilan.titresAffiches.length})`),
+        h('p', { class: 'aide' }, "Titres d'après le Wiki Animal Crossing Fandom (survole un titre pour voir l'anglais). Ceux que le wiki ne donne pas restent en anglais."),
+        h('div', { class: 'liste-mini' }, bilan.titresAffiches.map(x => h('span', { class: 'evasion-pastille', title: `En anglais : ${x.anglais}`, lang: x.fr ? 'fr' : 'en' }, x.mots.join(' · '))))) : null,
       h('p', { class: 'aide' }, "Coche les paliers que tu as atteints (comme dans l'appli Miles Nook de ton NookPhone) ; recliquer le dernier palier le décoche. Le compteur est facultatif. Les tâches Miles Nook+ du jour ne sont pas listées."),
       h('div', { class: 'filtres statique' },
         h('input', { class: 'champ-recherche', type: 'search', placeholder: 'Rechercher un succès…', value: choix.recherche, 'data-cle': 'recherche', oninput: ev => { choix.recherche = ev.target.value; dessiner(); } }),
@@ -109,7 +110,7 @@ export async function afficherMiles(conteneur, jeu) {
         h('h2', {}, `${c.pictogramme} ${c.nom}`, h('span', { class: 'compte' }, `${tous.filter(e => e.termine).length}/${tous.length}`)),
         h('div', { class: 'succes-liste' }, ici.map(e => ligneSucces(e.def, e)))));
     }
-    conteneur.append(h('p', { class: 'aide' }, "Conditions traduites en français par Nook Dex (survole une condition pour voir l'anglais). Sources : ", (donnees.sources || []).map((s, i) => [i ? ' · ' : '', `${s.nom} (${s.licence})`]), '.'));
+    conteneur.append(h('p', { class: 'aide' }, "Noms, objectifs, descriptions et titres de passeport français : Wiki Animal Crossing Fandom (CC BY-SA). Survole un objectif ou un titre pour voir l'anglais. Sources : ", (donnees.sources || []).map((s, i) => [i ? ' · ' : '', `${s.nom} (${s.licence})`]), '.'));
   };
 
   dessiner();

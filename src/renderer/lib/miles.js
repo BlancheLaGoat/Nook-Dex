@@ -51,12 +51,17 @@ export function compteurMiles(element, texte, date = new Date()) {
 export function bilanMiles(defs, profil) {
   const elements = (profil && profil.elements) || {};
   let miles = 0, termines = 0, paliers = 0;
-  const titres = [];
+  const titres = [], titresAffiches = [];
   for (const def of defs) {
     const e = etatSucces(def, elements[cleSucces(def)]);
-    for (const p of def.paliers.slice(0, e.palier)) { miles += p.miles; titres.push(...p.titres); }
+    for (const p of def.paliers.slice(0, e.palier)) {
+      miles += p.miles;
+      titres.push(...p.titres);
+      // Titre du palier tel qu'on l'affiche : en français (début, fin) s'il est connu, sinon les mots anglais.
+      if (p.titres.length || p.titresFr) titresAffiches.push({ mots: p.titresFr || p.titres, anglais: p.titres.join(' · '), fr: !!p.titresFr });
+    }
     paliers += e.palier;
     if (e.termine) termines++;
   }
-  return { miles, titres: [...new Set(titres)], termines, paliers };
+  return { miles, titres: [...new Set(titres)], titresAffiches, termines, paliers };
 }

@@ -21,15 +21,15 @@ Les badges d'Hélium deviennent l'onglet **Badges d'Hélium** du nouvel écran *
 - Chaque badge a sa **médaille dessinée par Nook Dex** (bronze, argent, or) avec un pictogramme : 🎣 pêche, 🦋 insectes, 🎈 ballons…
 - **Coche tes médailles d'un clic**, comme sur ta carte de résident. Recliquer la médaille atteinte la décoche. Plus besoin d'ouvrir la saisie pour ça : « Entrer mes compteurs » ne sert plus qu'aux compteurs.
 - Les trois **encyclopédies** (poissons, insectes, créatures marines) utilisent les espèces cochées dans ton dex quand la sauvegarde ne donne pas le compteur, avec un bouton pour ouvrir la catégorie.
-- Chaque badge indique d'où viennent ses seuils (Nookipedia). Les noms français, qui viennent d'un site de fans, portent une petite mention **non officiel**.
+- Chaque badge indique d'où viennent ses seuils (Nookipedia). Les **noms français viennent du wiki Animal Crossing FR**. Les quelques paliers absents du wiki gardent le nom d'un blog. Tous portent une petite mention **non officiel**, qui indique leur source au survol.
 
 Pour les profils New Horizons, l'écran **Succès** a l'onglet **Miles Nook** : les 99 succès du programme Miles Nook, mises à jour 2.0 et 3.0 comprises. Les tâches Miles Nook+ du jour ne sont pas listées.
-- Une ligne par succès : sa médaille, son nom, sa condition **en français** et ses **paliers à cocher** (objectif et Miles de chaque palier). Recliquer le dernier palier le décoche. Les conditions sont traduites par Nook Dex : survole-en une pour voir le texte anglais d'origine.
+- Une ligne par succès : sa médaille, son **nom français**, sa **description** (le petit texte de Tom Nook), son **objectif** et ses **paliers à cocher** (objectif et Miles de chaque palier). Recliquer le dernier palier le décoche. Survole un objectif pour voir le texte anglais.
 - Un **compteur facultatif** avec sa barre, par exemple « 1 234 / 2 000 poissons ».
-- En haut : le **total des Miles gagnés**, le nombre de paliers atteints et les **titres de passeport débloqués** (en anglais pour l'instant).
+- En haut : le **total des Miles gagnés**, le nombre de paliers atteints et les **titres de passeport débloqués**, en français. Quand le wiki ne donne pas le titre, il reste en anglais.
 - Recherche, filtre « Pas encore terminés / Commencés / Terminés » et rangement par catégorie (pêche, bricolage, hôtel…).
 - Tout est enregistré dans ton profil et passe dans la synchro.
-- Quatre noms français sont déduits et marqués **non officiel**. Les trois succès de la 3.0 (hôtel, « DIY Goods Wanted! ») n'ont pas encore de nom français : leur nom anglais est affiché.
+- Les noms, objectifs, descriptions et titres viennent du **Wiki Animal Crossing Fandom** (CC BY-SA), qui reprend la traduction du jeu, y compris pour les trois succès de la 3.0 (« Beauté intérieure », « Des touristes étourdis », « Port d'exportations »). Les paliers et les Miles restent ceux du tableur de données, qui diffère du wiki sur 8 succès.
 
 ## 1.9.0
 

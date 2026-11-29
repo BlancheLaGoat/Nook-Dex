@@ -223,8 +223,11 @@ export async function fenetreReglages(etatMaj) {
       h('div', {}, h('button', { class: 'bouton petit', onclick: () => fenetreNouveautes(infos.version) }, '✨ Quoi de neuf ?')),
       h('span', { class: 'aide' }, texteMaj[(etatMaj && etatMaj.etat) || (infos.packagee ? 'verification' : 'dev')] || ''),
       etatMaj && etatMaj.etat === 'prete' ? h('div', {}, h('button', { class: 'bouton principal petit', onclick: () => window.nook.installerMaj() }, android ? 'Mettre à jour' : 'Redémarrer et installer')) : null),
-    h('label', {}, 'Sources des données',
-      h('span', { class: 'aide' }, 'Nookipedia (nookipedia.com) et les tableurs communautaires ACNH, ACNL, ACCF, ACWW et ACGC Spreadsheet (avec leurs feuilles de traductions). Les images restent la propriété de Nintendo. Nook Dex est un projet de fan non officiel.')),
+    h('label', {}, 'À propos',
+      h('span', { class: 'aide' }, 'Nook Dex est un projet de fan non officiel. Les images restent la propriété de Nintendo.'),
+      h('span', { class: 'aide' }, 'Sources des données : Nookipedia (nookipedia.com, CC BY-SA) et les tableurs communautaires ACNH, ACNL, ACCF, ACWW et ACGC Spreadsheet (avec leurs feuilles de traductions).'),
+      h('span', { class: 'aide' }, 'Wiki Animal Crossing Fandom (CC BY-SA) : noms, objectifs, descriptions et titres de passeport français des Miles Nook, noms français des badges d\'Hélium (animalcrossing.fandom.com/fr).'),
+      h('span', { class: 'aide' }, 'Cartes de l\'Évasion de l\'île déserte recréées par Coldeggman, d\'après le Welcome amiibo Complete Guidebook — utilisées avec son autorisation.')),
     h('div', { class: 'actions' }, h('button', { class: 'bouton principal', onclick: () => fermer() }, 'Fermer')),
   ));
 }
