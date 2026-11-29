@@ -32,7 +32,7 @@ function ligneSucces(def, e) {
         def.nomFrNonOfficiel ? nonOfficiel("Nom français déduit (correspondance pas encore vérifiée dans le jeu).") : null,
         !def.nomFr ? h('span', { class: 'non-officiel', title: "Pas encore de nom français connu (succès de la mise à jour 3.0)." }, 'nom anglais') : null,
         def.nomFr ? h('span', { class: 'aide' }, ` · ${def.nomEn}`) : null),
-      def.condition ? h('div', { class: 'aide', lang: 'en' }, def.condition) : null,
+      h('div', { class: 'aide', title: def.condition ? `En anglais : ${def.condition}` : '' }, def.conditionFr || def.condition),
       h('div', { class: 'succes-paliers' }, def.paliers.map((p, k) => h('button', {
         class: `badge-palier${e.palier > k ? ' atteint' : ''}`, 'data-cle': `${def.id}-p${k + 1}`,
         'aria-pressed': e.palier > k ? 'true' : 'false',
@@ -78,7 +78,7 @@ export async function afficherMiles(conteneur, jeu) {
       if (choix.etat === 'a-faire' && e.termine) return false;
       if (choix.etat === 'en-cours' && !(e.palier > 0 && !e.termine)) return false;
       if (choix.etat === 'termines' && !e.termine) return false;
-      return !q || sansAccents(`${e.def.nomFr || ''} ${e.def.nomEn} ${e.def.condition}`).includes(q);
+      return !q || sansAccents(`${e.def.nomFr || ''} ${e.def.nomEn} ${e.def.conditionFr || ''} ${e.def.condition}`).includes(q);
     });
 
     ajouterA(conteneur,
@@ -109,7 +109,7 @@ export async function afficherMiles(conteneur, jeu) {
         h('h2', {}, `${c.pictogramme} ${c.nom}`, h('span', { class: 'compte' }, `${tous.filter(e => e.termine).length}/${tous.length}`)),
         h('div', { class: 'succes-liste' }, ici.map(e => ligneSucces(e.def, e)))));
     }
-    conteneur.append(h('p', { class: 'aide' }, 'Sources : ', (donnees.sources || []).map((s, i) => [i ? ' · ' : '', `${s.nom} (${s.licence})`]), '.'));
+    conteneur.append(h('p', { class: 'aide' }, "Conditions traduites en français par Nook Dex (survole une condition pour voir l'anglais). Sources : ", (donnees.sources || []).map((s, i) => [i ? ' · ' : '', `${s.nom} (${s.licence})`]), '.'));
   };
 
   dessiner();

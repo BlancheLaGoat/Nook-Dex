@@ -24,7 +24,7 @@ Les badges d'Hélium deviennent l'onglet **Badges d'Hélium** du nouvel écran *
 - Chaque badge indique d'où viennent ses seuils (Nookipedia). Les noms français, qui viennent d'un site de fans, portent une petite mention **non officiel**.
 
 Pour les profils New Horizons, l'écran **Succès** a l'onglet **Miles Nook** : les 99 succès du programme Miles Nook, mises à jour 2.0 et 3.0 comprises. Les tâches Miles Nook+ du jour ne sont pas listées.
-- Une ligne par succès : sa médaille, son nom, sa condition et ses **paliers à cocher** (objectif et Miles de chaque palier). Recliquer le dernier palier le décoche.
+- Une ligne par succès : sa médaille, son nom, sa condition **en français** et ses **paliers à cocher** (objectif et Miles de chaque palier). Recliquer le dernier palier le décoche. Les conditions sont traduites par Nook Dex : survole-en une pour voir le texte anglais d'origine.
 - Un **compteur facultatif** avec sa barre, par exemple « 1 234 / 2 000 poissons ».
 - En haut : le **total des Miles gagnés**, le nombre de paliers atteints et les **titres de passeport débloqués** (en anglais pour l'instant).
 - Recherche, filtre « Pas encore terminés / Commencés / Terminés » et rangement par catégorie (pêche, bricolage, hôtel…).

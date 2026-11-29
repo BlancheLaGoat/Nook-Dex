@@ -112,3 +112,14 @@ test('vraies données : terminer tous les succès donne la somme de tous les Mil
   assert.equal(b.termines, 99);
   assert.equal(b.miles, d.succes.reduce((t, s) => t + s.paliers.reduce((u, p) => u + p.miles, 0), 0));
 });
+
+test('miles-nook.json : une condition en français pour chacun des 99 succès (l\'anglais reste à côté)', () => {
+  const d = D();
+  for (const s of d.succes) {
+    assert.ok(typeof s.conditionFr === 'string' && s.conditionFr.length > 10, `${s.nomEn} : condition en français`);
+    assert.ok(/^[A-ZÀÉÈÊÎÔÛ0-9]/.test(s.conditionFr), `${s.nomEn} : commence par une majuscule`);
+    assert.ok(!/\b(the|your|specified|number of)\b/i.test(s.conditionFr), `${s.nomEn} : pas d'anglais oublié`);
+  }
+  assert.match(d.succes.find(x => x.nomEn === 'Angling for Perfection!').conditionFr, /poissons/);
+  assert.match(d.succes.find(x => x.nomEn === 'Decorate a Hotel Room').conditionFr, /hôtel/);
+});
