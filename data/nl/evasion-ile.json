@@ -1,0 +1,243 @@
+{
+  "description": "Évasion de l'île déserte (Animal Crossing: New Leaf – Welcome amiibo) : les 30 îles du mini-jeu. Les cartes sont des images gardées telles quelles.",
+  "credit": "Cartes recréées par Coldeggman, d'après le Welcome amiibo Complete Guidebook — utilisées avec son autorisation",
+  "source": "Welcome amiibo The Complete Guidebook (guide officiel japonais), cartes recréées par Coldeggman",
+  "legende": [
+    {
+      "symbole": "S",
+      "style": "depart",
+      "texte": "départ"
+    },
+    {
+      "symbole": "(fixed)",
+      "style": "fixe",
+      "texte": "objet toujours présent"
+    },
+    {
+      "symbole": "1",
+      "style": "gris",
+      "texte": "contient de la pierre"
+    },
+    {
+      "symbole": "1",
+      "style": "violet",
+      "texte": "uniquement de mauvaises surprises"
+    },
+    {
+      "symbole": "⚠",
+      "style": "jaune",
+      "texte": "serpent"
+    },
+    {
+      "symbole": "⚠",
+      "style": "rouge",
+      "texte": "créatures dangereuses"
+    },
+    {
+      "symbole": "💀",
+      "style": "",
+      "texte": "mauvaise surprise"
+    },
+    {
+      "symbole": "🐟",
+      "style": "",
+      "texte": "points de pêche"
+    }
+  ],
+  "difficultes": [
+    {
+      "id": "beginner",
+      "nom": "Débutant"
+    },
+    {
+      "id": "intermediate",
+      "nom": "Intermédiaire"
+    },
+    {
+      "id": "advanced",
+      "nom": "Avancé"
+    }
+  ],
+  "iles": [
+    {
+      "id": "beginner_01",
+      "difficulte": "beginner",
+      "numero": 1,
+      "image": "images/evasion-ile/beginner_01.png"
+    },
+    {
+      "id": "beginner_02",
+      "difficulte": "beginner",
+      "numero": 2,
+      "image": "images/evasion-ile/beginner_02.png"
+    },
+    {
+      "id": "beginner_03",
+      "difficulte": "beginner",
+      "numero": 3,
+      "image": "images/evasion-ile/beginner_03.png"
+    },
+    {
+      "id": "beginner_04",
+      "difficulte": "beginner",
+      "numero": 4,
+      "image": "images/evasion-ile/beginner_04.png"
+    },
+    {
+      "id": "beginner_05",
+      "difficulte": "beginner",
+      "numero": 5,
+      "image": "images/evasion-ile/beginner_05.png"
+    },
+    {
+      "id": "beginner_06",
+      "difficulte": "beginner",
+      "numero": 6,
+      "image": "images/evasion-ile/beginner_06.png"
+    },
+    {
+      "id": "beginner_07",
+      "difficulte": "beginner",
+      "numero": 7,
+      "image": "images/evasion-ile/beginner_07.png"
+    },
+    {
+      "id": "beginner_08",
+      "difficulte": "beginner",
+      "numero": 8,
+      "image": "images/evasion-ile/beginner_08.png"
+    },
+    {
+      "id": "beginner_09",
+      "difficulte": "beginner",
+      "numero": 9,
+      "image": "images/evasion-ile/beginner_09.png"
+    },
+    {
+      "id": "beginner_10",
+      "difficulte": "beginner",
+      "numero": 10,
+      "image": "images/evasion-ile/beginner_10.png"
+    },
+    {
+      "id": "intermediate_01",
+      "difficulte": "intermediate",
+      "numero": 1,
+      "image": "images/evasion-ile/intermediate_01.png"
+    },
+    {
+      "id": "intermediate_02",
+      "difficulte": "intermediate",
+      "numero": 2,
+      "image": "images/evasion-ile/intermediate_02.png"
+    },
+    {
+      "id": "intermediate_03",
+      "difficulte": "intermediate",
+      "numero": 3,
+      "image": "images/evasion-ile/intermediate_03.png"
+    },
+    {
+      "id": "intermediate_04",
+      "difficulte": "intermediate",
+      "numero": 4,
+      "image": "images/evasion-ile/intermediate_04.png"
+    },
+    {
+      "id": "intermediate_05",
+      "difficulte": "intermediate",
+      "numero": 5,
+      "image": "images/evasion-ile/intermediate_05.png"
+    },
+    {
+      "id": "intermediate_06",
+      "difficulte": "intermediate",
+      "numero": 6,
+      "image": "images/evasion-ile/intermediate_06.png"
+    },
+    {
+      "id": "intermediate_07",
+      "difficulte": "intermediate",
+      "numero": 7,
+      "image": "images/evasion-ile/intermediate_07.png"
+    },
+    {
+      "id": "intermediate_08",
+      "difficulte": "intermediate",
+      "numero": 8,
+      "image": "images/evasion-ile/intermediate_08.png"
+    },
+    {
+      "id": "intermediate_09",
+      "difficulte": "intermediate",
+      "numero": 9,
+      "image": "images/evasion-ile/intermediate_09.png"
+    },
+    {
+      "id": "intermediate_10",
+      "difficulte": "intermediate",
+      "numero": 10,
+      "image": "images/evasion-ile/intermediate_10.png"
+    },
+    {
+      "id": "advanced_01",
+      "difficulte": "advanced",
+      "numero": 1,
+      "image": "images/evasion-ile/advanced_01.png"
+    },
+    {
+      "id": "advanced_02",
+      "difficulte": "advanced",
+      "numero": 2,
+      "image": "images/evasion-ile/advanced_02.png"
+    },
+    {
+      "id": "advanced_03",
+      "difficulte": "advanced",
+      "numero": 3,
+      "image": "images/evasion-ile/advanced_03.png"
+    },
+    {
+      "id": "advanced_04",
+      "difficulte": "advanced",
+      "numero": 4,
+      "image": "images/evasion-ile/advanced_04.png"
+    },
+    {
+      "id": "advanced_05",
+      "difficulte": "advanced",
+      "numero": 5,
+      "image": "images/evasion-ile/advanced_05.png"
+    },
+    {
+      "id": "advanced_06",
+      "difficulte": "advanced",
+      "numero": 6,
+      "image": "images/evasion-ile/advanced_06.png"
+    },
+    {
+      "id": "advanced_07",
+      "difficulte": "advanced",
+      "numero": 7,
+      "image": "images/evasion-ile/advanced_07.png"
+    },
+    {
+      "id": "advanced_08",
+      "difficulte": "advanced",
+      "numero": 8,
+      "image": "images/evasion-ile/advanced_08.png"
+    },
+    {
+      "id": "advanced_09",
+      "difficulte": "advanced",
+      "numero": 9,
+      "image": "images/evasion-ile/advanced_09.png"
+    },
+    {
+      "id": "advanced_10",
+      "difficulte": "advanced",
+      "numero": 10,
+      "image": "images/evasion-ile/advanced_10.png"
+    }
+  ]
+}

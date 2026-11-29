@@ -3,6 +3,16 @@
 Chaque version a sa partie, qui commence par « ## » suivi du numéro de version.
 Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page de la version sur GitHub.
 
+## 1.10.0
+
+### 🏝️ New Leaf : Évasion de l'île déserte
+Un nouvel écran **Évasion de l'île déserte** dans les profils New Leaf, pour le mini-jeu de la mise à jour Welcome amiibo.
+- Les 30 îles, rangées par difficulté : **Débutant**, **Intermédiaire** et **Avancé**, 10 îles chacune.
+- Clique sur une île pour voir sa carte en grand. Zoome avec la molette, les boutons + et −, un double-clic ou deux doigts sur téléphone, et fais glisser pour te déplacer. Les flèches ◀ ▶ (ou ← → au clavier) passent à l'île suivante.
+- Une **légende en français** explique les symboles des cartes : départ, objet toujours présent, pierre, mauvaises surprises, serpent, créatures dangereuses, points de pêche.
+- Coche **Île terminée** pour suivre tes progrès. C'est enregistré dans ton profil et ça passe dans la synchro entre le PC et le téléphone.
+- Cartes recréées par Coldeggman, d'après le Welcome amiibo Complete Guidebook (guide officiel japonais), utilisées avec son autorisation.
+
 ## 1.9.0
 
 ### 🎖️ New Leaf : les badges d'Hélium (à vérifier)

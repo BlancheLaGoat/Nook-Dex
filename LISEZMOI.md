@@ -102,6 +102,10 @@ Les fichiers téléchargés sont gardés dans `sources/` (non envoyé sur GitHub
 - Rareté de New Horizons : paramètres du jeu extraits par Ninji (version 1.4.0), via les tableurs
   « ACNH Fish / Bug / Sea Creatures Spawns » d'asteriation ([acnh.isomorphicbox.com](https://acnh.isomorphicbox.com/)).
 
+- Évasion de l'île déserte (New Leaf, Welcome amiibo) : cartes recréées par **Coldeggman**, d'après le
+  *Welcome amiibo Complete Guidebook* (guide officiel japonais) — utilisées avec son autorisation.
+  Les 30 images sont dans `src/renderer/images/evasion-ile/`, gardées telles quelles.
+
 - Fleurs hybrides de New Horizons : génétique extraite du jeu par Aeter
   ([guide des fleurs](https://aiterusawato.github.io/satogu/acnh/flowers/genotypes.html)) ; seuls les faits du jeu sont repris.
 

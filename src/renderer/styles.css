@@ -582,3 +582,40 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .badge-saisie label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .badge-saisie select, .badge-saisie input { border: 1px solid var(--bord); background: var(--surface); border-radius: var(--rayon-petit); padding: 4px 8px; font: inherit; }
 .badge-saisie input { width: 9em; }
+
+/* ---------- Évasion de l'île déserte (New Leaf) ---------- */
+.evasion-legende { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
+.evasion-legende li { display: flex; align-items: center; gap: 4px; }
+.evasion-symbole { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 6px; font-weight: 750; background: var(--surface-2); }
+.evasion-symbole.depart { color: #d8282a; background: #fbe7a1; }
+.evasion-symbole.fixe { font-weight: 600; font-size: 12px; }
+.evasion-symbole.gris { color: #8a8a8a; background: #f4f0e2; }
+.evasion-symbole.violet { color: #8e3ad6; background: #f4f0e2; }
+.evasion-symbole.jaune { color: #222; background: #ffd83a; }
+.evasion-symbole.rouge { color: #fff; background: #d8282a; }
+.evasion-bloc-legende { margin-bottom: 6px; }
+.evasion-credit { margin-top: 6px; }
+.evasion-grille { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.evasion-ile { display: grid; gap: 8px; padding: 10px; }
+.evasion-ile h3 { margin: 0; }
+.evasion-ile.terminee { box-shadow: 0 0 0 2px var(--vert) inset; }
+.evasion-miniature { width: 100%; aspect-ratio: 5 / 7; object-fit: contain; border-radius: var(--rayon-petit); background: #46aee6; }
+.evasion-terminee { display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer; }
+.evasion-visionneuse { display: flex; flex-direction: column; align-items: stretch; place-items: stretch; background: rgba(20, 18, 12, 0.97); color: #fff; }
+.evasion-barre { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; }
+.evasion-barre h2 { font-size: 18px; }
+.evasion-outils { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.evasion-outils .bouton-icone { color: #fff; }
+.evasion-niveau { min-width: 52px; text-align: center; font-size: 13px; }
+.evasion-cadre { flex: 1; min-height: 0; overflow: auto; display: flex; touch-action: none; cursor: grab; }
+.evasion-cadre:active { cursor: grabbing; }
+.evasion-grande { margin: auto; flex: none; max-width: none; user-select: none; -webkit-user-drag: none; }
+.evasion-pied { padding: 8px 16px 12px; }
+.evasion-pied .evasion-symbole { color: inherit; }
+.evasion-pied .evasion-symbole.gris, .evasion-pied .evasion-symbole.violet, .evasion-pied .evasion-symbole.fixe { background: #f4f0e2; }
+.evasion-pied .evasion-symbole.gris { color: #8a8a8a; }
+.evasion-pied .evasion-symbole.violet { color: #8e3ad6; }
+.evasion-pied .evasion-symbole.fixe { color: #333; }
+.evasion-pied .evasion-symbole.depart { color: #d8282a; }
+.evasion-pied .evasion-symbole.jaune { color: #222; }
+.evasion-pied .aide { color: #ddd; }

@@ -17,6 +17,7 @@ import { afficherNavets } from './vues/navets.js';
 import { afficherFleurs } from './vues/fleurs.js';
 import { afficherNook } from './vues/nook.js';
 import { afficherBadges } from './vues/badges.js';
+import { afficherEvasionIle } from './vues/evasion-ile.js';
 import { demarrerSynchro } from './vues/synchro.js';
 
 // Jeux qui ont l'écran des navets (tous ont un prédicteur ; voir vues/navets.js).
@@ -54,6 +55,9 @@ async function afficherVue(vue) {
   } else if (vue.type === 'badges') {
     if (jeu.id !== 'nl') return afficherVue({ type: 'accueil' });
     nettoyerVue = await afficherBadges(contenu, jeu);
+  } else if (vue.type === 'evasion-ile') {
+    if (jeu.id !== 'nl') return afficherVue({ type: 'accueil' });
+    nettoyerVue = await afficherEvasionIle(contenu, jeu);
   } else if (vue.type === 'navets') {
     if (!JEUX_NAVETS.includes(jeu.id)) return afficherVue({ type: 'accueil' });
     nettoyerVue = afficherNavets(contenu, jeu);
@@ -124,6 +128,7 @@ function dessinerMenu() {
   if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'nook', '🏪', 'Magasin de Nook et Doigts de fée', null, () => afficherVue({ type: 'nook' })));
   if (JEUX_NAVETS.includes(jeu.id)) menu.append(lien(etat.vue.type === 'navets', '🥬', 'Navets (prix de la semaine)', null, () => afficherVue({ type: 'navets' })));
   if (jeu.id === 'nl') menu.append(lien(etat.vue.type === 'badges', '🎖️', "Badges d'Hélium", null, () => afficherVue({ type: 'badges' })));
+  if (jeu.id === 'nl') menu.append(lien(etat.vue.type === 'evasion-ile', '🏝️', "Évasion de l'île déserte", null, () => afficherVue({ type: 'evasion-ile' })));
 }
 
 // Seule la ligne de la catégorie cochée change : on la redessine sans tout reconstruire.
