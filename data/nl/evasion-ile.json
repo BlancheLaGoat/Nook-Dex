@@ -39,6 +39,11 @@
       "texte": "mauvaise surprise"
     },
     {
+      "symbole": "!",
+      "style": "piege",
+      "texte": "piège"
+    },
+    {
       "symbole": "🐟",
       "style": "",
       "texte": "points de pêche"
@@ -63,181 +68,5924 @@
       "id": "beginner_01",
       "difficulte": "beginner",
       "numero": 1,
-      "image": "images/evasion-ile/beginner_01.png"
+      "image": "images/evasion-ile/beginner_01.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "peche"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "poire"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_02",
       "difficulte": "beginner",
       "numero": 2,
-      "image": "images/evasion-ile/beginner_02.png"
+      "image": "images/evasion-ile/beginner_02.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin",
+              "quantite": 2
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pomme"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "orange"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_03",
       "difficulte": "beginner",
       "numero": 3,
-      "image": "images/evasion-ile/beginner_03.png"
+      "image": "images/evasion-ile/beginner_03.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "kaki"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "corde"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_04",
       "difficulte": "beginner",
       "numero": 4,
-      "image": "images/evasion-ile/beginner_04.png"
+      "image": "images/evasion-ile/beginner_04.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "poire"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "peche"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane"
+            },
+            {
+              "id": "piege",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "peche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "poire"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_05",
       "difficulte": "beginner",
       "numero": 5,
-      "image": "images/evasion-ile/beginner_05.png"
+      "image": "images/evasion-ile/beginner_05.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege",
+              "quantite": 2
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "banane",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "citron"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_06",
       "difficulte": "beginner",
       "numero": 6,
-      "image": "images/evasion-ile/beginner_06.png"
+      "image": "images/evasion-ile/beginner_06.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin",
+              "quantite": 2
+            },
+            {
+              "id": "kaki"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue",
+              "quantite": 3
+            },
+            {
+              "id": "kaki",
+              "quantite": 5
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche",
+              "quantite": 2
+            },
+            {
+              "id": "pierre",
+              "quantite": 2
+            },
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_07",
       "difficulte": "beginner",
       "numero": 7,
-      "image": "images/evasion-ile/beginner_07.png"
+      "image": "images/evasion-ile/beginner_07.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "litchi"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_08",
       "difficulte": "beginner",
       "numero": 8,
-      "image": "images/evasion-ile/beginner_08.png"
+      "image": "images/evasion-ile/beginner_08.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes",
+              "quantite": 8
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_09",
       "difficulte": "beginner",
       "numero": 9,
-      "image": "images/evasion-ile/beginner_09.png"
+      "image": "images/evasion-ile/beginner_09.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pomme"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "orange"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "serpent",
+              "quantite": 2
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beginner_10",
       "difficulte": "beginner",
       "numero": 10,
-      "image": "images/evasion-ile/beginner_10.png"
+      "image": "images/evasion-ile/beginner_10.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin",
+              "quantite": 2
+            },
+            {
+              "id": "branche",
+              "quantite": 2
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "durian"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "durian"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_01",
       "difficulte": "intermediate",
       "numero": 1,
-      "image": "images/evasion-ile/intermediate_01.png"
+      "image": "images/evasion-ile/intermediate_01.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-argent"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "durian"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "mille-pattes",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "durian"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_02",
       "difficulte": "intermediate",
       "numero": 2,
-      "image": "images/evasion-ile/intermediate_02.png"
+      "image": "images/evasion-ile/intermediate_02.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-argent"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "tissu"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "corde"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "kaki"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "piege",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "mille-pattes",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "kaki",
+              "quantite": 2
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_03",
       "difficulte": "intermediate",
       "numero": 3,
-      "image": "images/evasion-ile/intermediate_03.png"
+      "image": "images/evasion-ile/intermediate_03.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "citron"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "citron"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-argent"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "citron"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "mille-pattes",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "citron",
+              "quantite": 2
+            },
+            {
+              "id": "litchi",
+              "quantite": 2
+            },
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_04",
       "difficulte": "intermediate",
       "numero": 4,
-      "image": "images/evasion-ile/intermediate_04.png"
+      "image": "images/evasion-ile/intermediate_04.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "serpent",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "scorpion"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-argent"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane",
+              "quantite": 6
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "ruche",
+              "quantite": 3
+            },
+            {
+              "id": "piege",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "litchi"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_05",
       "difficulte": "intermediate",
       "numero": 5,
-      "image": "images/evasion-ile/intermediate_05.png"
+      "image": "images/evasion-ile/intermediate_05.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "kaki"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "mangue",
+              "quantite": 2
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "piege",
+              "quantite": 4
+            },
+            {
+              "id": "mille-pattes"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-argent"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_06",
       "difficulte": "intermediate",
       "numero": 6,
-      "image": "images/evasion-ile/intermediate_06.png"
+      "image": "images/evasion-ile/intermediate_06.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "poire"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "poire"
+            },
+            {
+              "id": "peche",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament",
+              "quantite": 2
+            },
+            {
+              "id": "ruche",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_07",
       "difficulte": "intermediate",
       "numero": 7,
-      "image": "images/evasion-ile/intermediate_07.png"
+      "image": "images/evasion-ile/intermediate_07.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-argent"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "noix-de-coco",
+              "quantite": 4
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "orange"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_08",
       "difficulte": "intermediate",
       "numero": 8,
-      "image": "images/evasion-ile/intermediate_08.png"
+      "image": "images/evasion-ile/intermediate_08.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "durian"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "durian"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "cerise"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "durian"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_09",
       "difficulte": "intermediate",
       "numero": 9,
-      "image": "images/evasion-ile/intermediate_09.png"
+      "image": "images/evasion-ile/intermediate_09.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "intermediate_10",
       "difficulte": "intermediate",
       "numero": 10,
-      "image": "images/evasion-ile/intermediate_10.png"
+      "image": "images/evasion-ile/intermediate_10.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "orange"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "mille-pattes"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-argent"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "banane",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "orange"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_01",
       "difficulte": "advanced",
       "numero": 1,
-      "image": "images/evasion-ile/advanced_01.png"
+      "image": "images/evasion-ile/advanced_01.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "tissu"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "gris",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "citron"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "citron"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 18,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 19,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 20,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            },
+            {
+              "id": "mille-pattes"
+            },
+            {
+              "id": "serpent",
+              "quantite": 2
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_02",
       "difficulte": "advanced",
       "numero": 2,
-      "image": "images/evasion-ile/advanced_02.png"
+      "image": "images/evasion-ile/advanced_02.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "medicament",
+              "quantite": 2
+            },
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "peche",
+              "quantite": 2
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "peche"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "corde"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "poire",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "peche"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "poire"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_03",
       "difficulte": "advanced",
       "numero": 3,
-      "image": "images/evasion-ile/advanced_03.png"
+      "image": "images/evasion-ile/advanced_03.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "tissu"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "cerise"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "medicament",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche",
+              "quantite": 5
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "piege",
+              "quantite": 9
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane"
+            },
+            {
+              "id": "durian"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane",
+              "quantite": 2
+            },
+            {
+              "id": "piege",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "durian",
+              "quantite": 2
+            },
+            {
+              "id": "cerise"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_04",
       "difficulte": "advanced",
       "numero": 4,
-      "image": "images/evasion-ile/advanced_04.png"
+      "image": "images/evasion-ile/advanced_04.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_05",
       "difficulte": "advanced",
       "numero": 5,
-      "image": "images/evasion-ile/advanced_05.png"
+      "image": "images/evasion-ile/advanced_05.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "medicament",
+              "quantite": 2
+            },
+            {
+              "id": "tissu"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "serpent"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "citron"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "litchi"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "litchi"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche",
+              "quantite": 2
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "citron"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_06",
       "difficulte": "advanced",
       "numero": 6,
-      "image": "images/evasion-ile/advanced_06.png"
+      "image": "images/evasion-ile/advanced_06.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "orange"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "orange"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "tarentule",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "orange"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "piege"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 18,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 19,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu",
+              "quantite": 2
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 20,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "noix-de-coco"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 21,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "mille-pattes"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_07",
       "difficulte": "advanced",
       "numero": 7,
-      "image": "images/evasion-ile/advanced_07.png"
+      "image": "images/evasion-ile/advanced_07.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "medicament",
+              "quantite": 3
+            },
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "peche"
+            },
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane"
+            },
+            {
+              "id": "peche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "poire"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "poire"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "poire"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "poire"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 18,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "mille-pattes"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 19,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 20,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "poire"
+            },
+            {
+              "id": "peche"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_08",
       "difficulte": "advanced",
       "numero": 8,
-      "image": "images/evasion-ile/advanced_08.png"
+      "image": "images/evasion-ile/advanced_08.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "marquePierre": true,
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "pierre"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "kaki"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "tissu"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "banane"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 18,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "mangue"
+            },
+            {
+              "id": "kaki"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_09",
       "difficulte": "advanced",
       "numero": 9,
-      "image": "images/evasion-ile/advanced_09.png"
+      "image": "images/evasion-ile/advanced_09.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "voile"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "piege",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "noix-de-coco",
+              "quantite": 2
+            },
+            {
+              "id": "durian"
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "corde"
+            },
+            {
+              "id": "noix-de-coco"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "durian"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 18,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "durian"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 19,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "tissu"
+            },
+            {
+              "id": "cerise"
+            },
+            {
+              "id": "durian"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "advanced_10",
       "difficulte": "advanced",
       "numero": 10,
-      "image": "images/evasion-ile/advanced_10.png"
+      "image": "images/evasion-ile/advanced_10.png",
+      "groupes": [
+        {
+          "numero": 1,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "voile"
+            },
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "orange"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "couleur": "rouge",
+          "objets": [
+            {
+              "id": "rondin"
+            },
+            {
+              "id": "orange"
+            },
+            {
+              "id": "mille-pattes"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "pepite-or"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "couleur": "noir",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "medicament"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "couleur": "violet",
+          "fixe": true,
+          "objets": [
+            {
+              "id": "serpent"
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "couleur": "violet",
+          "objets": [
+            {
+              "id": "mille-pattes"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 12,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "corde"
+            },
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "banane"
+            }
+          ]
+        },
+        {
+          "numero": 13,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "orange"
+            },
+            {
+              "id": "banane",
+              "quantite": 2
+            },
+            {
+              "id": "ruche"
+            }
+          ]
+        },
+        {
+          "numero": 14,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "medicament"
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 15,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "orange",
+              "quantite": 2
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            },
+            {
+              "id": "piege",
+              "quantite": 3
+            }
+          ]
+        },
+        {
+          "numero": 16,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "ruche",
+              "quantite": 2
+            },
+            {
+              "id": "piege"
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "pomme",
+              "quantite": 2
+            },
+            {
+              "id": "mille-pattes"
+            },
+            {
+              "id": "tarentule"
+            }
+          ]
+        },
+        {
+          "numero": 18,
+          "couleur": "gris",
+          "objets": [
+            {
+              "id": "pierre"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 19,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "pomme"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "mille-pattes",
+              "quantite": 2
+            }
+          ]
+        },
+        {
+          "numero": 20,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "branche"
+            },
+            {
+              "id": "ruche"
+            },
+            {
+              "id": "piege"
+            },
+            {
+              "id": "scorpion"
+            }
+          ]
+        },
+        {
+          "numero": 21,
+          "couleur": "noir",
+          "objets": [
+            {
+              "id": "banane"
+            },
+            {
+              "id": "mille-pattes",
+              "quantite": 2
+            },
+            {
+              "id": "tarentule"
+            },
+            {
+              "id": "serpent-violet"
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "objets": {
+    "voile": {
+      "nom": "voile",
+      "type": "radeau",
+      "icone": "parchemin déplié"
+    },
+    "rondin": {
+      "nom": "rondin",
+      "type": "radeau",
+      "icone": "rondin de bois"
+    },
+    "branche": {
+      "nom": "branche",
+      "type": "materiau",
+      "icone": "branche avec une feuille"
+    },
+    "pierre": {
+      "nom": "pierre",
+      "type": "materiau",
+      "icone": "pierre grise"
+    },
+    "corde": {
+      "nom": "corde",
+      "type": "materiau",
+      "icone": "bobine de fil blanc"
+    },
+    "tissu": {
+      "nom": "tissu",
+      "type": "materiau",
+      "icone": "rouleau de tissu"
+    },
+    "pepite-argent": {
+      "nom": "pépite d'argent",
+      "type": "materiau",
+      "icone": "cristal gris sur socle",
+      "aVerifier": true
+    },
+    "pepite-or": {
+      "nom": "pépite d'or",
+      "type": "materiau",
+      "icone": "cristal doré sur socle",
+      "aVerifier": true
+    },
+    "medicament": {
+      "nom": "médicament",
+      "type": "soin",
+      "icone": "sachet bleu et blanc"
+    },
+    "peche": {
+      "nom": "pêche",
+      "type": "nourriture",
+      "icone": "pêche"
+    },
+    "poire": {
+      "nom": "poire",
+      "type": "nourriture",
+      "icone": "poire"
+    },
+    "pomme": {
+      "nom": "pomme",
+      "type": "nourriture",
+      "icone": "pomme"
+    },
+    "orange": {
+      "nom": "orange",
+      "type": "nourriture",
+      "icone": "orange"
+    },
+    "kaki": {
+      "nom": "kaki",
+      "type": "nourriture",
+      "icone": "fruit orange à feuilles vertes"
+    },
+    "mangue": {
+      "nom": "mangue",
+      "type": "nourriture",
+      "icone": "fruit ovale rouge et jaune"
+    },
+    "ruche": {
+      "nom": "ruche (miel, abeilles)",
+      "type": "nourriture",
+      "icone": "ruche brune",
+      "mauvais": true
+    },
+    "noix-de-coco": {
+      "nom": "noix de coco",
+      "type": "nourriture",
+      "icone": "fruit rond vert clair"
+    },
+    "banane": {
+      "nom": "banane",
+      "type": "nourriture",
+      "icone": "régime de bananes"
+    },
+    "citron": {
+      "nom": "citron",
+      "type": "nourriture",
+      "icone": "citron jaune à feuille"
+    },
+    "litchi": {
+      "nom": "litchi",
+      "type": "nourriture",
+      "icone": "grappe de fruits rouges",
+      "aVerifier": true
+    },
+    "durian": {
+      "nom": "durian",
+      "type": "nourriture",
+      "icone": "boule jaune à piquants"
+    },
+    "cerise": {
+      "nom": "cerise",
+      "type": "nourriture",
+      "icone": "deux cerises"
+    },
+    "mille-pattes": {
+      "nom": "mille-pattes",
+      "type": "danger",
+      "icone": "mille-pattes brun-rouge",
+      "mauvais": true
+    },
+    "serpent": {
+      "nom": "serpent",
+      "type": "danger",
+      "icone": "serpent vert",
+      "creature": "serpent",
+      "mauvais": true
+    },
+    "piege": {
+      "nom": "piège",
+      "type": "danger",
+      "icone": "« ! » rouge dans un rond",
+      "mauvais": true
+    },
+    "serpent-violet": {
+      "nom": "serpent violet",
+      "type": "danger",
+      "icone": "serpent violet à pois",
+      "creature": "dangereuse",
+      "mauvais": true
+    },
+    "tarentule": {
+      "nom": "tarentule",
+      "type": "danger",
+      "icone": "araignée grise",
+      "creature": "dangereuse",
+      "mauvais": true
+    },
+    "scorpion": {
+      "nom": "scorpion",
+      "type": "danger",
+      "icone": "scorpion rouge",
+      "creature": "dangereuse",
+      "mauvais": true
+    }
+  }
 }

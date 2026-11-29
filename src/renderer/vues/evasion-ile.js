@@ -3,7 +3,47 @@
 // Les cartes sont les images de Coldeggman, affichées telles quelles.
 import { h, vider, ajouterA } from '../lib/dom.js';
 import { etat, donneesCategorie, surChangement, basculer } from '../lib/etat.js';
-import { CATEGORIE, regrouper, estTerminee, compterTerminees, borneZoom } from '../lib/evasion-ile.js';
+import { CATEGORIE, regrouper, estTerminee, compterTerminees, borneZoom, resumeIle, texteSources, filtrerIles } from '../lib/evasion-ile.js';
+
+// Recherche choisie, gardée le temps de la session.
+const choix = { pierre: false, cordeFixe: false, sansSerpent: false, sansDangereuses: false, objet: '' };
+const CASES = [
+  ['pierre', '🪨 Avec de la pierre'],
+  ['cordeFixe', '🧵 Corde fixe'],
+  ['sansSerpent', '🐍 Sans serpent'],
+  ['sansDangereuses', '🕷️ Sans créature dangereuse'],
+];
+const TYPES = [['radeau', 'Radeau'], ['materiau', 'Matériaux'], ['soin', 'Soin'], ['nourriture', 'Nourriture'], ['danger', 'Dangers']];
+
+// Matériel d'une île : pièces du radeau et matériaux des outils, avec les numéros de groupe où les trouver.
+function materiel(donnees, ile) {
+  const r = resumeIle(ile, donnees.objets || {});
+  if (!r.transcrite) return null;
+  const ligne = (icone, titre, liste) => (liste.length
+    ? h('div', { class: 'evasion-materiel-ligne' }, h('strong', {}, `${icone} ${titre} : `),
+      liste.map((m, k) => [k ? ' · ' : '', m.nom, ' ', h('span', { class: 'aide' }, texteSources(m.sources))]))
+    : null);
+  return h('div', { class: 'evasion-materiel' },
+    ligne('🛶', 'Radeau', r.radeau),
+    ligne('🔨', 'Matériaux', r.materiaux),
+    h('div', { class: 'evasion-pastilles' },
+      r.pierre ? h('span', { class: 'evasion-pastille' }, '🪨 pierre') : null,
+      r.cordeFixe ? h('span', { class: 'evasion-pastille' }, '🧵 corde fixe') : null,
+      r.serpent ? h('span', { class: 'evasion-pastille jaune' }, '⚠ serpent') : null,
+      r.dangereuses ? h('span', { class: 'evasion-pastille rouge' }, '⚠ créatures dangereuses') : null));
+}
+
+// Tableau des groupes, comme sur la carte : numéro coloré, objets possibles.
+function tableauGroupes(donnees, ile) {
+  if (!ile.groupes) return null;
+  const nom = id => ((donnees.objets || {})[id] || {}).nom || id;
+  return h('details', { class: 'evasion-groupes' },
+    h('summary', {}, `Les ${ile.groupes.length} groupes de la carte`),
+    h('ol', {}, ile.groupes.map(g => h('li', {},
+      h('span', { class: `evasion-numero ${g.couleur}` }, g.marquePierre ? `${g.numero}ˢ` : String(g.numero)), ' ',
+      g.objets.map(o => `${nom(o.id)}${o.quantite ? ` ×${o.quantite}` : ''}`).join(', '),
+      g.fixe ? h('span', { class: 'aide' }, ' (fixe)') : null))));
+}
 
 const nomIle = (donnees, ile) => {
   const d = (donnees.difficultes || []).find(x => x.id === ile.difficulte);
@@ -33,6 +73,7 @@ function ouvrirCarte(donnees, iles, index) {
   const titre = h('h2', {});
   const caseZone = h('span', {});
   const niveau = h('span', { class: 'evasion-niveau' });
+  const infos = h('div', { class: 'evasion-infos' });
 
   // Taille de l'image quand elle tient entière dans le cadre (zoom 1).
   const tailleAjustee = () => {
@@ -66,6 +107,7 @@ function ouvrirCarte(donnees, iles, index) {
     img.src = ile.image;
     titre.textContent = `🏝️ ${nomIle(donnees, ile)}`;
     vider(caseZone).append(caseTerminee(ile));
+    ajouterA(vider(infos), materiel(donnees, ile), tableauGroupes(donnees, ile));
   };
   img.addEventListener('load', () => zoomer(1));
 
@@ -97,13 +139,14 @@ function ouvrirCarte(donnees, iles, index) {
   cadre.addEventListener('pointercancel', lacher);
   cadre.addEventListener('wheel', e => { e.preventDefault(); zoomer(zoom * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
   cadre.addEventListener('dblclick', e => zoomer(zoom > 1.5 ? 1 : 2.5, e.clientX, e.clientY));
-  const surTaille = () => zoomer(zoom);
-  window.addEventListener('resize', surTaille);
+  // Le cadre change de taille (fenêtre, détail des groupes ouvert) : la carte suit.
+  const surTaille = new ResizeObserver(() => zoomer(zoom));
+  surTaille.observe(cadre);
 
   const fermer = () => {
     fond.remove();
     document.removeEventListener('keydown', touche);
-    window.removeEventListener('resize', surTaille);
+    surTaille.disconnect();
     arreter();
   };
   const touche = e => {
@@ -129,7 +172,7 @@ function ouvrirCarte(donnees, iles, index) {
         caseZone,
         h('button', { class: 'bouton-icone', title: 'Fermer (Échap)', onclick: fermer }, '✕'))),
     cadre,
-    h('div', { class: 'evasion-pied' }, legende(donnees), credit(donnees)));
+    h('div', { class: 'evasion-pied' }, infos, legende(donnees), credit(donnees)));
   zone.append(fond);
   document.addEventListener('keydown', touche);
   montrer(index);
@@ -151,14 +194,36 @@ export async function afficherEvasionIle(conteneur, jeu) {
       h('p', { class: 'aide' }, "Le mini-jeu de la mise à jour Welcome amiibo. Clique sur une île pour voir sa carte en grand et zoomer (molette, double-clic ou deux doigts)."),
       h('div', { class: 'carte evasion-bloc-legende' }, h('h3', {}, '🔎 Légende'), legende(donnees)),
       credit(donnees));
+
+    // Recherche : cases à cocher et objet présent sur l'île.
+    const objets = donnees.objets || {};
+    const visibles = filtrerIles(toutes, objets, choix);
+    const actif = CASES.some(([k]) => choix[k]) || !!choix.objet;
+    conteneur.append(h('div', { class: 'filtres statique evasion-filtres' },
+      CASES.map(([k, texte]) => h('label', { class: 'evasion-case' },
+        h('input', { type: 'checkbox', checked: choix[k], onchange: e => { choix[k] = e.target.checked; dessiner(); } }), ' ', texte)),
+      h('select', { onchange: e => { choix.objet = e.target.value; dessiner(); }, 'aria-label': "Îles où l'on trouve…" },
+        h('option', { value: '' }, "Îles où l'on trouve…"),
+        TYPES.map(([type, titre]) => h('optgroup', { label: titre },
+          Object.keys(objets).filter(id => objets[id].type === type)
+            .map(id => h('option', { value: id, selected: choix.objet === id }, objets[id].nom))))),
+      actif ? h('button', { class: 'bouton petit', onclick: () => { Object.assign(choix, { pierre: false, cordeFixe: false, sansSerpent: false, sansDangereuses: false, objet: '' }); dessiner(); } }, 'Tout afficher') : null,
+      h('span', { class: 'aide' }, actif ? `${visibles.length} île${visibles.length > 1 ? 's' : ''} sur ${toutes.length}` : '')));
+
+    const douteux = Object.values(objets).filter(o => o.aVerifier).map(o => `${o.nom} (${o.icone})`);
+    if (douteux.length) conteneur.append(h('p', { class: 'note verifier' }, `⚠️ À vérifier : ces noms sont déduits des icônes des cartes — ${douteux.join(', ')}.`));
+    if (!visibles.length) conteneur.append(h('p', { class: 'note' }, 'Aucune île ne correspond à cette recherche.'));
     for (const g of groupes) {
+      const ilesVues = g.iles.filter(i => visibles.includes(i));
+      if (!ilesVues.length) continue;
       conteneur.append(h('div', { class: 'section' },
         h('h2', {}, g.nom, h('span', { class: 'compte' }, `${compterTerminees(etat.profil, g.iles)}/${g.iles.length}`)),
-        h('div', { class: 'grille-cartes evasion-grille' }, g.iles.map(ile => {
+        h('div', { class: 'grille-cartes evasion-grille' }, ilesVues.map(ile => {
           const fini = estTerminee(etat.profil, ile.id);
-          return h('div', { class: `carte cliquable evasion-ile${fini ? ' terminee' : ''}`, onclick: () => ouvrirCarte(donnees, toutes, toutes.indexOf(ile)) },
+          return h('div', { class: `carte cliquable evasion-ile${fini ? ' terminee' : ''}`, onclick: () => ouvrirCarte(donnees, visibles, visibles.indexOf(ile)) },
             h('img', { class: 'evasion-miniature', src: ile.image, alt: `Carte de l'île ${nomIle(donnees, ile)}`, loading: 'lazy', decoding: 'async' }),
             h('h3', {}, fini ? '✅' : '🏝️', nomIle(donnees, ile)),
+            materiel(donnees, ile),
             caseTerminee(ile));
         }))));
     }

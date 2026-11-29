@@ -40,9 +40,47 @@ test('evasion-ile.json : crédit de Coldeggman et légende en français', () => 
   assert.equal(d.credit, 'Cartes recréées par Coldeggman, d\'après le Welcome amiibo Complete Guidebook — utilisées avec son autorisation');
   assert.deepStrictEqual(d.legende.map(l => l.texte), [
     'départ', 'objet toujours présent', 'contient de la pierre', 'uniquement de mauvaises surprises',
-    'serpent', 'créatures dangereuses', 'mauvaise surprise', 'points de pêche',
+    'serpent', 'créatures dangereuses', 'mauvaise surprise', 'piège', 'points de pêche',
   ]);
   for (const l of d.legende) assert.ok(l.symbole && typeof l.symbole === 'string');
+});
+
+// Transcription des tableaux (une île à la fois). Ce qui se vérifie tout seul sur les cartes :
+// numéro rouge = pièce du radeau, gris = pierre (hors rouge), violet = que des mauvaises surprises,
+// et chaque île a de quoi faire le radeau : 3 rondins et 1 voile.
+test('transcription : groupes numérotés, objets connus, couleurs cohérentes, 3 rondins et 1 voile', () => {
+  const d = lire('data/nl/evasion-ile.json');
+  const transcrites = d.iles.filter(i => i.groupes);
+  assert.equal(transcrites.length, 30, 'les 30 îles');
+  for (const ile of transcrites) {
+    const nom = ile.id;
+    assert.deepStrictEqual(ile.groupes.map(g => g.numero), ile.groupes.map((_, k) => k + 1), `${nom} : numéros`);
+    let rondins = 0, voiles = 0;
+    for (const g of ile.groupes) {
+      const ou = `${nom} groupe ${g.numero}`;
+      assert.ok(['rouge', 'noir', 'gris', 'violet'].includes(g.couleur), `${ou} : couleur`);
+      assert.ok(g.objets.length > 0, `${ou} : vide`);
+      for (const o of g.objets) {
+        assert.ok(d.objets[o.id], `${ou} : objet inconnu ${o.id}`);
+        if (o.quantite !== undefined) assert.ok(Number.isInteger(o.quantite) && o.quantite > 1, `${ou} : quantité`);
+      }
+      if (g.fixe) assert.equal(g.objets.length, 1, `${ou} : un seul objet fixe`);
+      const types = g.objets.map(o => d.objets[o.id].type);
+      const aRadeau = types.includes('radeau');
+      assert.equal(g.couleur === 'rouge', aRadeau, `${ou} : rouge = pièce du radeau`);
+      const aPierre = g.objets.some(o => o.id === 'pierre');
+      // Pierre : numéro gris, ou petit « S » gris à côté d'un numéro rouge.
+      if (aRadeau) assert.equal(!!g.marquePierre, aPierre, `${ou} : « S » = pierre`);
+      else assert.equal(g.couleur === 'gris', aPierre, `${ou} : gris = pierre`);
+      if (g.couleur === 'violet') assert.ok(g.objets.every(o => d.objets[o.id].mauvais), `${ou} : violet = que des mauvaises surprises`);
+      for (const o of g.objets) {
+        if (o.id === 'rondin') rondins += o.quantite || 1;
+        if (o.id === 'voile') voiles += o.quantite || 1;
+      }
+    }
+    assert.equal(rondins, 3, `${nom} : 3 rondins`);
+    assert.equal(voiles, 1, `${nom} : 1 voile`);
+  }
 });
 
 test('regrouper : les îles par difficulté, dans l\'ordre Débutant, Intermédiaire, Avancé', async () => {
@@ -73,4 +111,48 @@ test('zoom : borné entre 1 et 6', async () => {
   assert.equal(borneZoom(0.2), 1);
   assert.equal(borneZoom(2.5), 2.5);
   assert.equal(borneZoom(40), 6);
+});
+
+// ---------------------------------------------------------------------------
+// Recherche et matériel par île
+// ---------------------------------------------------------------------------
+test('ce que contient une île : pierre, corde fixe, serpent, créatures dangereuses', async () => {
+  const { resumeIle } = await charger();
+  const d = lire('data/nl/evasion-ile.json');
+  const ile = id => resumeIle(d.iles.find(i => i.id === id), d.objets);
+  assert.deepStrictEqual(
+    (({ pierre, cordeFixe, serpent, dangereuses }) => ({ pierre, cordeFixe, serpent, dangereuses }))(ile('beginner_01')),
+    { pierre: true, cordeFixe: false, serpent: false, dangereuses: false });
+  assert.equal(ile('beginner_02').serpent, true);           // groupe 8
+  assert.equal(ile('beginner_03').cordeFixe, true);         // groupe 5 : corde (fixe)
+  assert.equal(ile('intermediate_02').dangereuses, true);   // serpent violet
+  assert.equal(ile('intermediate_04').dangereuses, true);   // scorpion
+});
+
+test('matériel du radeau et des outils, avec les groupes où le trouver', async () => {
+  const { resumeIle, texteSources } = await charger();
+  const d = lire('data/nl/evasion-ile.json');
+  const r = resumeIle(d.iles.find(i => i.id === 'beginner_02'), d.objets);
+  assert.deepStrictEqual(r.radeau.map(m => m.id), ['voile', 'rondin']);
+  assert.equal(texteSources(r.radeau.find(m => m.id === 'voile').sources), '1 (fixe)');
+  assert.equal(texteSources(r.radeau.find(m => m.id === 'rondin').sources), '2, 3 ×2');
+  assert.deepStrictEqual(r.materiaux.map(m => m.id), ['branche', 'pierre', 'corde', 'tissu']);
+  assert.equal(texteSources(r.materiaux.find(m => m.id === 'branche').sources), '5, 6, 9');
+});
+
+test('filtrer : cases cochées et objet recherché', async () => {
+  const { filtrerIles } = await charger();
+  const d = lire('data/nl/evasion-ile.json');
+  const ids = choix => filtrerIles(d.iles, d.objets, choix).map(i => i.id);
+  assert.equal(ids({}).length, 30);
+  assert.ok(ids({ cordeFixe: true }).includes('beginner_03'));
+  assert.ok(!ids({ cordeFixe: true }).includes('beginner_01'));
+  assert.ok(!ids({ sansSerpent: true }).includes('beginner_02'));
+  assert.ok(ids({ sansSerpent: true }).includes('beginner_01'));
+  assert.ok(ids({ pierre: true }).every(id => ids({}).includes(id)));
+  // En débutant, aucune créature dangereuse ; Intermédiaire 1 non plus (serpent et mille-pattes seulement).
+  assert.deepStrictEqual(ids({ sansDangereuses: true }), [...d.iles.filter(i => i.difficulte === 'beginner').map(i => i.id), 'intermediate_01']);
+  assert.deepStrictEqual(ids({ objet: 'pepite-or' }), d.iles.filter(i => i.difficulte === 'advanced').map(i => i.id));
+  // plusieurs critères : tous doivent être vrais
+  assert.ok(ids({ pierre: true, sansSerpent: true }).every(id => ids({ pierre: true }).includes(id) && ids({ sansSerpent: true }).includes(id)));
 });

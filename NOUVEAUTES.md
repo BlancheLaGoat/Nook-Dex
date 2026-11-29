@@ -9,7 +9,10 @@ Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page d
 Un nouvel écran **Évasion de l'île déserte** dans les profils New Leaf, pour le mini-jeu de la mise à jour Welcome amiibo.
 - Les 30 îles, rangées par difficulté : **Débutant**, **Intermédiaire** et **Avancé**, 10 îles chacune.
 - Clique sur une île pour voir sa carte en grand. Zoome avec la molette, les boutons + et −, un double-clic ou deux doigts sur téléphone, et fais glisser pour te déplacer. Les flèches ◀ ▶ (ou ← → au clavier) passent à l'île suivante.
-- Une **légende en français** explique les symboles des cartes : départ, objet toujours présent, pierre, mauvaises surprises, serpent, créatures dangereuses, points de pêche.
+- Une **légende en français** explique les symboles des cartes : départ, objet toujours présent, pierre, mauvaises surprises, serpent, créatures dangereuses, piège, points de pêche.
+- **Ce que contient chaque île** : sous chaque carte, le matériel du **radeau** (la voile et les 3 rondins) et les **matériaux** pour les outils (branche, pierre, corde, tissu, pépites), avec les numéros des groupes où les trouver. Dans la carte en grand, **Les groupes de la carte** détaille tous les objets possibles de chaque numéro.
+- **Recherche** : coche « Avec de la pierre », « Corde fixe », « Sans serpent » ou « Sans créature dangereuse », ou choisis un objet (« Îles où l'on trouve… une pépite d'or »).
+- Le contenu des 30 îles a été recopié depuis les cartes, puis vérifié : sur chaque île, les couleurs des numéros correspondent bien aux objets, et on trouve exactement 3 rondins et 1 voile. Trois noms restent **à vérifier** et sont signalés dans l'écran : litchi, pépite d'argent et pépite d'or.
 - Coche **Île terminée** pour suivre tes progrès. C'est enregistré dans ton profil et ça passe dans la synchro entre le PC et le téléphone.
 - Cartes recréées par Coldeggman, d'après le Welcome amiibo Complete Guidebook (guide officiel japonais), utilisées avec son autorisation.
 

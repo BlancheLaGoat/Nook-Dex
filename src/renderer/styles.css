@@ -619,3 +619,25 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .evasion-pied .evasion-symbole.depart { color: #d8282a; }
 .evasion-pied .evasion-symbole.jaune { color: #222; }
 .evasion-pied .aide { color: #ddd; }
+.evasion-symbole.piege { color: #e0282a; background: #fff; border: 2px solid #9bb; border-radius: 50%; min-width: 22px; padding: 0; }
+
+.evasion-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+.evasion-case { display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer; }
+.evasion-materiel { display: grid; gap: 3px; font-size: 12px; line-height: 1.35; }
+.evasion-materiel-ligne strong { font-weight: 650; }
+.evasion-pastilles { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.evasion-pastille { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--surface-2); }
+.evasion-pastille.jaune { background: #ffd83a; color: #222; }
+.evasion-pastille.rouge { background: #d8282a; color: #fff; }
+.evasion-pied { max-height: 34vh; overflow-y: auto; }
+.evasion-infos { display: grid; gap: 6px; margin-bottom: 8px; }
+.evasion-infos .evasion-pastille { background: #3a362a; }
+.evasion-infos .evasion-pastille.jaune { background: #ffd83a; }
+.evasion-infos .evasion-pastille.rouge { background: #d8282a; }
+.evasion-groupes summary { cursor: pointer; font-size: 13px; }
+.evasion-groupes ol { list-style: none; margin: 6px 0 0; padding: 0; columns: 2 320px; font-size: 13px; }
+.evasion-groupes li { break-inside: avoid; padding: 2px 0; }
+.evasion-numero { display: inline-block; min-width: 28px; font-weight: 800; text-align: right; }
+.evasion-numero.rouge { color: #ff5a5a; }
+.evasion-numero.gris { color: #b5b5b5; }
+.evasion-numero.violet { color: #c58cff; }
