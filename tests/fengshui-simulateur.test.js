@@ -149,3 +149,47 @@ test('pièces enregistrées : une coche du profil par pièce (pas de champ de pr
   assert.equal(listerPieces({ elements: { 'fengshui:z': { obtenu: true, piece: 'nimporte' } } }).length, 0);
   assert.equal(nouvellePiece('nh').piece.largeur, 6);
 });
+
+test('New Horizons : pas de mur au sud pour les objets muraux ; le mur sud reste validable par le sol', async () => {
+  const { peutPoser, versMoteur } = await charger();
+  const { calculer } = await moteur();
+  const piece = { largeur: 8, profondeur: 6 };
+  const cadre = fiche('meubles:cadre', { mural: 1, c: ['green', 'green'] });
+  const plante = fiche('meubles:plante', { c: ['green', 'green'] });
+  const fiches = { [cadre.cle]: cadre, [plante.cle]: plante };
+  const sud = peutPoser(piece, [], fiches, pose('c', cadre, 4, 5), 'nh');
+  assert.equal(sud.ok, false);
+  assert.equal(sud.raison, 'Pas de mur au sud dans New Horizons.');
+  // Dans un coin du bas, l'objet est contre le mur ouest : accepté, et compté sur le mur ouest (pas le sud).
+  assert.equal(peutPoser(piece, [], fiches, pose('c', cadre, 0, 5), 'nh').ok, true);
+  assert.equal(versMoteur(piece, [pose('c', cadre, 0, 5)], fiches, 'nh')[0].mur, 'ouest');
+  // Le mur sud se valide avec un objet au sol.
+  const r = calculer('nh', piece, versMoteur(piece, [pose('p', plante, 3, 5)], fiches, 'nh'));
+  assert.equal(r.murs.sud, true);
+  // Hors New Horizons, la rangée du bas reste un mur.
+  assert.equal(peutPoser(piece, [], fiches, pose('c', cadre, 4, 5), 'nl').ok, true);
+});
+
+test('coin du haut : mur ouest ou est par défaut, mur nord si on le choisit', async () => {
+  const { versMoteur, peutChoisirMurNord } = await charger();
+  const piece = { largeur: 8, profondeur: 6 };
+  const cadre = fiche('meubles:cadre', { mural: 1, c: ['red', 'red'] });
+  const fiches = { [cadre.cle]: cadre };
+  assert.equal(versMoteur(piece, [pose('c', cadre, 7, 0)], fiches, 'nh')[0].mur, 'est');
+  assert.equal(versMoteur(piece, [pose('c', cadre, 7, 0, { mur: 'nord' })], fiches, 'nh')[0].mur, 'nord');
+  assert.equal(versMoteur(piece, [pose('c', cadre, 0, 0)], fiches, 'nh')[0].mur, 'ouest');
+  assert.equal(peutChoisirMurNord(piece, pose('c', cadre, 7, 0), fiches), true);
+  assert.equal(peutChoisirMurNord(piece, pose('c', cadre, 3, 0), fiches), false); // déjà au nord, pas un coin
+  // « nord » n'a plus de sens si l'objet quitte la rangée du haut : on revient au mur le plus proche.
+  assert.equal(versMoteur(piece, [pose('c', cadre, 7, 3, { mur: 'nord' })], fiches, 'nh')[0].mur, 'est');
+});
+
+test('20 pièces enregistrées au plus par profil', async () => {
+  const { MAX_PIECES, peutAjouterPiece, elementDePiece, nouvellePiece } = await charger();
+  assert.equal(MAX_PIECES, 20);
+  const profil = { elements: {} };
+  for (let i = 0; i < 19; i++) { const p = nouvellePiece('nl', `P${i}`); p.id = `p${i}`; profil.elements[`fengshui:${p.id}`] = elementDePiece(p, '2026-11-30'); }
+  assert.equal(peutAjouterPiece(profil), true);
+  profil.elements['fengshui:p19'] = elementDePiece({ ...nouvellePiece('nl'), id: 'p19' }, '2026-11-30');
+  assert.equal(peutAjouterPiece(profil), false);
+});

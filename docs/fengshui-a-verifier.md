@@ -37,4 +37,5 @@ Règles du moteur : `src/renderer/lib/fengshui/` (un fichier par jeu). Tests : `
 | New Horizons | Toutes les pièces, 1 500 pts maximum par pièce | Appliqué (source secondaire). |
 | New Horizons | « À 2 cases ou moins du mur » | L'objet compte si au moins une de ses cases est dans la bande de 2 cases. |
 | New Horizons | Objets de plafond | Ne comptent pas (près d'aucun mur). |
+| New Horizons | Objets muraux | Accrochés aux murs nord, ouest ou est seulement : pas de mur au sud (choix validé). Dans un coin du haut, mur ouest ou est par défaut, mur nord au choix. |
 | Tous sauf City Folk | Objets posés sur une table | Comptent comme la case de la table (règle de City Folk). |

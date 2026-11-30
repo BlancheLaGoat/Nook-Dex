@@ -7,6 +7,7 @@ import { calculer, grilleZones, REGLES, NOMS_COULEURS, empreinte } from '../lib/
 import {
   construireCatalogue, estUtile, pairesDe, taillesPiece, bornerPieceNh, NH_MIN, NH_MAX, peutPoser, poserSur, deplacer,
   premierePlaceLibre, versMoteur, remplirAuto, nouvellePiece, nouvelUid, elementDePiece, listerPieces, CATEGORIE,
+  murDeObjet, peutChoisirMurNord, peutAjouterPiece, MAX_PIECES,
 } from '../lib/fengshui/simulateur.js';
 
 const CATEGORIES_POSABLES = ['meubles', 'tapis', 'gyroides', 'fossiles', 'art', 'outils', 'vetements', 'kk', 'photos', 'posters'];
@@ -20,6 +21,9 @@ const texteCouleurs = paire => paire.map(nomCouleur).join(' + ');
 
 // Choix gardés le temps de la session (pièce affichée par jeu, recherche).
 const choix = { piece: {}, recherche: '', utiles: true, catalogue: false };
+
+// Flèche « ↓ » tournée vers le mur où l'objet mural est accroché.
+const ROTATION_MUR = { sud: 0, ouest: 90, nord: 180, est: 270 };
 
 const pastilleCouleur = c => h('span', { class: `fs-pastille fs-${c}`, title: nomCouleur(c) });
 
@@ -69,7 +73,7 @@ export async function afficherFengShui(conteneur, jeu) {
 
   function poser(f) {
     const o = { uid: nouvelUid(), cle: f.cle, x: 0, y: 0, rotation: 0, couleurs: pairesDe(f)[0] };
-    const place = premierePlaceLibre(courante.piece, objetsConnus(), fiches, o);
+    const place = premierePlaceLibre(courante.piece, objetsConnus(), fiches, o, jeu.id);
     if (!place) { montrer('Plus de place dans la pièce pour cet objet.'); return; }
     modifier(() => { courante.objets.push(poserSur(objetsConnus(), fiches, place)); selection = place.uid; });
     montrer(`${f.nom} est posé : fais-le glisser à sa place.`);
@@ -81,7 +85,7 @@ export async function afficherFengShui(conteneur, jeu) {
     // Ce qui est posé sur l'objet (s'il est une table) bouge avec lui : on le laisse de côté pour la vérification.
     const autres = objetsConnus().filter(p => p.sur !== uid);
     const cand = poserSur(autres, fiches, { ...o, x, y });
-    const verif = peutPoser(courante.piece, autres, fiches, cand);
+    const verif = peutPoser(courante.piece, autres, fiches, cand, jeu.id);
     if (!verif.ok) { montrer(verif.raison); dessiner(); return; }
     modifier(() => { courante.objets = deplacer(courante.objets, uid, x, y).map(p => (p.uid === uid ? cand : p)); });
   }
@@ -89,7 +93,7 @@ export async function afficherFengShui(conteneur, jeu) {
   function tourner(uid) {
     const o = courante.objets.find(p => p.uid === uid);
     const cand = { ...o, rotation: ((o.rotation || 0) + 90) % 360 };
-    const verif = peutPoser(courante.piece, objetsConnus(), fiches, cand);
+    const verif = peutPoser(courante.piece, objetsConnus(), fiches, cand, jeu.id);
     if (!verif.ok) { montrer(`Impossible de le tourner ici : ${verif.raison}`); return; }
     modifier(() => { courante.objets = courante.objets.map(p => (p.uid === uid ? cand : p)); });
   }
@@ -98,7 +102,7 @@ export async function afficherFengShui(conteneur, jeu) {
 
   function changerPiece(modifs) {
     const nouvelle = { ...courante.piece, ...modifs };
-    const tient = o => !fiches[o.cle] || peutPoser(nouvelle, [], fiches, { ...o, sur: undefined }).ok;
+    const tient = o => !fiches[o.cle] || peutPoser(nouvelle, [], fiches, { ...o, sur: undefined }, jeu.id).ok;
     const dehors = courante.objets.filter(o => !tient(o)).length;
     modifier(() => { courante.piece = nouvelle; courante.objets = courante.objets.filter(tient); });
     if (dehors) montrer(`${dehors} objet${dehors > 1 ? 's' : ''} ne tenai${dehors > 1 ? 'ent' : 't'} plus dans la pièce : enlevé${dehors > 1 ? 's' : ''}.`);
@@ -124,7 +128,7 @@ export async function afficherFengShui(conteneur, jeu) {
         dataset: { uid: o.uid },
       },
       image(f.image, f.nom, 'fs-image'),
-      h('span', { class: 'fs-fleche', style: { transform: `rotate(${o.rotation || 0}deg)` }, 'aria-hidden': 'true' }, '↓'),
+      h('span', { class: 'fs-fleche', style: { transform: `rotate(${f.mural ? ROTATION_MUR[murDeObjet(courante.piece, o, jeu.id)] : o.rotation || 0}deg)` }, 'aria-hidden': 'true' }, '↓'),
       verifs.length ? h('span', { class: 'fs-verif-mini', 'aria-hidden': 'true' }, '?') : null);
       brancherGlisser(el, o, grille);
       grille.append(el);
@@ -184,8 +188,12 @@ export async function afficherFengShui(conteneur, jeu) {
       paires.length > 1 ? h('label', { class: 'fs-variante' }, 'Couleurs de ta variante : ',
         h('select', { onchange: e => modifier(() => { courante.objets = courante.objets.map(p => (p.uid === o.uid ? { ...p, couleurs: paires[Number(e.target.value)] } : p)); }) },
           paires.map((pa, i) => h('option', { value: i, selected: JSON.stringify(pa) === JSON.stringify(o.couleurs) }, texteCouleurs(pa))))) : null,
+      f.mural ? h('p', { class: 'aide' }, `Accroché au mur ${murDeObjet(courante.piece, o, jeu.id)}.`) : null,
       h('div', { class: 'fs-outil-boutons' },
-        h('button', { class: 'bouton petit', onclick: () => tourner(o.uid) }, '↻ Tourner'),
+        f.mural ? null : h('button', { class: 'bouton petit', onclick: () => tourner(o.uid) }, '↻ Tourner'),
+        f.mural && peutChoisirMurNord(courante.piece, o, fiches) ? h('button', { class: 'bouton petit', onclick: () => modifier(() => {
+          courante.objets = courante.objets.map(p => (p.uid === o.uid ? { ...p, mur: murDeObjet(courante.piece, o, jeu.id) === 'nord' ? undefined : 'nord' } : p));
+        }) }, murDeObjet(courante.piece, o, jeu.id) === 'nord' ? `Accrocher au mur ${murDeObjet(courante.piece, { ...o, mur: undefined }, jeu.id)}` : 'Accrocher au mur nord') : null,
         h('button', { class: 'bouton petit', onclick: () => enlever(o.uid) }, '🗑 Enlever'),
         h('button', { class: 'bouton petit', onclick: () => { selection = null; dessiner(); } }, 'Fermer')));
   }
@@ -233,7 +241,10 @@ export async function afficherFengShui(conteneur, jeu) {
           liste.map(x => h('option', { value: x.id, selected: x.id === courante.id }, x.nom)))),
         h('input', { class: 'fs-nom', type: 'text', value: courante.nom, maxlength: 40, 'aria-label': 'Nom de la pièce',
           onchange: e => modifier(() => { courante.nom = e.target.value.trim() || 'Ma pièce'; }) }),
-        h('button', { class: 'bouton petit', onclick: () => { courante = nouvellePiece(jeu.id, `Pièce ${liste.length + 1}`); choix.piece[jeu.id] = courante.id; selection = null; enregistrer(); dessiner(); } }, '+ Nouvelle pièce'),
+        h('button', { class: 'bouton petit', onclick: () => {
+          if (!peutAjouterPiece(etat.profil)) { montrer(`Tu as déjà ${MAX_PIECES} pièces enregistrées dans ce profil : supprimes-en une pour en créer une nouvelle.`); return; }
+          courante = nouvellePiece(jeu.id, `Pièce ${liste.length + 1}`); choix.piece[jeu.id] = courante.id; selection = null; enregistrer(); dessiner();
+        } }, '+ Nouvelle pièce'),
         liste.length > 1 ? h('button', { class: 'bouton petit', onclick: () => {
           if (!window.confirm(`Supprimer la pièce « ${courante.nom} » ?`)) return;
           delete etat.profil.elements[`${CATEGORIE}:${courante.id}`];
@@ -294,7 +305,7 @@ export async function afficherFengShui(conteneur, jeu) {
   // ---------------------------------------------------------------- Dessin
   function dessiner() {
     const defilement = conteneur.scrollTop;
-    const res = calculer(jeu.id, courante.piece, versMoteur(courante.piece, objetsConnus(), fiches));
+    const res = calculer(jeu.id, courante.piece, versMoteur(courante.piece, objetsConnus(), fiches, jeu.id));
     const liste = conteneur.querySelector('.fs-catalogue') || listeObjets();
     vider(conteneur);
     conteneur.append(

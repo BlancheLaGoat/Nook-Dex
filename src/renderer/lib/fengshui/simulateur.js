@@ -13,6 +13,8 @@ export const CATEGORIE = 'fengshui';
 export const ROTATIONS = [0, 90, 180, 270];
 export const NH_MIN = 4;
 export const NH_MAX = 12;
+// Pièces enregistrées par profil (une pièce 12×12 pleine pèse moins de 25 Ko ; 20 pièces passent largement dans la synchro).
+export const MAX_PIECES = 20;
 
 // ---------------------------------------------------------------- Catalogue
 
@@ -47,9 +49,24 @@ export const casesDe = (o, fiches) => casesObjet({ ...o, taille: (fiches[o.cle] 
 const seChevauchent = (a, b) => a.some(([x, y]) => b.some(([u, v]) => u === x && v === y));
 const couvre = (grand, petit) => petit.every(([x, y]) => grand.some(([u, v]) => u === x && v === y));
 
-export function murLePlusProche(piece, x, y) {
-  const d = [['ouest', x], ['est', piece.largeur - 1 - x], ['sud', piece.profondeur - 1 - y], ['nord', y]];
+// Mur le plus proche d'une case ; à égalité (dans un coin), ouest ou est avant sud et nord.
+// sansSud : New Horizons, où l'on n'accroche rien au mur sud.
+export function murLePlusProche(piece, x, y, { sansSud = false } = {}) {
+  const d = [['ouest', x], ['est', piece.largeur - 1 - x], ['sud', piece.profondeur - 1 - y], ['nord', y]].filter(c => !(sansSud && c[0] === 'sud'));
   return d.reduce((m, c) => (c[1] < m[1] ? c : m))[0];
+}
+
+// Mur d'un objet mural : le mur nord s'il a été choisi (objet dans un coin du haut), sinon le mur le plus proche.
+export function murDeObjet(piece, o, jeu) {
+  if (o.mur === 'nord' && o.y === 0) return 'nord';
+  return murLePlusProche(piece, o.x, o.y, { sansSud: jeu === 'nh' });
+}
+
+// Objet mural dans un coin du haut : il peut être accroché au mur nord au lieu du mur ouest ou est.
+export function peutChoisirMurNord(piece, o, fiches) {
+  const f = fiches[o.cle] || {};
+  if (!f.mural || o.y !== 0) return false;
+  return casesDe(o, fiches).some(([x]) => x === 0 || x === piece.largeur - 1);
 }
 
 // Si l'objet peut aller sur une table et qu'une table est dessous, il y est posé (champ « sur ») ; sinon il est au sol.
@@ -62,12 +79,16 @@ export function poserSur(objets, fiches, cand) {
   return table ? { ...sol, sur: table.uid } : sol;
 }
 
-export function peutPoser(piece, objets, fiches, cand) {
+// jeu : utile pour les objets muraux (pas de mur sud dans New Horizons).
+export function peutPoser(piece, objets, fiches, cand, jeu) {
   const f = fiches[cand.cle] || {};
   const cases = casesDe(cand, fiches);
   if (!dansLaPiece(piece, cases)) return { ok: false, raison: "L'objet ne tient pas dans la pièce à cet endroit." };
-  const contreUnMur = ([x, y]) => x === 0 || y === 0 || x === piece.largeur - 1 || y === piece.profondeur - 1;
-  if (f.mural && !cases.every(contreUnMur)) return { ok: false, raison: 'Un objet mural doit être contre un mur.' };
+  const contreUnMur = ([x, y]) => x === 0 || y === 0 || x === piece.largeur - 1 || (jeu !== 'nh' && y === piece.profondeur - 1);
+  if (f.mural && !cases.every(contreUnMur)) {
+    const auSud = jeu === 'nh' && cases.some(([, y]) => y === piece.profondeur - 1);
+    return { ok: false, raison: auSud ? 'Pas de mur au sud dans New Horizons.' : 'Un objet mural doit être contre un mur.' };
+  }
   const autres = objets.filter(o => o.uid !== cand.uid);
   // Couches : objets muraux entre eux ; objets d'une même table entre eux ; objets au sol entre eux.
   const memeCouche = o => {
@@ -93,11 +114,11 @@ export function deplacer(objets, uid, x, y) {
 }
 
 // Première place libre (pour « Poser » depuis la liste), ou null.
-export function premierePlaceLibre(piece, objets, fiches, o) {
+export function premierePlaceLibre(piece, objets, fiches, o, jeu) {
   for (let y = 0; y < piece.profondeur; y++) {
     for (let x = 0; x < piece.largeur; x++) {
       const cand = { ...o, x, y };
-      if (peutPoser(piece, objets, fiches, cand).ok) return cand;
+      if (peutPoser(piece, objets, fiches, cand, jeu).ok) return cand;
     }
   }
   return null;
@@ -105,14 +126,14 @@ export function premierePlaceLibre(piece, objets, fiches, o) {
 
 // ---------------------------------------------------------------- Vers le moteur
 
-export function versMoteur(piece, objets, fiches) {
+export function versMoteur(piece, objets, fiches, jeu) {
   return objets.map(o => {
     const f = fiches[o.cle] || {};
     const m = { id: o.uid, x: o.x, y: o.y, rotation: o.rotation || 0, taille: f.t || '1x1', couleurs: o.couleurs || f.c || pairesDe(f)[0] || [] };
     if (f.face) m.face = true;
     if (f.table) m.table = true;
     if (o.sur) m.surTable = o.sur;
-    if (f.mural) { m.mural = true; m.mur = murLePlusProche(piece, o.x, o.y); }
+    if (f.mural) { m.mural = true; m.mur = murDeObjet(piece, o, jeu); }
     if (f.plafond) m.plafond = true;
     return m;
   });
@@ -136,13 +157,13 @@ export function remplirAuto(jeu, piece, objets, fiches) {
   const places = [];
   for (const o of ordre) {
     let meilleur = null;
-    const { sur, ...base } = o;
+    const { sur, mur, ...base } = o;
     for (const rotation of ROTATIONS) {
       for (let y = 0; y < p.profondeur; y++) {
         for (let x = 0; x < p.largeur; x++) {
           const cand = { ...base, x, y, rotation };
-          if (!peutPoser(p, places, fiches, cand).ok) continue;
-          const res = calculer(jeu, p, versMoteur(p, [...places, cand], fiches));
+          if (!peutPoser(p, places, fiches, cand, jeu).ok) continue;
+          const res = calculer(jeu, p, versMoteur(p, [...places, cand], fiches, jeu));
           const enZone = casesDe(cand, fiches).filter(([u, v]) => zonesCase(p, u, v, { orange: jeu === 'gc' }).length).length;
           const s = scoreDe(jeu, res) - enZone * 0.001 - (rotation === (o.rotation || 0) ? 0 : 0.0001);
           if (!meilleur || s > meilleur.s) meilleur = { s, cand };
@@ -163,6 +184,8 @@ export const nouvelUid = nouvelId;
 export function nouvellePiece(jeu, nom = 'Ma pièce') {
   return { id: nouvelId(), nom, jeu, piece: { largeur: 6, profondeur: 6, principale: true }, objets: [] };
 }
+
+export const peutAjouterPiece = profil => listerPieces(profil).length < MAX_PIECES;
 
 export const elementDePiece = (p, le) => ({ obtenu: true, le, nom: p.nom, jeu: p.jeu, piece: p.piece, objets: p.objets });
 

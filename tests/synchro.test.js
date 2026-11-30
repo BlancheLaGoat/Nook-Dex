@@ -179,3 +179,33 @@ test('connexion en direct : adresse WebSocket tirée du code', async () => {
   assert.strictEqual(await urlDirect(code), `${URL_SERVEUR.replace('https:', 'wss:')}/v1/ws/${await identifiantDe(code)}`);
   assert.match(ID_APPAREIL, /^[0-9a-f]{16}$/);
 });
+
+test('feng shui : 20 pièces 12×12 pleines passent dans la synchro (sous la limite du serveur) et dans l’export/import', async () => {
+  const { synchroniser, nouveauCode, sceller } = await charger();
+  const Profil = require(path.join(RACINE, 'src', 'shared', 'profil.js'));
+  // Une pièce 12×12 pleine : 144 objets 1×1 aux identifiants longs, couleurs, rotation, plus 20 objets sur des tables.
+  const piece = n => ({ obtenu: true, le: '2026-11-30', nom: `Pièce ${n} au nom assez long`, jeu: 'nh', piece: { largeur: 12, profondeur: 12, principale: true },
+    objets: [...Array.from({ length: 144 }, (_, i) => ({ uid: `mhx${n}k${String(i).padStart(3, '0')}abcd`, cle: 'meubles:imperial-dining-lantern', x: i % 12, y: Math.floor(i / 12), rotation: 270, couleurs: ['yellow', 'colorful'] })),
+      ...Array.from({ length: 20 }, (_, i) => ({ uid: `sur${n}k${i}abcdefg`, cle: 'meubles:fortune-cookie-plate', x: i % 12, y: 0, rotation: 0, couleurs: ['red', 'beige'], sur: `mhx${n}k000abcd` }))] });
+  const uneSeule = JSON.stringify(piece(0)).length;
+  const elements = Object.fromEntries(Array.from({ length: 20 }, (_, n) => [`fengshui:piece${n}`, piece(n)]));
+  const profil = { id: 'p-fs', nom: 'Île', jeu: 'nh', hemisphere: 'nord', elements };
+  const scelle = await sceller('0123456789ABCDEFGHJKMNPQRSTVWXYZ', { profils: { 'p-fs': profil } });
+  console.log(`  une pièce 12×12 pleine : ${uneSeule} octets ; 20 pièces : ${JSON.stringify(elements).length} octets ; envoyé (gzip + chiffré) : ${scelle.length} octets`);
+  assert.ok(uneSeule < 25000);
+  assert.ok(scelle.length < 1900000 / 10, 'largement sous la limite du serveur (1,9 Mo)');
+
+  // Synchro PC → téléphone : les 20 pièces arrivent intactes.
+  const srv = serveur();
+  const sync = async (ap, opts = {}) => { const r = await synchroniser(ap.acces, ap.etat, { fetchFn: srv.fetchFn, ...opts }); ap.etat.base = r.base; return r; };
+  const pc = appareil({ 'p-fs': profil });
+  const tel = appareil({});
+  const code = nouveauCode();
+  pc.etat = { code, base: {} }; await sync(pc);
+  tel.etat = { code, base: {} }; await sync(tel, { doitExister: true });
+  assert.deepStrictEqual(tel.profils['p-fs'].elements, elements);
+
+  // Export puis import du profil (même vérification que l'appli) : les pièces sont gardées.
+  const importe = Profil.normaliserProfil(JSON.parse(JSON.stringify({ ...profil, schema: 1 })));
+  assert.deepStrictEqual(importe.elements, elements);
+});
