@@ -1,0 +1,254 @@
+// Moteur du simulateur de feng shui (src/renderer/lib/fengshui/) : une règle par jeu, un test (au moins) par règle.
+// Les règles et leurs sources sont dans les fichiers du moteur ; ce qui est « à vérifier » est listé dans
+// docs/fengshui-a-verifier.md.
+// Lancer avec : npm test
+const test = require('node:test');
+const assert = require('node:assert');
+const path = require('path');
+const { pathToFileURL } = require('url');
+
+const charger = () => import(pathToFileURL(path.join(__dirname, '..', 'src', 'renderer', 'lib', 'fengshui', 'index.js')).href);
+const piece = n => ({ largeur: n, profondeur: n, principale: true });
+// Objet de test : 1×1 par défaut, posé sans rotation.
+const obj = (id, x, y, couleurs, plus = {}) => ({ id, x, y, rotation: 0, taille: '1x1', couleurs, ...plus });
+
+// ---------------------------------------------------------------- Zones (Nookipedia, schémas 4×4, 6×6, 8×8)
+
+test('zones : les 3 grilles de Nookipedia, case par case', async () => {
+  const { grilleZones } = await charger();
+  const texte = n => grilleZones(piece(n)).map(l => l.map(z => (z.includes('yellow') ? 'J' : z.includes('red') ? 'R' : '') + (z.includes('green') ? 'V' : '') || '.').join(' '));
+  assert.deepStrictEqual(texte(4), ['J J R R', 'J J R R', 'JV JV RV RV', 'JV JV RV RV']);
+  assert.deepStrictEqual(texte(6), [
+    'J J . . R R', 'J J . . R R', 'J J . . R R', 'J J . . R R', 'JV JV V V RV RV', 'JV JV V V RV RV']);
+  assert.deepStrictEqual(texte(8), [
+    'J J . . . . R R', 'J J . . . . R R', 'J J . . . . R R', 'J J . . . . R R',
+    'J J . . . . R R', 'J J . . . . R R', 'JV JV V V V V RV RV', 'JV JV V V V V RV RV']);
+});
+
+test('zones GameCube : orange au nord (2 rangées), déduit et marqué à vérifier', async () => {
+  const { grilleZones, REGLES } = await charger();
+  const g = grilleZones(piece(6), { orange: true });
+  assert.deepStrictEqual(g[0][2], ['orange']);
+  assert.deepStrictEqual(g[1][0].sort(), ['orange', 'yellow']);
+  assert.deepStrictEqual(g[2][2], []);
+  assert.ok(REGLES.gc.aVerifier.some(t => /orange/i.test(t)));
+});
+
+test('empreinte : la rotation échange largeur et profondeur', async () => {
+  const { casesObjet } = await charger();
+  assert.deepStrictEqual(casesObjet(obj('a', 1, 1, [], { taille: '2x1' })), [[1, 1], [2, 1]]);
+  assert.deepStrictEqual(casesObjet(obj('a', 1, 1, [], { taille: '2x1', rotation: 90 })), [[1, 1], [1, 2]]);
+  assert.equal(casesObjet(obj('a', 0, 0, [], { taille: '2x2' })).length, 4);
+});
+
+// ---------------------------------------------------------------- Règles communes
+
+test('un objet hors de la pièce ne compte pas, avec sa raison', async () => {
+  const { calculer } = await charger();
+  const r = calculer('ww', piece(4), [obj('a', 3, 0, ['red', 'red'], { taille: '2x1' })]);
+  assert.equal(r.objets[0].compte, false);
+  assert.match(r.objets[0].raison, /dépasse de la pièce/);
+});
+
+test('un objet sans couleur feng shui ne compte pas', async () => {
+  const { calculer } = await charger();
+  const r = calculer('nl', piece(6), [obj('a', 0, 0, ['blue', 'white'])]);
+  assert.equal(r.objets[0].compte, false);
+  assert.match(r.objets[0].raison, /aucune couleur feng shui/i);
+});
+
+// ---------------------------------------------------------------- Wild World
+
+test('WW : objet entièrement dans sa zone (rouge/rouge à l’est) → 2 points, 100 pts HHA', async () => {
+  const { calculer } = await charger();
+  const r = calculer('ww', piece(6), [obj('a', 5, 0, ['red', 'red'])]);
+  assert.equal(r.objets[0].compte, true);
+  assert.equal(r.points.red, 2);
+  assert.equal(r.hha.points, 100);
+});
+
+test('WW : bicolore rouge/noir → 1 point (règle du wiki FR, à vérifier pour WW)', async () => {
+  const { calculer } = await charger();
+  const r = calculer('ww', piece(6), [obj('a', 5, 0, ['red', 'black'])]);
+  assert.equal(r.points.red, 1);
+  assert.ok(r.objets[0].aVerifier.some(t => /bicolore/i.test(t)));
+});
+
+test('WW : meuble à cheval sur la zone → ne compte pas', async () => {
+  const { calculer } = await charger();
+  // 2×1 posé en x = 3 et 4 dans une pièce 6×6 : seule la case 4 est rouge.
+  const r = calculer('ww', piece(6), [obj('a', 3, 0, ['red', 'red'], { taille: '2x1' })]);
+  assert.equal(r.objets[0].compte, false);
+  assert.match(r.objets[0].raison, /pas entièrement/);
+  assert.equal(r.hha.points, 0);
+});
+
+test('WW : jaune → +10 clochettes par point', async () => {
+  const { calculer } = await charger();
+  const r = calculer('ww', piece(4), [obj('a', 0, 0, ['yellow', 'yellow']), obj('b', 1, 0, ['yellow', 'brown'])]);
+  assert.equal(r.points.yellow, 3);
+  assert.equal(r.chance.clochettesEnPlus, 30);
+});
+
+test('WW : pièce secondaire → pas de chance, HHA à vérifier', async () => {
+  const { calculer } = await charger();
+  const r = calculer('ww', { largeur: 4, profondeur: 4, principale: false }, [obj('a', 0, 0, ['yellow', 'yellow'])]);
+  assert.equal(r.chance, null);
+  assert.ok(r.hha.aVerifier.length);
+});
+
+// ---------------------------------------------------------------- City Folk (système des 2 couleurs)
+
+test('CF : rouge/rouge à l’est = 2, rouge/noir = 1', async () => {
+  const { calculer } = await charger();
+  const r = calculer('cf', piece(6), [obj('a', 5, 0, ['red', 'red']), obj('b', 5, 1, ['red', 'black'])]);
+  assert.equal(r.points.red, 3);
+  assert.equal(r.hha.points, 200);
+  assert.deepStrictEqual(r.objets[1].aVerifier, []);
+});
+
+test('CF : coin partagé jaune + vert → un objet jaune/vert compte pour les deux', async () => {
+  const { calculer } = await charger();
+  const r = calculer('cf', piece(6), [obj('a', 0, 5, ['yellow', 'green'])]);
+  assert.equal(r.points.yellow, 1);
+  assert.equal(r.points.green, 1);
+});
+
+test('CF : une case hors des zones feng shui → l’objet ne compte pas (règle A)', async () => {
+  const { calculer } = await charger();
+  const r = calculer('cf', piece(6), [obj('a', 1, 0, ['yellow', 'yellow'], { taille: '2x1' })]);
+  assert.equal(r.objets[0].compte, false);
+  assert.match(r.objets[0].raison, /hors des zones/);
+});
+
+test('CF : objet à cheval sur 2 zones feng shui → compte si une couleur correspond (règles A, B, C)', async () => {
+  const { calculer } = await charger();
+  // 2×1 en bas, x = 1 et 2 : case jaune+verte puis case verte. Objet vert/vert → 2 points verts.
+  const r = calculer('cf', piece(6), [obj('a', 1, 5, ['green', 'green'], { taille: '2x1' })]);
+  assert.equal(r.points.green, 2);
+});
+
+test('CF : la commode dorée (jaune/jaune) donne 2 points jaunes ; jaune ≥ 73 → 8e sac du rocher', async () => {
+  const { calculer } = await charger();
+  const commodes = [];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 2; x++) commodes.push(obj(`c${x}${y}`, x, y, ['yellow', 'yellow']));
+  const r = calculer('cf', piece(8), commodes);
+  assert.equal(r.points.yellow, 32);
+  assert.equal(r.chance.huitiemeSac, false);
+  const beaucoup = Array.from({ length: 37 }, (_, i) => obj(`d${i}`, 0, 0, ['yellow', 'yellow']));
+  assert.equal(calculer('cf', piece(8), beaucoup).chance.huitiemeSac, true);
+});
+
+test('CF : un objet posé sur une table compte comme sa case (dessus de table)', async () => {
+  const { calculer } = await charger();
+  const r = calculer('cf', piece(6), [obj('table', 5, 0, ['green', 'green'], { table: true }), obj('vase', 5, 0, ['red', 'red'], { surTable: 'table' })]);
+  assert.equal(r.points.red, 2);
+});
+
+// ---------------------------------------------------------------- New Leaf
+
+test('NL : 300 pts HHA par objet bien placé, grilles 4×4, 6×6 et 8×8', async () => {
+  const { calculer, REGLES } = await charger();
+  assert.deepStrictEqual(REGLES.nl.tailles, [4, 6, 8]);
+  const r = calculer('nl', piece(8), [obj('a', 7, 0, ['red', 'red']), obj('b', 3, 7, ['green', 'white'])]);
+  assert.equal(r.hha.points, 600);
+  assert.equal(r.points.green, 1);
+});
+
+test('NL : effet du vert marqué à vérifier (sources qui se contredisent)', async () => {
+  const { calculer } = await charger();
+  const r = calculer('nl', piece(6), [obj('a', 2, 5, ['green', 'green'])]);
+  assert.ok(r.effets.some(e => e.couleur === 'green' && e.aVerifier));
+});
+
+// ---------------------------------------------------------------- GameCube
+
+test('GC : points par case (meuble 2×2 jaune à l’ouest = 4 cases × 4), à vérifier', async () => {
+  const { calculer } = await charger();
+  const r = calculer('gc', piece(8), [obj('a', 0, 2, ['yellow'], { taille: '2x2' })]);
+  assert.equal(r.points.yellow, 16);
+  assert.equal(r.chance.argent, 16);
+  assert.ok(r.objets[0].aVerifier.some(t => /par case/.test(t)));
+});
+
+test('GC : objet spécial → compte n’importe où', async () => {
+  const { calculer } = await charger();
+  const r = calculer('gc', piece(8), [obj('a', 4, 4, ['special'])]);
+  assert.equal(r.objets[0].compte, true);
+  assert.equal(r.chance.argent, 4);
+  assert.equal(r.chance.objets, 4);
+});
+
+test('GC : chance objets plafonnée à 20 (5 objets rouges suffisent), arrondie au-dessus', async () => {
+  const { calculer } = await charger();
+  const rouges = Array.from({ length: 6 }, (_, i) => obj(`r${i}`, 7, i, ['red']));
+  assert.equal(calculer('gc', piece(8), rouges).chance.objets, 20);
+});
+
+test('GC : objet tourné vers le mur → −2,5 chance objets et −10 chance argent ; minimums −30 et −80', async () => {
+  const { calculer } = await charger();
+  // rotation 180 = face au nord ; posé contre le mur nord (y = 0).
+  const r = calculer('gc', piece(8), [obj('a', 4, 0, [], { face: true, rotation: 180 })]);
+  assert.equal(r.chance.objets, -2);
+  assert.equal(r.chance.argent, -10);
+  const beaucoup = Array.from({ length: 20 }, (_, i) => obj(`f${i}`, 4, 0, [], { face: true, rotation: 180 }));
+  const r2 = calculer('gc', piece(8), beaucoup);
+  assert.equal(r2.chance.objets, -30);
+  assert.equal(r2.chance.argent, -80);
+});
+
+test('GC : objet sans face ou pas contre le mur → pas de pénalité', async () => {
+  const { calculer } = await charger();
+  const r = calculer('gc', piece(8), [obj('a', 4, 3, [], { face: true, rotation: 180 }), obj('b', 4, 0, [], { rotation: 180 })]);
+  assert.equal(r.chance.objets, 0);
+  assert.equal(r.chance.argent, 0);
+});
+
+// ---------------------------------------------------------------- New Horizons
+
+test('NH : 500 pts par mur validé, 1 500 au maximum, pas de chance', async () => {
+  const { calculer } = await charger();
+  const p = { largeur: 10, profondeur: 10, principale: false };
+  const r = calculer('nh', p, [obj('j', 1, 4, ['yellow', 'white']), obj('r', 8, 4, ['black', 'red']), obj('v', 4, 9, ['green', 'green']), obj('v2', 5, 9, ['green', 'green'])]);
+  assert.equal(r.hha.points, 1500);
+  assert.equal(r.chance, null);
+  assert.ok(r.hha.aVerifier.some(t => /gamerjournalist/i.test(t)));
+});
+
+test('NH : un objet à 3 cases du mur ne valide pas le mur', async () => {
+  const { calculer } = await charger();
+  const r = calculer('nh', { largeur: 10, profondeur: 10 }, [obj('j', 2, 4, ['yellow', 'yellow'])]);
+  assert.equal(r.hha.points, 0);
+  assert.equal(r.objets[0].compte, false);
+});
+
+test('NH : un objet mural sur le mur est compte (mur à 2 cases)', async () => {
+  const { calculer } = await charger();
+  const r = calculer('nh', { largeur: 6, profondeur: 4 }, [obj('m', 0, 0, ['red', 'beige'], { mural: true, mur: 'est' })]);
+  assert.equal(r.hha.points, 500);
+  assert.equal(r.objets[0].compte, true);
+});
+
+test('NH : zones calculées selon la taille de la pièce (pas de grille fixe)', async () => {
+  const { grilleZones } = await charger();
+  const g = grilleZones({ largeur: 10, profondeur: 8 });
+  assert.equal(g.length, 8);
+  assert.equal(g[0].length, 10);
+  assert.deepStrictEqual(g[7][9].sort(), ['green', 'red']);
+});
+
+test('chaque règle a sa source', async () => {
+  const { REGLES } = await charger();
+  for (const [jeu, r] of Object.entries(REGLES)) {
+    assert.ok(r.sources.length, jeu);
+    for (const s of r.sources) assert.match(s.url, /^https:\/\//, jeu);
+  }
+});
+
+test('avec les vraies données : la commode dorée de City Folk contre le mur ouest = 2 jaunes', async () => {
+  const { calculer } = await charger();
+  const f = JSON.parse(require('fs').readFileSync(path.join(__dirname, '..', 'data', 'cf', 'fengshui.json'), 'utf8')).objets['meubles:golden-dresser'];
+  const r = calculer('cf', piece(6), [{ id: 'golden-dresser', x: 0, y: 2, rotation: 270, taille: f.t, couleurs: f.c }]);
+  assert.equal(r.points.yellow, 2);
+  assert.equal(r.hha.points, 100);
+});
