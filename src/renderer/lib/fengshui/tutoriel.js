@@ -5,6 +5,7 @@
 
 export const CREDITS = [
   { nom: 'Décompilation ac-decomp (ACreTeam)', licence: 'Règles GameCube vérifiées dans la décompilation ac-decomp (ACreTeam), domaine public (CC0)', url: 'https://github.com/ACreTeam/ac-decomp' },
+  { nom: 'Décompilation acww-decomp (banatic)', licence: 'Règles Wild World vérifiées dans la décompilation acww-decomp (banatic), domaine public (CC0)', url: 'https://github.com/banatic/acww-decomp' },
   { nom: 'Nookipedia, « Fêng shui »', licence: 'texte sous licence CC BY-SA', url: 'https://nookipedia.com/wiki/F%C3%AAng_shui' },
   { nom: 'Wiki Animal Crossing FR (Fandom), « Feng Shui »', licence: 'texte sous licence CC BY-SA', url: 'https://animalcrossing.fandom.com/fr/wiki/Feng_Shui' },
   { nom: 'gamerjournalist.com', licence: 'source secondaire, pour New Horizons (toutes les pièces, 1 500 points au maximum)', url: 'https://gamerjournalist.com' },
@@ -36,19 +37,27 @@ export const SECTIONS = {
     titre: 'Wild World',
     schema: { largeur: 6, profondeur: 6 },
     principe: [
-      'Seule la pièce principale donne de la chance. Jaune à l’ouest (argent), rouge à l’est (objets), vert au sud.',
-      'Chaque objet bien placé rapporte aussi 100 points à l’Académie de Happy Room.',
+      'Jaune dans les 2 colonnes ouest, rouge dans les 2 colonnes est, vert dans les 2 rangées sud. Un meuble entièrement dans la zone compte 1 par couleur qui correspond : rouge/noir = 1 rouge, rouge/rouge = 2 rouges.',
+      'Les 5 pièces de la maison sont additionnées pour la chance. Dans chaque pièce, chaque couleur comptée rapporte 100 points HHA.',
+      'Règles vérifiées dans le code du jeu (décompilation acww-decomp).',
     ],
     pieges: [
-      { texte: 'Un meuble de 2 à 4 cases ne compte que s’il tient entièrement dans la zone de sa couleur.' },
-      { texte: 'Les autres pièces ne donnent pas de chance ; pour leur bonus HRA, on ne sait pas.', aVerifier: true },
-      { texte: 'Objet bicolore : rouge/noir rapporte 1 point, rouge/rouge 2 points (wiki FR, sans précision du jeu).', aVerifier: true },
-      { texte: 'L’effet du vert : chance objets d’après le tableau de Nookipedia, « comme le jaune et le rouge » d’après son texte.', aVerifier: true },
+      { texte: 'Un meuble ne compte que s’il tient entièrement dans la zone de sa couleur.' },
+      { texte: 'Un meuble qui a une face, posé contre un mur et tourné vers lui, enlève 100 points HHA (mais pas de chance).' },
+      { texte: 'Le jeu garde chaque total de la maison sur un octet : au-delà de 255, il repart à 0.' },
+      { texte: 'Les objets qui ne sont pas des meubles (outils, vêtements…) ne comptent pas, et chacun posé au sol enlève 1 point HHA.', aVerifier: true },
     ],
     astuces: [
-      'Chaque point jaune ajoute 10 clochettes aux récompenses et aux prix des villageois.',
-      'Les cases des coins du sud sont à la fois jaunes (ou rouges) et vertes : un petit objet jaune, rouge ou vert y est bien placé.',
-      'Coche « Utiles au feng shui seulement » pour ne voir que les objets jaunes, rouges ou verts.',
+      'Le jaune compte double pour l’argent : prix plus bas chez les villageois (−3 par jaune), récompenses plus grosses (+4 par jaune) et arbre à argent plus probable.',
+      'Le rouge et le vert font tirer plus souvent le groupe d’objets le plus rare chez Tom Nook et des objets rares chez Rounard.',
+      'Les cases des coins du sud sont à la fois jaunes (ou rouges) et vertes : un objet jaune/vert y compte pour les deux couleurs.',
+    ],
+    // Effets d'après le code du jeu (totaux de toute la maison ; J = jaune, R = rouge, V = vert).
+    effets: [
+      { couleur: 'yellow', texte: 'Objets que les villageois te vendent : − 3 × J clochettes ; ce qu’ils t’offrent pour les tiens : + 3 × J ; leurs récompenses en clochettes : + 4 × J.' },
+      { couleur: 'yellow', texte: 'Rocher à clochettes : + J × 960 / 4096 images pour le taper. Arbre à argent (sac enterré avec la pelle dorée) : + J / 25 % de chances.' },
+      { couleur: 'red', texte: 'Tom Nook : le groupe d’objets le plus rare passe de 10 % à 10 + (R + V) / 10 %. Rounard : chaque objet après le 1er est rare avec 50 % + (R + V) / 10.' },
+      { couleur: 'green', texte: 'Le vert compte comme le rouge (Tom Nook, Rounard). Rounard, 1er objet : rare avec 50 % + (J + R + V) / 10.' },
     ],
   },
   cf: {

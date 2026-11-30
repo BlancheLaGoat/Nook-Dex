@@ -131,6 +131,8 @@ export function versMoteur(piece, objets, fiches, jeu) {
     const f = fiches[o.cle] || {};
     const m = { id: o.uid, x: o.x, y: o.y, rotation: o.rotation || 0, taille: f.t || '1x1', couleurs: o.couleurs || f.c || pairesDe(f)[0] || [] };
     if (f.face) m.face = true;
+    // Catégorie (Wild World : un objet qui n'est pas un meuble enlève 1 point HHA posé au sol).
+    if (f.categorie && f.categorie !== 'meubles') m.categorie = f.categorie;
     if (f.table) m.table = true;
     if (o.sur) m.surTable = o.sur;
     if (f.mural) { m.mural = true; m.mur = murDeObjet(piece, o, jeu); }

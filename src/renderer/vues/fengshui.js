@@ -13,8 +13,8 @@ import { lancerBulles, premiereVisite } from './fengshui-aide.js';
 
 const CATEGORIES_POSABLES = ['meubles', 'tapis', 'gyroides', 'fossiles', 'art', 'outils', 'vetements', 'kk', 'photos', 'posters', 'poissons'];
 const JEUX_PIECE_PRINCIPALE = ['gc', 'ww', 'cf', 'nl'];
-// Jeux où les objets posés sur une table comptent avec certitude (Nookipedia pour City Folk, code du jeu pour la GameCube).
-const JEUX_TABLE_VERIFIEE = ['cf', 'gc'];
+// Jeux où les objets posés sur une table comptent avec certitude (Nookipedia pour City Folk, code du jeu pour la GameCube et Wild World).
+const JEUX_TABLE_VERIFIEE = ['cf', 'gc', 'ww'];
 const MAX_LISTE = 60;
 const AUTRES_COULEURS = { white: 'blanc', black: 'noir', gray: 'gris', brown: 'marron', beige: 'beige', blue: 'bleu', aqua: 'turquoise', pink: 'rose', purple: 'violet', colorful: 'multicolore', neutral: 'neutre' };
 const sansAccents = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -223,6 +223,15 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
       lignes.push(h('p', {}, h('strong', {}, `Chance argent : ${signe(m.argent)}`), ' · ', h('strong', {}, `Chance objets : ${signe(m.objets)}`), h('span', { class: 'aide' }, ' (20 au maximum)')));
       if (m.objetsBrut > 40) lignes.push(h('p', { class: 'aide' }, `La chance objets est plafonnée : ${m.objetsBrut / 2} avant le plafond.`));
     }
+    if (jeu.id === 'ww') {
+      lignes.push(h('div', { class: 'fs-points' }, regle.couleurs.map(c => h('span', { class: 'fs-point' }, pastilleCouleur(c), ` ${nomCouleur(c)} : `, h('strong', {}, String(m.totaux[c]))))));
+      // QUIRK du jeu : chaque total de la maison est un octet, il repart à 0 après 255.
+      for (const c of m.debordement) {
+        lignes.push(h('p', { class: 'note verifier' }, `⚠ ${nomCouleur(c)} : ${m.sommes[c]} au total, mais le jeu garde ce nombre sur un octet : au-delà de 255, il repart à 0. Le jeu compte donc ${m.totaux[c]}.`));
+      }
+      lignes.push(h('h3', {}, 'Ce que ça change (toute la maison)'),
+        h('ul', { class: 'fs-effets' }, m.effets.filter(e => e.texte).map(e => h('li', { title: `Source : ${e.source} (acww-decomp)` }, pastilleCouleur(e.couleur), ' ', e.texte))));
+    }
     return h('div', { class: 'fs-maison' }, lignes);
   }
 
@@ -243,7 +252,6 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
         res.hha.points !== null ? h('span', { class: 'aide' }, ` (${res.hha.detail})`) : null, ' ', marqueVerif(res.hha.aVerifier)));
       if (!res.chance) blocs.push(h('p', { class: 'note' }, 'Pièce secondaire : pas de chance (seule la pièce principale compte).'));
       else if (jeu.id === 'gc') blocs.push(h('p', {}, `Cette pièce : argent ${signe(res.chance.argent)} · objets ${signe(res.chance.objetsBrut / 2)}`));
-      else if (jeu.id === 'ww') blocs.push(h('p', {}, `+${res.chance.clochettesEnPlus} clochettes sur les récompenses et les prix des villageois`));
       else if (jeu.id === 'cf') blocs.push(h('p', {}, `Rocher à clochettes : ${res.chance.huitiemeSac ? '8e sac débloqué ✔' : `8e sac à partir de 73 jaunes (encore ${73 - (res.points.yellow || 0)})`}`));
       const maison = blocMaison();
       if (maison) blocs.push(maison);

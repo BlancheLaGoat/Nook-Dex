@@ -29,7 +29,10 @@ test('les points à vérifier sont signalés dans le tutoriel', async () => {
   assert.ok(!SECTIONS.gc.pieges.some(p => p.aVerifier));
   assert.ok(SECTIONS.gc.principe.some(t => /ac-decomp/.test(t)));
   assert.ok(SECTIONS.gc.principe.some(t => /étage/.test(t) && /sous-sol/.test(t)));
-  assert.ok(SECTIONS.ww.pieges.some(p => p.aVerifier && /bicolore/i.test(p.texte)));
+  // Wild World : règle bicolore et pièces vérifiées dans le code (acww-decomp) ; total sur un octet signalé.
+  assert.ok(!SECTIONS.ww.pieges.some(p => p.aVerifier && /bicolore/i.test(p.texte)));
+  assert.ok(SECTIONS.ww.principe.some(t => /acww-decomp/.test(t)));
+  assert.ok(SECTIONS.ww.pieges.some(p => /255/.test(p.texte)));
   assert.ok(SECTIONS.nl.pieges.some(p => p.aVerifier && /bicolore/i.test(p.texte)));
   assert.ok(SECTIONS.nh.principe.some(t => /gamerjournalist/i.test(t)));
   // Pas de chance dans New Horizons, objets muraux pas au mur sud.
@@ -62,4 +65,12 @@ test('bulles : vues une fois, puis seulement à la demande', async () => {
   assert.ok(stockage.has(CLE_BULLES));
   // Sans stockage (navigateur bridé), on ne plante pas.
   assert.equal(bullesDejaVues(null), false);
+});
+
+test('Wild World : les effets du tutoriel reprennent les formules du jeu (jaune, rouge, vert)', async () => {
+  const { SECTIONS } = await charger();
+  const e = SECTIONS.ww.effets;
+  assert.deepStrictEqual([...new Set(e.map(x => x.couleur))].sort(), ['green', 'red', 'yellow']);
+  const texte = e.map(x => x.texte).join(' ');
+  for (const motif of [/3 × J/, /4 × J/, /960 \/ 4096/, /J \/ 25/, /\(R \+ V\) \/ 10/, /\(J \+ R \+ V\) \/ 10/]) assert.match(texte, motif);
 });

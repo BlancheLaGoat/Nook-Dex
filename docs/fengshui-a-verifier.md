@@ -5,6 +5,7 @@ probable, la marque « à vérifier » (dans les données du moteur, dans les r�
 Quand le code du jeu est public, c'est **le code qui fait foi**.
 
 Sources :
+- **Décompilation acww-decomp** (banatic, CC0) : https://github.com/banatic/acww-decomp — règles Wild World (`clean/main/room_score.c` et fichiers d'effets).
 - **Décompilation ac-decomp** (ACreTeam, CC0) : https://github.com/ACreTeam/ac-decomp — règles GameCube
   (`src/game/m_huusui_room_ovl.c`, `include/m_huusui_room.h`, table `src/game/m_huusui_room_ovl_data.inc`), commit 986dce2.
 - **Nookipedia**, « Fêng shui » (source principale pour les autres jeux, CC BY-SA) : https://nookipedia.com/wiki/F%C3%AAng_shui
@@ -31,12 +32,29 @@ Règles du moteur : `src/renderer/lib/fengshui/` (un fichier par jeu). Tests : `
 | Objets sur une table | Comptés comme la case de la table, à vérifier | **Comptés**, avec leur propre case (couche secondaire). |
 | Couleurs et faces | Tableur (157 objets colorés) | **Table du jeu** : 190 meubles colorés, 203 avec une face. 165 colorés sont reliés à nos objets (156 meubles, 4 ballons, 5 modèles de poissons) ; les 25 autres sont des objets « dummy » de la version japonaise (kadomatsu, daruma, chat porte-bonheur…), absents de la version européenne. |
 
+### Wild World (acww-decomp, `room_score.c` et fichiers d'effets)
+
+Décompilation acww-decomp (banatic, CC0, version coréenne ; même logique attendue que la version européenne) :
+https://github.com/banatic/acww-decomp — `clean/main/room_score.c`, `fox_shop.c`, `item_group_order.c`,
+`villager_talk_approach.c`, `villager_talk_part.c`, `villager_talk_object.c`, `tile_requests.c`.
+
+| Point | Avant | Ce que dit le code |
+|---|---|---|
+| Zones (`RoomScore_CountFengShui`) | Schémas de Nookipedia | Jaune = 2 colonnes ouest (toute la hauteur), vert = 2 rangées sud (toute la largeur), rouge = 2 colonnes est ; un coin est dans les deux zones ; bornes = taille réelle de la pièce (`RoomScore_Bounds`). |
+| Objets bicolores (`count_inside`) | Wiki FR, à vérifier | **Confirmé** : un meuble entièrement dans la zone compte +1 si sa couleur A correspond et +1 si sa couleur B correspond (rouge/noir = 1, rouge/rouge = 2). Seuls les **meubles** comptent ; les deux couches (objets sur les tables) aussi. Chaque couleur d'une pièce est comptée à 255 au plus. |
+| Pièces | Pièce principale seulement | **Les 5 pièces** sont additionnées pour la chance (`RoomScore_CountHouseFengShui`). Bizarrerie du jeu : chaque total est un **octet** et repart à 0 après 255 (signalé dans le simulateur). |
+| Bonus HHA (`RoomScore_FengShuiBonus`) | 100 par objet bien placé | **100 par couleur comptée** dans la pièce : 100 × (jaune + rouge + vert) ; un objet jaune/jaune rapporte 200. |
+| Tourné vers le mur (`RoomScore_WallPenalty`) | Absent | Pas de malus de chance, mais **−100 HHA** par meuble qui a le drapeau de face (FlagBit4 ; colonne « Facing Wall HRA Deduction » du tableur), posé sur un bord et tourné vers lui (bord gauche + côté 3, droit + 1, haut + 2, bas + 0). Les objets qui ne sont pas des meubles, posés au sol : **−1 HHA** chacun. |
+| Effet du jaune | +10 clochettes par point (Nookipedia) | Prix des objets vendus par les villageois **− 3 × jaune** ; ce qu'ils offrent pour tes objets **+ 3 × jaune** ; récompenses en clochettes **+ 4 × jaune** (500 + 4 × jaune) ; rocher à clochettes **+ jaune × 960 / 4096 images** (150 de base) ; arbre à argent (sac de clochettes enterré avec la pelle dorée, une fois par jour) **+ jaune / 25 %** de chances (clochettes / 1000 + jaune / 25, 100 % au plus ; `tile_requests.c`, `TileRequests_BagCodes`). |
+| Effets du rouge et du vert | Rouge = objets, vert à vérifier | Le vert compte comme le rouge : t = (rouge + vert) / 10 ; chez Tom Nook, le groupe d'objets le plus rare est tiré à **10 + t %** et le plus courant à **60 − t %** (`item_group_order.c`) ; chez Rounard, chaque objet après le 1er est rare avec **50 % + (rouge + vert) / 10**. |
+| Rounard, 1er objet | Absent | Rare avec **50 % + (jaune + rouge + vert) / 10** (`fox_shop.c`). |
+| Couleurs des objets | Tableur | La table `FurnitureAlways.color_a / color_b` est lue dans les fichiers de données de la cartouche, **absents de la décompilation** : on garde le tableur (« Color 1 », « Color 2 »). |
+
 ## Contradictions entre les sources
 
 | Jeu | Point | Ce que disent les sources | Ce que fait le simulateur |
 |---|---|---|---|
 | GameCube | Katrina | Nookipedia dit qu'elle **enlève** 50 (argent) et 30 (objets), puis plus bas qu'elle en **ajoute** 100 et 30. Ce n'est pas dans le calcul du feng shui du jeu. | Non calculé. |
-| Wild World | Effet du vert | Tableau de Nookipedia : « chance objets ». Texte : « comme le rouge et le jaune ». | Chance objets. |
 | New Leaf | Effet du vert | Tableau de Nookipedia : « argent et objets ». Effets listés (Nookipedia et wiki FR) : seulement des objets. | Objets. |
 
 ## Informations absentes des sources
@@ -44,14 +62,15 @@ Règles du moteur : `src/renderer/lib/fengshui/` (un fichier par jeu). Tests : `
 | Jeu | Point | Ce que fait le simulateur |
 |---|---|---|
 | GameCube | Bonus HRA du feng shui | Aucun (absent du calcul du feng shui du jeu ; le calcul HRA n'a pas été lu). |
-| Wild World | Objets bicolores (rouge/noir = 1, rouge/rouge = 2) | Appliqué (wiki FR, sans précision de jeu). |
 | New Leaf | Objets bicolores | Appliqué (wiki FR, sans précision de jeu). |
 | New Leaf | Objets de plusieurs cases | Doivent tenir entièrement dans la zone (règle de Wild World). |
-| Wild World, City Folk, New Leaf | Bonus HHA dans les autres pièces que la principale | Calculé, mais signalé « à vérifier » ; pas de chance dans ces pièces. |
+| City Folk, New Leaf | Bonus HHA dans les autres pièces que la principale | Calculé, mais signalé « à vérifier » ; pas de chance dans ces pièces. |
+| Wild World | Objets « qui ne sont pas des meubles » (−1 HHA au sol) | Outils, vêtements, disques et papeterie d'après Nook Dex ; la liste exacte du jeu (`ItemCode_IsKind1`) est à vérifier. |
+| Wild World | Meuble de plusieurs cases contre un mur | Le jeu teste sa case d'ancrage, dont la place est dans une table de la cartouche ; le simulateur teste une case quelconque sur le bord. |
 | Wild World | Vêtements, photos, disques K.K. | Pas de couleur dans le tableur : posables, mais ne comptent pas. |
 | City Folk | Outils | Pas de couleur dans le tableur : ne comptent pas. |
 | New Horizons | Toutes les pièces, 1 500 pts maximum par pièce | Appliqué (source secondaire). |
 | New Horizons | « À 2 cases ou moins du mur » | L'objet compte si au moins une de ses cases est dans la bande de 2 cases. |
 | New Horizons | Objets de plafond | Ne comptent pas (près d'aucun mur). |
 | New Horizons | Objets muraux | Accrochés aux murs nord, ouest ou est seulement : pas de mur au sud (choix validé). Dans un coin du haut, mur ouest ou est par défaut, mur nord au choix. |
-| Wild World, New Leaf, New Horizons | Objets posés sur une table | Comptent comme la case de la table (règle de City Folk). |
+| New Leaf, New Horizons | Objets posés sur une table | Comptent comme la case de la table (règle de City Folk). |

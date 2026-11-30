@@ -4,7 +4,7 @@
 // « à vérifier » (voir docs/fengshui-a-verifier.md). Une règle par jeu, chacune avec ses sources en commentaire.
 // Ce module ne fait que des calculs (pas d'affichage) : il est testé par tests/fengshui.test.js.
 import { regle as gc, rotationJeu } from './gc.js';
-import { regle as ww } from './ww.js';
+import { regle as ww, effetsWildWorld } from './ww.js';
 import { regle as cf } from './cf.js';
 import { regle as nl } from './nl.js';
 import { regle as nh } from './nh.js';
@@ -12,7 +12,7 @@ import { regle as nh } from './nh.js';
 export { grilleZones, casesObjet, zonesCase, empreinte, murRegarde, NOMS_COULEURS, MUR_DE_COULEUR } from './commun.js';
 
 export const REGLES = { gc, ww, cf, nl, nh };
-export { rotationJeu };
+export { rotationJeu, effetsWildWorld };
 
 // Toute la maison (GameCube, Wild World : toutes les pièces comptent pour la chance) ; null pour les autres jeux.
 // pieces : [{ piece, objets }] (objets au format du moteur).

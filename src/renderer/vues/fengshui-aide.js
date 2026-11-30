@@ -22,7 +22,10 @@ export function schemaZones({ largeur, profondeur, orange }) {
 function section(jeuId, ouverte) {
   const s = SECTIONS[jeuId];
   const regle = REGLES[jeuId];
-  const effets = Object.entries(regle.effets || {});
+  // Effets : ceux du tutoriel s'il les donne (Wild World : formules du jeu), sinon ceux du moteur, groupés par couleur.
+  const effets = s.effets
+    ? Object.entries(s.effets.reduce((g, e) => ({ ...g, [e.couleur]: [...(g[e.couleur] || []), e] }), {}))
+    : Object.entries(regle.effets || {});
   return h('details', { class: 'fs-aide-jeu carte', open: ouverte },
     h('summary', {}, h('h2', {}, s.titre)),
     h('div', { class: 'fs-aide-corps' },

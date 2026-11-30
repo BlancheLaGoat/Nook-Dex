@@ -60,21 +60,30 @@ test('un objet sans couleur feng shui ne compte pas', async () => {
   assert.match(r.objets[0].raison, /aucune couleur feng shui/i);
 });
 
-// ---------------------------------------------------------------- Wild World
+// ---------------------------------------------------------------- Wild World (acww-decomp, room_score.c)
+// RoomScore_CountFengShui / count_inside : jaune = 2 colonnes ouest, vert = 2 rangées sud, rouge = 2 colonnes est ;
+// un meuble entièrement dans la zone compte +1 si sa couleur A correspond, +1 si sa couleur B correspond.
 
-test('WW : objet entièrement dans sa zone (rouge/rouge à l’est) → 2 points, 100 pts HHA', async () => {
+test('WW : rouge/rouge entièrement à l’est → 2 rouges ; bonus HHA 100 par couleur comptée', async () => {
   const { calculer } = await charger();
   const r = calculer('ww', piece(6), [obj('a', 5, 0, ['red', 'red'])]);
   assert.equal(r.objets[0].compte, true);
   assert.equal(r.points.red, 2);
-  assert.equal(r.hha.points, 100);
+  assert.equal(r.hha.points, 200);
+  assert.deepStrictEqual(r.objets[0].aVerifier, []);
 });
 
-test('WW : bicolore rouge/noir → 1 point (règle du wiki FR, à vérifier pour WW)', async () => {
+test('WW : bicolore rouge/noir → 1 rouge (vérifié dans le code, plus « à vérifier »)', async () => {
   const { calculer } = await charger();
   const r = calculer('ww', piece(6), [obj('a', 5, 0, ['red', 'black'])]);
   assert.equal(r.points.red, 1);
-  assert.ok(r.objets[0].aVerifier.some(t => /bicolore/i.test(t)));
+  assert.equal(r.hha.points, 100);
+  assert.deepStrictEqual(r.objets[0].aVerifier, []);
+});
+
+test('WW : jaune/jaune à l’ouest = 200 HHA', async () => {
+  const { calculer } = await charger();
+  assert.equal(calculer('ww', piece(6), [obj('a', 0, 2, ['yellow', 'yellow'])]).hha.points, 200);
 });
 
 test('WW : meuble à cheval sur la zone → ne compte pas', async () => {
@@ -86,18 +95,71 @@ test('WW : meuble à cheval sur la zone → ne compte pas', async () => {
   assert.equal(r.hha.points, 0);
 });
 
-test('WW : jaune → +10 clochettes par point', async () => {
+test('WW : un coin compte dans les deux zones (jaune/vert dans le coin sud-ouest = 1 jaune + 1 vert)', async () => {
   const { calculer } = await charger();
-  const r = calculer('ww', piece(4), [obj('a', 0, 0, ['yellow', 'yellow']), obj('b', 1, 0, ['yellow', 'brown'])]);
-  assert.equal(r.points.yellow, 3);
-  assert.equal(r.chance.clochettesEnPlus, 30);
+  const r = calculer('ww', piece(6), [obj('a', 0, 5, ['yellow', 'green'])]);
+  assert.equal(r.points.yellow, 1);
+  assert.equal(r.points.green, 1);
+  assert.equal(r.hha.points, 200);
 });
 
-test('WW : pièce secondaire → pas de chance, HHA à vérifier', async () => {
+test('WW : les deux couches comptent (objet posé sur une table)', async () => {
   const { calculer } = await charger();
-  const r = calculer('ww', { largeur: 4, profondeur: 4, principale: false }, [obj('a', 0, 0, ['yellow', 'yellow'])]);
-  assert.equal(r.chance, null);
-  assert.ok(r.hha.aVerifier.length);
+  const r = calculer('ww', piece(6), [obj('t', 5, 0, ['brown', 'brown'], { table: true }), obj('v', 5, 0, ['red', 'red'], { surTable: 't' })]);
+  assert.equal(r.points.red, 2);
+  assert.deepStrictEqual(r.objets[1].aVerifier, []);
+});
+
+test('WW : tourné vers le mur → −100 HHA par meuble qui a une face (côté 3 à gauche, 1 à droite, 2 en haut, 0 en bas) ; pas de malus de chance', async () => {
+  const { calculer } = await charger();
+  const malus = (x, y, rotation) => calculer('ww', piece(6), [obj('a', x, y, ['blue', 'blue'], { face: true, rotation })]).hha.points;
+  assert.equal(malus(0, 2, 90), -100);   // bord gauche (ouest), tourné vers l'ouest
+  assert.equal(malus(5, 2, 270), -100);  // bord droit (est), tourné vers l'est
+  assert.equal(malus(2, 0, 180), -100);  // bord du haut (nord)
+  assert.equal(malus(2, 5, 0), -100);    // bord du bas (sud)
+  assert.equal(malus(0, 2, 270), 0);     // contre l'ouest mais tourné vers l'est
+  assert.equal(calculer('ww', piece(6), [obj('a', 0, 2, ['blue', 'blue'], { rotation: 90 })]).hha.points, 0); // pas de face
+  // Un objet qui n'est pas un meuble, posé au sol : −1 HHA.
+  assert.equal(calculer('ww', piece(6), [obj('o', 2, 2, [], { categorie: 'outils' })]).hha.points, -1);
+});
+
+test('WW : les 5 pièces de la maison sont additionnées pour la chance', async () => {
+  const { calculerMaison } = await charger();
+  const pieceJaune = n => ({ piece: piece(6), objets: Array.from({ length: n }, (_, i) => obj(`j${i}`, 0, i % 6, ['yellow', 'yellow'])) });
+  const m = calculerMaison('ww', [pieceJaune(3), pieceJaune(2), { piece: piece(4), objets: [obj('r', 3, 0, ['red', 'black'])] }]);
+  assert.deepStrictEqual(m.totaux, { yellow: 10, red: 1, green: 0 });
+  assert.equal(m.pieces, 3);
+  assert.deepStrictEqual(m.debordement, []);
+});
+
+test('WW : chaque total de la maison est un octet — il repart à 0 après 255', async () => {
+  const { calculerMaison } = await charger();
+  // 3 pièces à 100 jaunes chacune (empilés sur une case, comme le jeu compterait 2 couches pleines) : 300 → 44.
+  const cent = { piece: piece(8), objets: Array.from({ length: 50 }, (_, i) => obj(`j${i}`, 0, 0, ['yellow', 'yellow'])) };
+  const m = calculerMaison('ww', [cent, cent, cent]);
+  assert.equal(m.totaux.yellow, 300 % 256);
+  assert.equal(m.sommes.yellow, 300);
+  assert.deepStrictEqual(m.debordement, ['yellow']);
+});
+
+test('WW : dans une pièce, une couleur est comptée à 255 au plus', async () => {
+  const { calculer } = await charger();
+  const r = calculer('ww', piece(8), Array.from({ length: 200 }, (_, i) => obj(`j${i}`, 0, 0, ['yellow', 'yellow'])));
+  assert.equal(r.points.yellow, 255);
+});
+
+test('WW : effets chiffrés d’après le code (prix, récompenses, rocher, arbre à argent, Tom Nook, Rounard)', async () => {
+  const { effetsWildWorld } = await charger();
+  const e = Object.fromEntries(effetsWildWorld({ yellow: 50, red: 30, green: 25 }).map(x => [x.id, x.valeur]));
+  assert.equal(e.prixVillageois, -150);        // − 3 × jaune
+  assert.equal(e.rachatVillageois, 150);       // + 3 × jaune
+  assert.equal(e.recompenses, 200);            // + 4 × jaune
+  assert.equal(e.rocher, 11);                  // jaune × 960 / 4096 images
+  assert.equal(e.arbreArgent, 2);              // jaune / 25 %
+  assert.equal(e.nookRare, 15);                // 10 + (rouge + vert) / 10 %
+  assert.equal(e.nookCourant, 55);             // 60 − (rouge + vert) / 10 %
+  assert.equal(e.rounardPremier, 60);          // 50 + (jaune + rouge + vert) / 10 %
+  assert.equal(e.rounardSuivants, 55);         // 50 + (rouge + vert) / 10 %
 });
 
 // ---------------------------------------------------------------- City Folk (système des 2 couleurs)
