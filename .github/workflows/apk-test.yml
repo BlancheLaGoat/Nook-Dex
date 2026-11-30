@@ -1,0 +1,82 @@
+# APK de test : compile et signe l'APK Android d'une branche de travail, SANS publier de release.
+#
+# Se lance tout seul à chaque push sur une branche autre que main (ex. feng-shui), ou à la main :
+# onglet Actions → « APK de test » → Run workflow.
+# L'APK est signé avec la même clé que les versions publiées (secrets ANDROID_KEYSTORE et ANDROID_KEYSTORE_PASSWORD) :
+# il s'installe par-dessus l'appli du téléphone sans perdre les données.
+# Il est rangé dans l'onglet Actions (« Artifacts » du run, 7 jours), pas dans les Releases. Pour le récupérer :
+#   gh run download <numéro du run> -n Nook-Dex-Android-test
+name: APK de test
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la clé de signature
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::Il manque les secrets ANDROID_KEYSTORE et/ou ANDROID_KEYSTORE_PASSWORD (voir LISEZMOI.md, partie Android)."
+            exit 1
+          fi
+
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Préparer le projet Android
+        working-directory: mobile
+        run: |
+          npm install
+          npm run android
+
+      - name: Compiler l'APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Signer l'APK
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/nookdex.jks"
+          ALIAS=$(keytool -list -keystore "$RUNNER_TEMP/nookdex.jks" -storepass "$KS_PASS" | grep -i -E "PrivateKeyEntry|privatekeyentry" | head -1 | cut -d, -f1)
+          [ -n "$ALIAS" ] || { echo "::error::Aucune clé privée dans ANDROID_KEYSTORE"; exit 1; }
+          "$BT/zipalign" -p -f 4 mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/nookdex.jks" --ks-key-alias "$ALIAS" --ks-pass env:KS_PASS --key-pass env:KS_PASS --out Nook-Dex-Android-test.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify Nook-Dex-Android-test.apk
+          rm "$RUNNER_TEMP/nookdex.jks"
+
+      - name: Garder l'APK dans Actions (7 jours)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nook-Dex-Android-test
+          path: Nook-Dex-Android-test.apk
+          retention-days: 7
