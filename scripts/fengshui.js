@@ -30,7 +30,10 @@ function tableGameCube(classeur) {
   table.forEach((e, i) => {
     const l = parId.get(numero(i));
     const nom = l && String(l['Name (English)'] || '').trim().toLowerCase();
-    if (nom && !parNom.has(nom)) parNom.set(nom, e);
+    // Un même nom anglais peut avoir une entrée « dummy » (objet de la version japonaise, inutilisé) avant la vraie
+    // (ex. « spring medal » : 0x3058 dummy sans couleur, 0x32A8 porte-bonheur) : on garde la vraie.
+    const dummy = /\bdummy\b/i.test(String(l && l.Name || ''));
+    if (nom && (!parNom.has(nom) || (parNom.get(nom).dummy && !dummy))) parNom.set(nom, { ...e, dummy });
   });
   return parNom;
 }

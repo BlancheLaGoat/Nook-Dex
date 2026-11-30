@@ -24,13 +24,22 @@ export const SECTIONS = {
     pieges: [
       { texte: 'Un meuble à cheval sur deux zones ne rapporte rien du tout.' },
       { texte: 'Un objet qui a une face, dans une zone, collé au mur qu’il regarde, fait perdre 10 de chance argent et 2,5 de chance objets, même s’il n’a pas de couleur feng shui.' },
-      { texte: 'La chance objets s’arrête à 20 pour toute la maison : 5 objets rouges ou porte-bonheur suffisent.' },
+      { texte: 'La chance objets du feng shui s’arrête à 20 pour toute la maison : 5 objets rouges ou porte-bonheur suffisent. Avec la prédiction de Katrina, le jeu la borne entre −30 et 50 ; l’argent ne descend pas sous −80.' },
       { texte: 'Dans la petite pièce (4 × 4), la zone n’a qu’une rangée pour les objets d’une case, deux pour les plus grands.' },
     ],
     astuces: [
       'Les porte-bonheur comptent où qu’ils soient : garde-les pour le milieu de la pièce, qui n’a pas de zone.',
       'Un grand meuble ne rapporte pas plus qu’un petit : pour remplir les zones, préfère les petits objets.',
       'Tourne les objets qui ont une face vers l’intérieur de la pièce (la flèche du simulateur montre où ils regardent).',
+    ],
+    // Effets d'après le code du jeu, sur la chance lue par le jeu (A = argent, O = objets) : feng shui de toute la
+    // maison + prédiction de Katrina, puis bornes (argent −80 au moins, objets entre −30 et 50).
+    effets: [
+      { couleur: 'red', texte: 'Tom Nook : objets rares à O + 5 % et peu courants à 35 % si O ≥ 0 ; sinon rares à 5 % et peu courants à O + 35 %.' },
+      { couleur: 'red', texte: 'Rounard sous sa tente : objet de Rounard à 50 + O % (entre 50 et 70). Ballons : la chance d’en voir un monte de O / 50 × 2,5 % de plus à chaque passage raté.' },
+      { couleur: 'yellow', texte: 'Points brillants : 30 000 clochettes à 2 × A / 40 %, 10 000 à 10 × A / 40 %, sinon 1 000. Sac de clochettes enterré dans un point brillant : arbre à argent à 50 + A / 2 %.' },
+      { couleur: 'yellow', texte: 'Rocher à clochettes : 386 + 0,6 × A images pour le taper (A compté jusqu’à 100). Récompenses des villageois : plus grosses quand A monte (jusqu’à × 8).' },
+      { couleur: 'special', texte: 'Prédiction de Katrina : « chance argent » +100 argent (points brillants à 30 000 et arbre à argent à coup sûr), « chance objets » +30 objets, « malchance » −50 argent et −30 objets.' },
     ],
   },
   ww: {

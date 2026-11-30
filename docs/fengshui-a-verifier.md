@@ -24,13 +24,16 @@ Règles du moteur : `src/renderer/lib/fengshui/` (un fichier par jeu). Tests : `
 |---|---|---|
 | Points par objet ou par case | Par case (lecture de Nookipedia) | **Par objet** : les autres cases d'un meuble sont réservées (pas des meubles), le calcul est fait une fois par meuble. |
 | Barème (argent / objets, valeurs finales) | 4, 4, 2, 2, 4 « points » | Jaune ouest 4 / 0 ; rouge est 0 / 4 ; orange nord 2 / 2 ; vert sud 2 / 2 ; porte-bonheur n'importe où 4 / 4. La chance objets est comptée en double (8, 4…), **plafonnée à 40 puis divisée par 2** (arrondie au-dessus) : 20 au plus. Argent sans plafond. |
-| Minimums −80 / −30 (Nookipedia) | Appliqués | **Aucun minimum** dans le code. |
+| Minimums −80 / −30 (Nookipedia) | Appliqués au feng shui | **Pas dans le calcul du feng shui** (aucun minimum) : ils sont appliqués là où le jeu lit la chance (voir « Bornes de la chance »). |
 | Pièces | Première pièce seulement | **Toutes** : pièce principale + étage + sous-sol, additionnés avant le plafond. |
 | Zone orange | Déduite, à vérifier | **Confirmée** : 2 rangées au nord (`mHsRm_WALL_NTH`). |
 | Taille des zones | 2 rangées partout | 2 rangées dans les pièces moyenne, grande, l'étage et le sous-sol ; **petite pièce : 1 rangée pour un objet d'une case, 2 pour les plus grands** (le commentaire du `.h` dit l'inverse ; le code fait foi). Toutes les cases de l'objet dans la zone ; un coin compte pour les deux murs. |
 | Tourné vers le mur | Collé au mur, à vérifier | −10 argent et −5 objets bruts (−2,5) si l'objet a une **face** (table du jeu), est **entièrement dans une zone** (même sans couleur), **collé au mur** (1re rangée ou colonne ; au moins 2 cases contre le mur pour un objet de plusieurs cases) et **tourné vers ce mur** (rotation du jeu : 0 sud, 1 est, 2 nord, 3 ouest). |
 | Objets sur une table | Comptés comme la case de la table, à vérifier | **Comptés**, avec leur propre case (couche secondaire). |
-| Couleurs et faces | Tableur (157 objets colorés) | **Table du jeu** : 190 meubles colorés, 203 avec une face. 165 colorés sont reliés à nos objets (156 meubles, 4 ballons, 5 modèles de poissons) ; les 25 autres sont des objets « dummy » de la version japonaise (kadomatsu, daruma, chat porte-bonheur…), absents de la version européenne. |
+| Couleurs et faces | Tableur (157 objets colorés) | **Table du jeu** : 190 entrées colorées, 203 avec une face. 157 sont aussi colorées dans le tableur (toutes reliées à nos objets, dont 5 modèles de poissons). Les 33 autres : 10 entrées reliées à **9 objets** (table nénuphar, bonsaï aubépine, Mario Bros, Super Mario Bros, Legend of Zelda — 2 entrées pour le même objet —, 4 ballons) et **23 objets « dummy »** de la version japonaise (kadomatsu, daruma, chat porte-bonheur…), absents de la version européenne. Nous avons donc **166 objets colorés** (157 + 9). Un nom peut avoir une entrée « dummy » avant la vraie (« spring medal » : 0x3058 dummy, 0x32A8 porte-bonheur) : le script garde la vraie. |
+| Bornes de la chance (m_private.c) | Absentes du calcul du feng shui | Là où le jeu **lit** la chance (`mPr_GetMoneyPower` / `mPr_GetGoodsPower`) : argent **−80 au moins** (pas de maximum), objets **entre −30 et 50**. |
+| Prédiction de Katrina (destiny) | Contradiction de Nookipedia | Ajoutée **avant** les bornes : « chance argent » +100 argent, « chance objets » +30 objets, « malchance » −50 argent et −30 objets. Nookipedia ne se contredisait pas : la malchance enlève, les deux autres ajoutent. Les autres prédictions ne touchent pas la chance. |
+| Effets | Textes de Nookipedia | Formules du jeu, sur la chance lue : Tom Nook (`m_shop.c`) objets ≥ 0 → rares objets + 5 %, peu courants 35 % ; < 0 → rares 5 %, peu courants objets + 35 % ; Rounard sous sa tente (`ac_event_manager.c`) objet de Rounard à 50 + objets % (50 à 70), sinon la liste la plus probable ; ballons (`m_fuusen.c`) + objets / 50 × 2,5 % à chaque passage raté ; points brillants (`m_name_table.c`) 30 000 clochettes à 2 × argent / 40 %, 10 000 à 10 × argent / 40 % ; arbre à argent (`bg_item_common.c_inc`) 50 + argent / 2 % ; rocher à clochettes 386 + 0,6 × argent images (argent jusqu'à 100 ; −100 avec « chance argent », bug du jeu) ; récompenses des villageois (`ac_quest_talk_init.c`) × (100 + taux) / 100. Avec « chance argent », points brillants à 30 000 et arbre à argent à coup sûr. |
 
 ### Wild World (acww-decomp, `room_score.c` et fichiers d'effets)
 
@@ -54,7 +57,6 @@ https://github.com/banatic/acww-decomp — `clean/main/room_score.c`, `fox_shop.
 
 | Jeu | Point | Ce que disent les sources | Ce que fait le simulateur |
 |---|---|---|---|
-| GameCube | Katrina | Nookipedia dit qu'elle **enlève** 50 (argent) et 30 (objets), puis plus bas qu'elle en **ajoute** 100 et 30. Ce n'est pas dans le calcul du feng shui du jeu. | Non calculé. |
 | New Leaf | Effet du vert | Tableau de Nookipedia : « argent et objets ». Effets listés (Nookipedia et wiki FR) : seulement des objets. | Objets. |
 
 ## Informations absentes des sources

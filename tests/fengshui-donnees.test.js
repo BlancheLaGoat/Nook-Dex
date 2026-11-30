@@ -58,3 +58,14 @@ test('exemples tirés des sources', () => {
   const nh = lire('nh/fengshui.json').objets;
   assert.ok(Object.values(nh).some(f => f.mural));
 });
+
+test('GameCube : couleurs de la table du jeu, sans se tromper d’entrée quand un nom a aussi une version « dummy »', () => {
+  const d = lire('gc/fengshui.json').objets;
+  // « spring medal » : 0x3058 (dummy, sans couleur) et 0x32A8 (la vraie, porte-bonheur).
+  assert.deepStrictEqual(d['meubles:spring-medal'].c, ['special']);
+  assert.deepStrictEqual(d['meubles:autumn-medal'].c, ['special']);
+  // 157 objets colorés aussi dans le tableur + 9 objets que seul le jeu colore = 166.
+  assert.equal(Object.values(d).filter(f => f.c).length, 166);
+  for (const cle of ['meubles:lily-pad-table', 'meubles:hawthorn-bonsai', 'meubles:mario-bros', 'meubles:super-mario-bros', 'meubles:legend-of-zelda',
+    'outils:red-balloon', 'outils:yellow-balloon', 'outils:green-balloon', 'outils:bunny-o-balloon']) assert.ok(d[cle] && d[cle].c, cle);
+});

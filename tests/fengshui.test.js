@@ -320,6 +320,64 @@ test('GC : toutes les pièces comptent (principale, étage, sous-sol), plafond s
   assert.equal(m.pieces, 3);
 });
 
+// ---------------------------------------------------------------- GameCube : chance lue par le jeu (m_private.c) et effets
+
+test('GC : bornes de la chance lue par le jeu — argent ≥ −80, objets entre −30 et 50', async () => {
+  const { chanceLueGc } = await charger();
+  assert.deepStrictEqual(chanceLueGc({ argent: -200, objets: -50 }, 'aucune'), { argent: -80, objets: -30 });
+  assert.deepStrictEqual(chanceLueGc({ argent: 300, objets: 20 }, 'aucune'), { argent: 300, objets: 20 }); // argent sans maximum
+  assert.deepStrictEqual(chanceLueGc({ argent: 12, objets: 6 }, 'aucune'), { argent: 12, objets: 6 });
+});
+
+test('GC : prédictions de Katrina, ajoutées avant les bornes', async () => {
+  const { chanceLueGc } = await charger();
+  const fs = { argent: 12, objets: 20 };
+  assert.deepStrictEqual(chanceLueGc(fs, 'argent'), { argent: 112, objets: 20 });
+  assert.deepStrictEqual(chanceLueGc(fs, 'objets'), { argent: 12, objets: 50 });     // 20 + 30 = 50 (maximum)
+  assert.deepStrictEqual(chanceLueGc(fs, 'malchance'), { argent: -38, objets: -10 });
+  assert.deepStrictEqual(chanceLueGc({ argent: -60, objets: -10 }, 'malchance'), { argent: -80, objets: -30 }); // −110 → −80 ; −40 → −30
+});
+
+test('GC : la maison donne la chance lue par le jeu et ses effets', async () => {
+  const { calculerMaison } = await charger();
+  const m = calculerMaison('gc', [{ piece: piece(8), objets: [obj('j', 0, 3, ['yellow']), obj('r', 7, 3, ['red'])] }], { destin: 'objets' });
+  assert.deepStrictEqual(m.lue, { argent: 4, objets: 34 });
+  assert.ok(m.effets.some(e => e.id === 'nook'));
+});
+
+test('GC : effets chiffrés d’après le code (Tom Nook, Rounard, ballons, points brillants, arbre à argent, rocher, récompenses)', async () => {
+  const { effetsGameCube } = await charger();
+  const e = (argent, objets, destin = 'aucune') => Object.fromEntries(effetsGameCube({ argent, objets }, destin).map(x => [x.id, x.valeurs]));
+  // Tom Nook (m_shop.c) : objets ≥ 0 → rare = objets + 5, peu courant 35 ; < 0 → rare 5, peu courant = objets + 35.
+  assert.deepStrictEqual(e(0, 20).nook, { rare: 25, peuCourant: 35, courant: 40 });
+  assert.deepStrictEqual(e(0, -10).nook, { rare: 5, peuCourant: 25, courant: 70 });
+  assert.deepStrictEqual(e(0, 50).nook, { rare: 55, peuCourant: 35, courant: 10 });
+  // Rounard sous sa tente (ac_event_manager.c) : objet exclusif à 50 + objets % (entre 50 et 70), sinon la liste la plus probable.
+  assert.deepStrictEqual(e(0, 10).rounard, { exclusif: 60, liste: 'courants' });
+  assert.deepStrictEqual(e(0, 27).rounard, { exclusif: 70, liste: 'peu courants' });
+  assert.deepStrictEqual(e(0, 30).rounard, { exclusif: 70, liste: 'rares' });
+  assert.deepStrictEqual(e(0, -20).rounard, { exclusif: 50, liste: 'courants' });
+  // Ballons (m_fuusen.c) : + objets / 50 × 2,5 % à chaque vérification ratée.
+  assert.equal(e(0, 20).ballons.bonus, 1);
+  // Points brillants (m_name_table.c) : 30 000 à 2 × argent / 40 %, 10 000 à 10 × argent / 40 % ; prédiction argent : toujours 30 000.
+  assert.deepStrictEqual(e(40, 0).pointsBrillants, { p30000: 2, p10000: 10, p1000: 88 });
+  assert.deepStrictEqual(e(-20, 0).pointsBrillants, { p30000: 0, p10000: 0, p1000: 100 });
+  assert.deepStrictEqual(e(112, 0, 'argent').pointsBrillants, { p30000: 100, p10000: 0, p1000: 0 });
+  // Arbre à argent (bg_item_common.c_inc) : sac de clochettes enterré dans un point brillant, 50 + argent / 2 %.
+  assert.equal(e(40, 0).arbreArgent.chance, 70);
+  assert.equal(e(-80, 0).arbreArgent.chance, 10);
+  assert.equal(e(112, 0, 'argent').arbreArgent.chance, 100);
+  // Rocher à clochettes : 386 + 0,6 × argent images (argent compté jusqu'à 100 ; prédiction argent : −100, bug du jeu).
+  assert.equal(e(40, 0).rocher.images, 410);
+  assert.equal(e(300, 0).rocher.images, 446);
+  assert.equal(e(112, 0, 'argent').rocher.images, 393);
+  // Récompenses des villageois (ac_quest_talk_init.c) : × (100 + taux) / 100, taux d'après l'argent (700 au plus).
+  assert.equal(e(0, 0).recompenses.taux, 0);
+  assert.equal(e(50, 0).recompenses.taux, 15);
+  assert.equal(e(150, 0).recompenses.taux, 65);
+  assert.equal(e(250, 0).recompenses.taux, 235);
+});
+
 // ---------------------------------------------------------------- New Horizons
 
 test('NH : 500 pts par mur validé, 1 500 au maximum, pas de chance', async () => {

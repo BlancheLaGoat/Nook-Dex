@@ -3,7 +3,7 @@
 // Les pièces sont enregistrées dans le profil, une coche par pièce (voir lib/fengshui/simulateur.js).
 import { h, vider, image } from '../lib/dom.js';
 import { etat, donneesCategorie, planifierSauvegarde, surChangement } from '../lib/etat.js';
-import { calculer, calculerMaison, grilleZones, REGLES, NOMS_COULEURS, empreinte } from '../lib/fengshui/index.js';
+import { calculer, calculerMaison, grilleZones, REGLES, NOMS_COULEURS, empreinte, DESTINS } from '../lib/fengshui/index.js';
 import {
   construireCatalogue, estUtile, pairesDe, taillesPiece, bornerPieceNh, NH_MIN, NH_MAX, peutPoser, poserSur, deplacer,
   premierePlaceLibre, versMoteur, remplirAuto, nouvellePiece, nouvelUid, elementDePiece, listerPieces, CATEGORIE,
@@ -25,7 +25,7 @@ const texteCouleurs = paire => paire.map(nomCouleur).join(' + ');
 const signe = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${String(Math.abs(n)).replace('.', ',')}`;
 
 // Choix gardés le temps de la session (pièce affichée par jeu, recherche).
-const choix = { piece: {}, recherche: '', utiles: true, catalogue: false };
+const choix = { piece: {}, recherche: '', utiles: true, catalogue: false, destin: 'aucune' };
 
 // Flèche « ↓ » tournée vers le mur où l'objet mural est accroché.
 const ROTATION_MUR = { sud: 0, ouest: 90, nord: 180, est: 270 };
@@ -214,14 +214,23 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
   function blocMaison() {
     if (!regle.toutesLesPieces) return null;
     const comptees = piecesDuJeu().filter(p => p.piece.maison !== false);
-    const m = calculerMaison(jeu.id, comptees.map(p => ({ piece: p.piece, objets: versMoteur(p.piece, p.objets.filter(o => fiches[o.cle]), fiches, jeu.id) })));
+    const m = calculerMaison(jeu.id, comptees.map(p => ({ piece: p.piece, objets: versMoteur(p.piece, p.objets.filter(o => fiches[o.cle]), fiches, jeu.id) })),
+      { destin: choix.destin });
     const lignes = [h('h3', {}, 'Toute la maison'),
       h('p', { class: 'aide' }, `${m.pieces} pièce${m.pieces > 1 ? 's' : ''} comptée${m.pieces > 1 ? 's' : ''} : ${comptees.map(p => p.nom).join(', ') || 'aucune'}.`)];
     if (courante.piece.maison === false) lignes.push(h('p', { class: 'note' }, 'Cette pièce n’est pas comptée dans la maison.'));
     if (regle.maxPieces && m.pieces > regle.maxPieces) lignes.push(h('p', { class: 'note verifier' }, `La maison n’a que ${regle.maxPieces} pièces dans ce jeu : décoche « Compter dans la maison » sur les pièces en trop (variantes).`));
     if (jeu.id === 'gc') {
-      lignes.push(h('p', {}, h('strong', {}, `Chance argent : ${signe(m.argent)}`), ' · ', h('strong', {}, `Chance objets : ${signe(m.objets)}`), h('span', { class: 'aide' }, ' (20 au maximum)')));
-      if (m.objetsBrut > 40) lignes.push(h('p', { class: 'aide' }, `La chance objets est plafonnée : ${m.objetsBrut / 2} avant le plafond.`));
+      lignes.push(h('p', {}, `Feng shui : argent ${signe(m.argent)} · objets ${signe(m.objets)}`, h('span', { class: 'aide' }, ' (20 au maximum)')));
+      if (m.objetsBrut > 40) lignes.push(h('p', { class: 'aide' }, `La chance objets du feng shui est plafonnée : ${String(m.objetsBrut / 2).replace('.', ',')} avant le plafond.`));
+      // Prédiction de Katrina : ajoutée avant les bornes du jeu (m_private.c).
+      lignes.push(h('label', { class: 'fs-destin' }, 'Prédiction de Katrina : ',
+        h('select', { onchange: e => { choix.destin = e.target.value; dessiner(); } },
+          DESTINS.map(([v, t]) => h('option', { value: v, selected: v === m.destin }, t)))));
+      lignes.push(h('p', {}, h('strong', {}, `Chance lue par le jeu : argent ${signe(m.lue.argent)} · objets ${signe(m.lue.objets)}`)),
+        h('p', { class: 'aide' }, 'Avec la prédiction de Katrina, puis les bornes du jeu : argent −80 au moins, objets entre −30 et 50.'),
+        h('h3', {}, 'Ce que ça change (toute la maison)'),
+        h('ul', { class: 'fs-effets' }, m.effets.map(e => h('li', { title: `Source : ${e.source} (ac-decomp)` }, pastilleCouleur(e.couleur), ' ', e.texte))));
     }
     if (jeu.id === 'ww') {
       lignes.push(h('div', { class: 'fs-points' }, regle.couleurs.map(c => h('span', { class: 'fs-point' }, pastilleCouleur(c), ` ${nomCouleur(c)} : `, h('strong', {}, String(m.totaux[c]))))));

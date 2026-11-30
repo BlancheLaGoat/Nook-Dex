@@ -29,6 +29,9 @@ test('les points à vérifier sont signalés dans le tutoriel', async () => {
   assert.ok(!SECTIONS.gc.pieges.some(p => p.aVerifier));
   assert.ok(SECTIONS.gc.principe.some(t => /ac-decomp/.test(t)));
   assert.ok(SECTIONS.gc.principe.some(t => /étage/.test(t) && /sous-sol/.test(t)));
+  // GameCube : formules d'effets du jeu et prédictions de Katrina.
+  assert.ok(SECTIONS.gc.effets.some(e => /Katrina/.test(e.texte)));
+  assert.ok(SECTIONS.gc.effets.some(e => /O \+ 5 %/.test(e.texte)));
   // Wild World : règle bicolore et pièces vérifiées dans le code (acww-decomp) ; total sur un octet signalé.
   assert.ok(!SECTIONS.ww.pieges.some(p => p.aVerifier && /bicolore/i.test(p.texte)));
   assert.ok(SECTIONS.ww.principe.some(t => /acww-decomp/.test(t)));

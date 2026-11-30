@@ -100,6 +100,65 @@ export function finaliserObjets(brut) {
   return reel - entier > 0 ? entier + 1 : entier;
 }
 
+// ---------------------------------------------------------------- Chance lue par le jeu (src/game/m_private.c)
+// mPr_GetMoneyPower / mPr_GetGoodsPower : la prédiction de Katrina (destiny) s'ajoute au feng shui, puis les bornes
+// d'include/m_private.h : argent ≥ −80 (mPr_MONEY_POWER_MIN, pas de maximum) ; objets entre −30 et 50
+// (mPr_GOODS_POWER_MIN / _MAX). Les autres prédictions (populaire, impopulaire…) ne touchent pas la chance.
+export const DESTINS = [
+  ['aucune', 'Aucune'],
+  ['argent', 'Chance argent (+100 argent)'],
+  ['objets', 'Chance objets (+30 objets)'],
+  ['malchance', 'Malchance (−50 argent, −30 objets)'],
+];
+export function chanceLueGc({ argent, objets }, destin = 'aucune') {
+  const a = argent + (destin === 'argent' ? 100 : destin === 'malchance' ? -50 : 0);
+  const o = objets + (destin === 'objets' ? 30 : destin === 'malchance' ? -30 : 0);
+  return { argent: Math.max(-80, a), objets: Math.min(50, Math.max(-30, o)) };
+}
+
+// Taux des récompenses des villageois (ac_quest_talk_init.c, aQMgr_actor_get_rate), en float comme le jeu.
+const TAUX = [[0.3, 0], [0.7, -40], [2.7, -440], [1.3, -20], [1.0, 100], [0.6, 300], [0.0012, 660]];
+function tauxRecompense(argent) {
+  if (argent <= 0) return 0;
+  const [echelle, base] = TAUX[Math.min(TAUX.length - 1, Math.floor(argent / 100))];
+  return Math.min(700, Math.trunc(Math.fround(Math.fround(base) + Math.fround(Math.fround(echelle) * argent))));
+}
+const pct = n => Math.max(0, Math.min(100, n));
+const nombre = n => String(Math.round(n * 100) / 100).replace('.', ',');
+
+// Effets de la chance lue par le jeu (A = argent, O = objets), avec le fichier source de chaque formule.
+export function effetsGameCube({ argent: A, objets: O }, destin = 'aucune') {
+  const nook = O >= 0 ? { rare: O + 5, peuCourant: 35 } : { rare: 5, peuCourant: O + 35 };
+  nook.courant = 100 - nook.rare - nook.peuCourant;
+  const exclusif = Math.min(70, Math.max(50, 50 + O));
+  const [r, u, c] = O >= 0 ? [O + 5, 35, 60 - O] : [5, O + 35, 60 - O];
+  const liste = r >= u && r >= c ? 'rares' : u >= r && u >= c ? 'peu courants' : 'courants';
+  const argentChance = destin === 'argent';
+  const p30000 = argentChance ? 100 : pct(2 * (A / 40));
+  const p10000 = argentChance ? 0 : pct(10 * (A / 40));
+  const swing = Math.min(100, A - (argentChance ? 100 : 0));
+  const images = Math.trunc(Math.fround(386 + Math.fround(swing * Math.fround(0.59999999))));
+  const taux = tauxRecompense(A);
+  return [
+    { id: 'nook', couleur: 'red', valeurs: nook, source: 'm_shop.c',
+      texte: `Tom Nook : objets rares ${nook.rare} %, peu courants ${nook.peuCourant} %, courants ${nook.courant} % (objets ≥ 0 : rares = objets + 5 ; sinon peu courants = objets + 35).` },
+    { id: 'rounard', couleur: 'red', valeurs: { exclusif, liste }, source: 'ac_event_manager.c',
+      texte: `Rounard sous sa tente : chaque objet est un objet de Rounard à ${exclusif} % (50 + objets, entre 50 et 70), sinon un objet de la liste « ${liste} » de Tom Nook.` },
+    { id: 'ballons', couleur: 'red', valeurs: { bonus: O / 50 * 2.5 }, source: 'm_fuusen.c',
+      texte: `Ballons : à chaque passage raté, la chance qu’un ballon apparaisse monte de 2,5 % + ${nombre(O / 50 * 2.5)} % (objets / 50 × 2,5) + le rang de la ville + un peu de hasard.` },
+    { id: 'pointsBrillants', couleur: 'yellow', valeurs: { p30000, p10000, p1000: pct(100 - p30000 - p10000) }, source: 'm_name_table.c',
+      texte: argentChance ? 'Points brillants : toujours 30 000 clochettes (prédiction « chance argent »).'
+        : `Points brillants : 30 000 clochettes à ${nombre(p30000)} % (2 × argent / 40), 10 000 à ${nombre(p10000)} % (10 × argent / 40), sinon 1 000.` },
+    { id: 'arbreArgent', couleur: 'yellow', valeurs: { chance: argentChance ? 100 : pct(50 + A * 0.5) }, source: 'bg_item_common.c_inc',
+      texte: argentChance ? 'Arbre à argent : un sac de clochettes enterré dans un point brillant devient toujours un arbre à argent.'
+        : `Arbre à argent : un sac de clochettes enterré dans un point brillant devient un arbre à argent à ${nombre(pct(50 + A * 0.5))} % (50 + argent / 2), sinon un arbre normal.` },
+    { id: 'rocher', couleur: 'yellow', valeurs: { images }, source: 'bg_item_common.c_inc',
+      texte: `Rocher à clochettes : ${images} images pour le taper (386 + 0,6 × argent, argent compté jusqu’à 100${argentChance ? ' ; avec « chance argent », le jeu enlève 100 : bug du jeu' : ''}).` },
+    { id: 'recompenses', couleur: 'yellow', valeurs: { taux }, source: 'ac_quest_talk_init.c',
+      texte: `Récompenses des villageois (quêtes) : × ${nombre((100 + taux) / 100)} (taux ${taux} d’après l’argent, 700 au plus), à 10 % près au hasard.` },
+  ];
+}
+
 function brutDePiece(piece, objets) {
   const resultats = objets.map(o => calculerObjet(piece, o));
   return {
@@ -117,16 +176,10 @@ export const regle = {
   toutesLesPieces: true,
   maxPieces: 3,
   sources: [SOURCE_DECOMP, SOURCE_NOOKIPEDIA],
-  aVerifier: [
-    'Katrina : Nookipedia dit qu’elle enlève 50 (argent) et 30 (objets), puis qu’elle ajoute 100 et 30. Ce n’est pas dans le calcul du feng shui du jeu : non calculé.',
-  ],
-  effets: {
-    yellow: [{ texte: 'Le rocher à clochettes donne plus longtemps, plus de clochettes dans les points brillants, plus de chances qu’un arbre à clochettes pousse (Nookipedia).' }],
-    red: [{ texte: 'Plus de chances d’objets rares en ville, d’objets exclusifs chez Rounard, et plus de ballons (Nookipedia).' }],
-    green: [{ texte: 'Chance argent et chance objets (comme le jaune et le rouge).' }],
-    orange: [{ texte: 'Chance argent et chance objets (comme le jaune et le rouge).' }],
-    special: [{ texte: 'Porte-bonheur : chance argent et chance objets, où qu’il soit posé.' }],
-  },
+  // Tout est vérifié dans le code du jeu (feng shui, bornes, prédictions de Katrina, effets).
+  aVerifier: [],
+  // Les effets dépendent de la chance de toute la maison lue par le jeu : ils sont donnés par maison() (effetsGameCube).
+  effets: {},
   bande: piece => (piece.largeur === 4 ? 1 : 2),
   calculer(piece, objets) {
     const { resultats, argent, objetsBrut } = brutDePiece(piece, objets);
@@ -139,9 +192,12 @@ export const regle = {
     };
   },
   // Toute la maison : pièce principale, étage et sous-sol additionnés avant le plafond et la division.
-  maison(pieces) {
+  // options.destin : prédiction de Katrina (DESTINS) ; « lue » = la chance que le jeu utilise vraiment (m_private.c).
+  maison(pieces, { destin = 'aucune' } = {}) {
     let argent = 0, objetsBrut = 0;
     for (const p of pieces) { const r = brutDePiece(p.piece, p.objets); argent += r.argent; objetsBrut += r.objetsBrut; }
-    return { pieces: pieces.length, argent, objetsBrut, objets: finaliserObjets(objetsBrut) };
+    const objets = finaliserObjets(objetsBrut);
+    const lue = chanceLueGc({ argent, objets }, destin);
+    return { pieces: pieces.length, argent, objetsBrut, objets, destin, lue, effets: effetsGameCube(lue, destin) };
   },
 };
