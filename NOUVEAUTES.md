@@ -15,7 +15,14 @@ Un écran **Feng shui** dans le menu « Outils », pour les 5 jeux.
 - **Pièce principale ou secondaire** (GameCube, Wild World, City Folk, New Leaf) : seule la pièce principale donne de la chance.
 - **✨ Remplir automatiquement** : propose une disposition qui rapporte le plus avec les objets de la pièce.
 - Enregistre **plusieurs pièces** par profil ; elles passent dans la synchro entre le PC et le téléphone.
+- **New Horizons, objets muraux** : accrochés aux murs nord, ouest ou est (pas de mur au sud). Dans un coin du haut, le bouton « Accrocher au mur nord » choisit le mur.
+- Jusqu'à **20 pièces** enregistrées par profil.
 - Aucune règle n'est inventée : chacune vient de Nookipedia, du wiki Animal Crossing FR ou des tableurs de la communauté. Ce qui n'est pas sûr est marqué d'un **?** et listé dans « Règles à vérifier ».
+
+### 📖 Comment ça marche ?
+- Une page **« Comment ça marche ? »** (bouton en haut du simulateur), avec une section par jeu : le principe, le schéma des zones, ce que chaque couleur apporte, les pièges et 3 astuces. Les points pas encore sûrs sont marqués **à vérifier**.
+- Au premier lancement du simulateur, **4 petites bulles** expliquent l'écran ; le bouton **?** les remontre quand tu veux.
+- Crédits : Nookipedia et le wiki Animal Crossing FR (Fandom), textes sous licence CC BY-SA ; gamerjournalist.com (source secondaire pour New Horizons).
 
 ## 1.11.0
 

@@ -9,6 +9,7 @@ import {
   premierePlaceLibre, versMoteur, remplirAuto, nouvellePiece, nouvelUid, elementDePiece, listerPieces, CATEGORIE,
   murDeObjet, peutChoisirMurNord, peutAjouterPiece, MAX_PIECES,
 } from '../lib/fengshui/simulateur.js';
+import { lancerBulles, premiereVisite } from './fengshui-aide.js';
 
 const CATEGORIES_POSABLES = ['meubles', 'tapis', 'gyroides', 'fossiles', 'art', 'outils', 'vetements', 'kk', 'photos', 'posters'];
 const JEUX_PIECE_PRINCIPALE = ['gc', 'ww', 'cf', 'nl'];
@@ -27,7 +28,8 @@ const ROTATION_MUR = { sud: 0, ouest: 90, nord: 180, est: 270 };
 
 const pastilleCouleur = c => h('span', { class: `fs-pastille fs-${c}`, title: nomCouleur(c) });
 
-export async function afficherFengShui(conteneur, jeu) {
+// ouvrirAide : affiche la page « Comment ça marche ? ».
+export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
   const regle = REGLES[jeu.id];
   const categories = CATEGORIES_POSABLES.filter(c => jeu.categories.some(x => x.id === c));
   const [fengshui, ...listes] = await Promise.all([donneesCategorie(jeu.id, 'fengshui'), ...categories.map(c => donneesCategorie(jeu.id, c))]);
@@ -38,6 +40,8 @@ export async function afficherFengShui(conteneur, jeu) {
   let message = '';
   let minuterieMessage = null;
   let courante = null;
+  let retirerBulles = null;
+  const bulles = () => { if (retirerBulles) retirerBulles(); retirerBulles = lancerBulles(conteneur); };
 
   // ---------------------------------------------------------------- Pièces enregistrées
   const piecesDuJeu = () => listerPieces(etat.profil).filter(p => p.jeu === jeu.id);
@@ -309,7 +313,10 @@ export async function afficherFengShui(conteneur, jeu) {
     const liste = conteneur.querySelector('.fs-catalogue') || listeObjets();
     vider(conteneur);
     conteneur.append(
-      h('h1', {}, '☯️ Feng shui'),
+      h('div', { class: 'fs-entete' }, h('h1', {}, '☯️ Feng shui'),
+        h('div', { class: 'fs-entete-boutons' },
+          h('button', { class: 'bouton petit', onclick: ouvrirAide }, '📖 Comment ça marche ?'),
+          h('button', { class: 'bouton-icone fs-aide-bulles', title: 'Revoir le petit tutoriel', 'aria-label': 'Revoir le petit tutoriel', onclick: bulles }, '?'))),
       h('p', { class: 'aide' }, jeu.id === 'nh'
         ? 'Pose des objets jaunes près du mur ouest, rouges près du mur est et verts près du mur sud (à 2 cases ou moins) : chaque mur validé rapporte 500 points HHA.'
         : `Pose des objets jaunes à l'ouest, rouges à l'est et verts au sud${regle.orange ? ', orange au nord' : ''}. Un objet bien placé est entouré en vert, un objet qui ne compte pas en rouge.`),
@@ -322,7 +329,9 @@ export async function afficherFengShui(conteneur, jeu) {
 
   charger();
   dessiner();
-  return surChangement(raison => {
+  if (premiereVisite()) bulles();
+  const arreter = surChangement(raison => {
     if (['synchro', 'profil'].includes(raison)) { selection = null; charger(); dessiner(); }
   });
+  return () => { arreter(); if (retirerBulles) retirerBulles(); };
 }

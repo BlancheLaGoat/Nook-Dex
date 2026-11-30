@@ -753,3 +753,29 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .fs-ligne-nom { font-weight: 600; overflow-wrap: anywhere; }
 .fs-ligne-pastilles { display: flex; gap: 2px; flex: none; }
 .fs-ligne .bouton { flex: none; }
+/* Feng shui : en-tête, page « Comment ça marche ? », bulles */
+.fs-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.fs-entete-boutons { display: flex; gap: 6px; align-items: center; }
+.fs-aide-bulles { font-weight: 800; }
+.fs-aide-entete { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fs-aide-jeu { margin-top: 14px; min-width: 0; }
+.fs-aide-jeu > summary { cursor: pointer; list-style: revert; }
+.fs-aide-jeu > summary h2 { display: inline; font-size: 18px; }
+.fs-aide-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 18px; align-items: start; margin-top: 8px; }
+@media (max-width: 900px) { .fs-aide-corps { grid-template-columns: minmax(0, 1fr); } }
+.fs-aide-texte { min-width: 0; overflow-wrap: anywhere; }
+.fs-aide-texte h3 { margin: 14px 0 6px; font-size: 15px; }
+.fs-aide-texte p { margin: 6px 0; }
+.fs-aide-liste { margin: 4px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.fs-aide-schema { margin: 0; min-width: 0; }
+.fs-aide-schema figcaption { margin-top: 6px; text-align: center; }
+.fs-plan-schema .fs-grille { width: min(100%, 280px); flex-basis: 280px; }
+.fs-a-verifier { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--jaune); color: #3f3b32; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.fs-aide-credits { margin-top: 14px; overflow-wrap: anywhere; }
+.fs-aide-credits ul { padding-left: 18px; }
+.fs-tuto-cible { outline: 3px solid var(--bleu); outline-offset: 4px; border-radius: 8px; }
+.fs-bulle { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50; width: min(420px, calc(100% - 24px)); box-sizing: border-box;
+  background: var(--surface); color: var(--texte); border: 2px solid var(--bleu); border-radius: var(--rayon); box-shadow: var(--ombre-forte); padding: 12px 14px; overflow-wrap: anywhere; }
+.fs-bulle p { margin: 6px 0 10px; }
+.fs-bulle-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fs-bulle-boutons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }

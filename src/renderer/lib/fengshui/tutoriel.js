@@ -1,0 +1,123 @@
+// Feng shui : textes du tutoriel (page « Comment ça marche ? » et bulles du premier lancement du simulateur).
+// Chaque phrase reprend une règle du moteur (lib/fengshui/<jeu>.js), avec les mêmes sources ; ce qui y est
+// « à vérifier » l'est aussi ici (aVerifier: true). Les effets des couleurs viennent du moteur (REGLES[jeu].effets).
+// Testé par tests/fengshui-tutoriel.test.js.
+
+export const CREDITS = [
+  { nom: 'Nookipedia, « Fêng shui »', licence: 'texte sous licence CC BY-SA', url: 'https://nookipedia.com/wiki/F%C3%AAng_shui' },
+  { nom: 'Wiki Animal Crossing FR (Fandom), « Feng Shui »', licence: 'texte sous licence CC BY-SA', url: 'https://animalcrossing.fandom.com/fr/wiki/Feng_Shui' },
+  { nom: 'gamerjournalist.com', licence: 'source secondaire, pour New Horizons (toutes les pièces, 1 500 points au maximum)', url: 'https://gamerjournalist.com' },
+];
+
+// schema : la pièce dessinée en exemple (mêmes zones que le simulateur).
+export const SECTIONS = {
+  gc: {
+    titre: 'Animal Crossing (GameCube)',
+    schema: { largeur: 6, profondeur: 6, orange: true },
+    principe: [
+      'Seule la première pièce de la maison compte. Un objet d’une couleur feng shui rapporte de la chance s’il est entièrement dans la zone de sa couleur.',
+      'Jaune à l’ouest (chance argent, 4 points), rouge à l’est (chance objets, 4 points), vert au sud et orange au nord (les deux, 2 points), objets « spéciaux » n’importe où (les deux, 4 points).',
+    ],
+    pieges: [
+      { texte: 'Un meuble à cheval sur deux zones ne rapporte rien du tout.' },
+      { texte: 'Un objet qui a une face, collé au mur qu’il regarde, fait perdre 2,5 de chance objets et 10 de chance argent.' },
+      { texte: 'La chance objets s’arrête à 20 : 5 objets rouges ou spéciaux suffisent.' },
+      { texte: 'La zone orange (2 rangées au nord) est déduite du texte de Nookipedia, sans schéma.', aVerifier: true },
+      { texte: 'Les points sont comptés pour chaque case occupée par le meuble (lecture de Nookipedia).', aVerifier: true },
+    ],
+    astuces: [
+      'Les objets spéciaux comptent où qu’ils soient : garde-les pour le milieu de la pièce, qui n’a pas de zone.',
+      'La chance argent n’a pas de plafond : remplis l’ouest en jaune une fois les 5 objets rouges posés.',
+      'Tourne les objets qui ont une face vers l’intérieur de la pièce (la flèche du simulateur montre où ils regardent).',
+    ],
+  },
+  ww: {
+    titre: 'Wild World',
+    schema: { largeur: 6, profondeur: 6 },
+    principe: [
+      'Seule la pièce principale donne de la chance. Jaune à l’ouest (argent), rouge à l’est (objets), vert au sud.',
+      'Chaque objet bien placé rapporte aussi 100 points à l’Académie de Happy Room.',
+    ],
+    pieges: [
+      { texte: 'Un meuble de 2 à 4 cases ne compte que s’il tient entièrement dans la zone de sa couleur.' },
+      { texte: 'Les autres pièces ne donnent pas de chance ; pour leur bonus HRA, on ne sait pas.', aVerifier: true },
+      { texte: 'Objet bicolore : rouge/noir rapporte 1 point, rouge/rouge 2 points (wiki FR, sans précision du jeu).', aVerifier: true },
+      { texte: 'L’effet du vert : chance objets d’après le tableau de Nookipedia, « comme le jaune et le rouge » d’après son texte.', aVerifier: true },
+    ],
+    astuces: [
+      'Chaque point jaune ajoute 10 clochettes aux récompenses et aux prix des villageois.',
+      'Les cases des coins du sud sont à la fois jaunes (ou rouges) et vertes : un petit objet jaune, rouge ou vert y est bien placé.',
+      'Coche « Utiles au feng shui seulement » pour ne voir que les objets jaunes, rouges ou verts.',
+    ],
+  },
+  cf: {
+    titre: 'Let’s Go to the City',
+    schema: { largeur: 6, profondeur: 6 },
+    principe: [
+      'Chaque objet a deux couleurs, et chacune compte : un objet jaune/jaune à l’ouest donne 2 jaunes, un objet rouge/noir à l’est donne 1 rouge.',
+      'Seule la pièce principale donne de la chance. Chaque objet bien placé rapporte aussi 100 points HRA.',
+    ],
+    pieges: [
+      { texte: 'Si une seule case de l’objet est hors des zones feng shui, il ne compte pas.' },
+      { texte: 'Il faut qu’au moins une couleur de l’objet corresponde à une zone qu’il occupe.' },
+      { texte: 'Les autres pièces ne donnent pas de chance ; pour leur bonus HRA, on ne sait pas.', aVerifier: true },
+    ],
+    astuces: [
+      'À partir de 73 jaunes, le rocher à clochettes donne un 8e sac.',
+      'Les dessus de table comptent : un objet posé sur une table est compté sur la case de la table.',
+      'Les vêtements, chapeaux, accessoires et fleurs comptent aussi, et les objets en double comptent chacun.',
+    ],
+  },
+  nl: {
+    titre: 'New Leaf',
+    schema: { largeur: 6, profondeur: 6 },
+    principe: [
+      'Dans la pièce principale (4 × 4, 6 × 6 ou 8 × 8), jaune à l’ouest, rouge à l’est, vert au sud.',
+      'Chaque objet bien placé rapporte 300 points à l’Académie de Happy Home.',
+    ],
+    pieges: [
+      { texte: 'Objet bicolore : rouge/noir rapporte 1 point, rouge/rouge 2 points (wiki FR, sans précision du jeu).', aVerifier: true },
+      { texte: 'Un objet de plusieurs cases doit tenir entièrement dans la zone (règle de Wild World, non précisée pour New Leaf).', aVerifier: true },
+      { texte: 'L’effet du vert : « argent et objets » dans le tableau de Nookipedia, mais les effets listés ne parlent que d’objets.', aVerifier: true },
+    ],
+    astuces: [
+      'Le jaune fait baisser les prix chez les villageois et chez Rounard : pratique avant un gros achat.',
+      'Les meubles personnalisables changent de couleurs : choisis celles de ta variante dans le simulateur.',
+      'Essaie « ✨ Remplir automatiquement » : il range les objets de la pièce pour en placer le plus possible.',
+    ],
+  },
+  nh: {
+    titre: 'New Horizons',
+    schema: { largeur: 8, profondeur: 6 },
+    principe: [
+      'Un objet jaune à 2 cases ou moins du mur ouest, rouge près du mur est, vert près du mur sud : chaque mur ainsi validé rapporte 500 points HHA.',
+      'Toutes les pièces comptent, avec 1 500 points au maximum par pièce (source secondaire : gamerjournalist.com).',
+    ],
+    pieges: [
+      { texte: 'Dans New Horizons, le feng shui ne change pas la chance : il ne rapporte que des points HHA.' },
+      { texte: 'Les objets muraux comptent aussi, mais il n’y a pas de mur au sud : on les accroche aux murs nord, ouest ou est.' },
+      { texte: 'Un objet compte s’il a au moins une case dans la bande de 2 cases le long du mur.', aVerifier: true },
+    ],
+    astuces: [
+      'Un seul objet de la bonne couleur suffit pour valider un mur : inutile d’en mettre plus.',
+      'Un objet mural rouge accroché au mur est suffit à le valider, sans prendre de place au sol.',
+      'Dans un coin du haut, un objet mural est sur le mur ouest ou est : le bouton « Accrocher au mur nord » le déplace.',
+    ],
+  },
+};
+
+// Bulles du premier lancement du simulateur (cible : partie de l'écran mise en avant).
+export const BULLES = [
+  { cible: '.fs-plan', titre: 'Ta pièce', texte: 'Les couleurs montrent les zones : jaune à l’ouest, rouge à l’est, vert au sud. Les cases coupées en deux comptent pour les deux couleurs.' },
+  { cible: '.fs-catalogue', titre: 'Pose des objets', texte: 'Cherche un objet plus bas et touche « + Poser » : il arrive dans la pièce.' },
+  { cible: '.fs-gauche', titre: 'Déplace et vérifie', texte: 'Fais glisser un objet à la souris ou au doigt. Entouré en vert, il compte ; en rouge, il ne compte pas : touche-le pour savoir pourquoi.' },
+  { cible: '.fs-resultats', titre: 'Le résultat', texte: 'Les points, le bonus et ce que ça change s’affichent ici en direct. Un « ? » signale une règle pas encore sûre.' },
+];
+
+export const CLE_BULLES = 'nookdex-fengshui-bulles-vues';
+export function bullesDejaVues(stockage) {
+  try { return !!(stockage && stockage.getItem(CLE_BULLES)); } catch { return false; }
+}
+export function marquerBullesVues(stockage) {
+  try { if (stockage) stockage.setItem(CLE_BULLES, '1'); } catch { /* stockage indisponible : les bulles reviendront */ }
+}

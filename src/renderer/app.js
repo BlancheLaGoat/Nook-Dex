@@ -21,6 +21,7 @@ import { afficherEvasionIle } from './vues/evasion-ile.js';
 import { afficherMiles } from './vues/miles.js';
 import { afficherOutilsOr } from './vues/outils-or.js';
 import { afficherFengShui } from './vues/fengshui.js';
+import { afficherAideFengShui } from './vues/fengshui-aide.js';
 import { demarrerSynchro } from './vues/synchro.js';
 
 // Jeux qui ont l'écran des navets (tous ont un prédicteur ; voir vues/navets.js).
@@ -65,7 +66,9 @@ async function afficherVue(vue) {
     if (jeu.id !== 'nl') return afficherVue({ type: 'accueil' });
     nettoyerVue = await afficherEvasionIle(contenu, jeu);
   } else if (vue.type === 'fengshui') {
-    nettoyerVue = await afficherFengShui(contenu, jeu);
+    nettoyerVue = await afficherFengShui(contenu, jeu, () => afficherVue({ type: 'fengshui-aide' }));
+  } else if (vue.type === 'fengshui-aide') {
+    nettoyerVue = afficherAideFengShui(contenu, jeu, () => afficherVue({ type: 'fengshui' }));
   } else if (vue.type === 'outils-or') {
     nettoyerVue = afficherOutilsOr(contenu, jeu);
   } else if (vue.type === 'navets') {
@@ -132,7 +135,7 @@ function dessinerMenu() {
     lien(etat.vue.type === 'calendrier', '📅', 'Calendrier des créatures', null, () => afficherVue({ type: 'calendrier' })),
     lien(etat.vue.type === 'evenements', '📆', 'Événements et anniversaires', null, () => afficherVue({ type: 'evenements' })),
     lien(etat.vue.type === 'especes', '🔎', 'Par espèce (tous les jeux)', null, () => afficherVue({ type: 'especes' })),
-    lien(etat.vue.type === 'fengshui', '☯️', 'Feng shui', null, () => afficherVue({ type: 'fengshui' })),
+    lien(['fengshui', 'fengshui-aide'].includes(etat.vue.type), '☯️', 'Feng shui', null, () => afficherVue({ type: 'fengshui' })),
     lien(etat.vue.type === 'outils-or', '✨', 'Outils dorés', null, () => afficherVue({ type: 'outils-or' })),
   );
   if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'ville', '🌳', 'Ville parfaite et arrosoir en or', null, () => afficherVue({ type: 'ville' })));
