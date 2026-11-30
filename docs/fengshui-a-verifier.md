@@ -26,7 +26,7 @@ Règles du moteur : `src/renderer/lib/fengshui/` (un fichier par jeu). Tests : `
 | Jeu | Point | Ce que fait le simulateur |
 |---|---|---|
 | GameCube | Forme de la zone orange (pas de schéma) | 2 rangées au nord, coins partagés avec le jaune et le rouge (déduit de « comme le vert en bas »). |
-| GameCube | « Tourné vers le mur » | L'objet (qui a une face) doit être collé au mur qu'il regarde. |
+| GameCube | « Tourné vers le mur » : l'objet doit-il être **collé au mur** qu'il regarde, ou suffit-il qu'il regarde un mur, même de loin ? | L'objet (qui a une face, d'après le tableur) doit être collé au mur qu'il regarde. |
 | GameCube | Bonus HRA du feng shui | Aucun (non indiqué). |
 | Wild World | Objets bicolores (rouge/noir = 1, rouge/rouge = 2) | Appliqué (wiki FR, sans précision de jeu). |
 | New Leaf | Objets bicolores | Appliqué (wiki FR, sans précision de jeu). |

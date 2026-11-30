@@ -683,3 +683,73 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .outil-or.absent { opacity: 0.65; }
 .outil-or-case { margin-top: auto; padding-top: 4px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
 .outil-or-etapes { margin: 0; padding-left: 20px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Feng shui */
+.fs-barres { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 4px; }
+.fs-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fs-barre select, .fs-barre input, .fs-filtres input[type="search"] { max-width: 100%; }
+.fs-nom { width: 14em; min-width: 0; }
+.fs-message { min-height: 1.4em; margin: 4px 0; font-size: 13px; color: var(--vert-fonce); overflow-wrap: anywhere; }
+.fs-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .fs-corps { grid-template-columns: minmax(0, 1fr); } }
+.fs-gauche { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.fs-plan { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.fs-plan-milieu { display: flex; align-items: center; gap: 4px; width: 100%; justify-content: center; }
+.fs-cardinal { font-size: 12px; font-weight: 700; color: var(--texte-doux); flex: none; }
+.fs-grille { --j: #f3cf4f; --r: #ec7d72; --v: #7fcb8f; --o: #f4a35a;
+  position: relative; display: grid; width: min(100%, 540px); min-width: 0; flex: 0 1 540px;
+  border: 3px solid var(--texte-doux); border-radius: 6px; background: var(--surface); overflow: visible; touch-action: pan-y; }
+.fs-case { border: 1px solid color-mix(in srgb, var(--bord) 80%, transparent); min-width: 0; min-height: 0; }
+.fs-z-yellow { background: var(--j); }
+.fs-z-red { background: var(--r); }
+.fs-z-green { background: var(--v); }
+.fs-z-orange { background: var(--o); }
+/* Coins partagés : vraie diagonale, moitié-moitié (schémas de Nookipedia). */
+.fs-z-green-yellow { background: linear-gradient(to bottom right, var(--j) 0 50%, var(--v) 50% 100%); }
+.fs-z-green-red { background: linear-gradient(to bottom left, var(--r) 0 50%, var(--v) 50% 100%); }
+.fs-z-orange-yellow { background: linear-gradient(to bottom left, var(--o) 0 50%, var(--j) 50% 100%); }
+.fs-z-orange-red { background: linear-gradient(to bottom right, var(--o) 0 50%, var(--r) 50% 100%); }
+.fs-z-green-orange { background: linear-gradient(to bottom, var(--o) 0 50%, var(--v) 50% 100%); }
+.fs-objet { position: absolute; box-sizing: border-box; padding: 2px; border-radius: 6px; background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 3px solid var(--rouge); display: grid; place-items: center; cursor: grab; touch-action: none; user-select: none; z-index: 1; }
+.fs-objet.ok { border-color: var(--vert-fonce); }
+.fs-objet.sur { z-index: 2; padding: 4px; background: transparent; }
+.fs-objet.mural { border-style: dashed; z-index: 3; }
+.fs-objet.choisi { box-shadow: 0 0 0 3px var(--bleu); z-index: 4; }
+.fs-objet.glisse { cursor: grabbing; opacity: 0.85; z-index: 5; box-shadow: var(--ombre-forte); }
+.fs-image { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; pointer-events: none; }
+.fs-image.sans-image { font-size: 12px; color: var(--texte-doux); }
+.fs-fleche { position: absolute; left: 1px; bottom: 0; font-size: 11px; line-height: 1; font-weight: 800; color: var(--texte); background: var(--surface); border-radius: 50%; width: 14px; height: 14px; display: grid; place-items: center; pointer-events: none; }
+.fs-verif-mini { position: absolute; top: -7px; right: -7px; width: 15px; height: 15px; border-radius: 50%; background: var(--jaune); color: #3f3b32; font-size: 10px; font-weight: 800; display: grid; place-items: center; pointer-events: none; }
+.fs-verif { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: none; background: var(--jaune); color: #3f3b32; font-size: 11px; font-weight: 800; cursor: help; vertical-align: middle; }
+.fs-outil { border: 1px solid var(--bord); border-radius: var(--rayon-petit); padding: 10px 12px; background: var(--surface); min-width: 0; }
+.fs-outil.vide { border-style: dashed; }
+.fs-outil.ok { border-color: var(--vert-fonce); }
+.fs-outil.ko { border-color: var(--rouge); }
+.fs-outil p { margin: 6px 0; overflow-wrap: anywhere; }
+.fs-outil-titre { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fs-outil-titre > div { min-width: 0; overflow-wrap: anywhere; }
+.fs-outil-boutons { display: flex; flex-wrap: wrap; gap: 6px; }
+.fs-variante { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.fs-vignette { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.fs-resultats { min-width: 0; overflow-wrap: anywhere; }
+.fs-resultats h2 { margin-top: 0; }
+.fs-grand { font-size: 20px; font-weight: 800; margin: 4px 0; }
+.fs-points { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 10px; }
+.fs-point { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fs-pastille { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); flex: none; vertical-align: middle; }
+.fs-pastille.fs-yellow { background: #f3cf4f; } .fs-pastille.fs-red { background: #ec7d72; } .fs-pastille.fs-green { background: #7fcb8f; }
+.fs-pastille.fs-orange { background: #f4a35a; } .fs-pastille.fs-special { background: conic-gradient(#f3cf4f, #ec7d72, #7fcb8f, #84bfe6, #f3cf4f); }
+.fs-murs, .fs-effets { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fs-murs li.ok { font-weight: 700; color: var(--vert-fonce); }
+.fs-regles { margin-top: 10px; font-size: 13px; }
+.fs-regles ul { padding-left: 18px; }
+.fs-catalogue { margin-top: 16px; min-width: 0; }
+.fs-filtres { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.fs-filtres input[type="search"] { flex: 1 1 200px; min-width: 0; }
+.fs-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 8px; margin-top: 8px; }
+.fs-ligne { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--bord); border-radius: var(--rayon-petit); min-width: 0; }
+.fs-ligne-texte { flex: 1; min-width: 0; }
+.fs-ligne-nom { font-weight: 600; overflow-wrap: anywhere; }
+.fs-ligne-pastilles { display: flex; gap: 2px; flex: none; }
+.fs-ligne .bouton { flex: none; }

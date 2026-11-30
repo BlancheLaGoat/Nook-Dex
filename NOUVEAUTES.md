@@ -3,6 +3,20 @@
 Chaque version a sa partie, qui commence par « ## » suivi du numéro de version.
 Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page de la version sur GitHub.
 
+## 1.12.0
+
+### ☯️ Nouveau simulateur de feng shui
+Un écran **Feng shui** dans le menu « Outils », pour les 5 jeux.
+- La pièce vue de dessus, avec ses zones : **jaune à l'ouest**, **rouge à l'est**, **vert au sud** (et **orange au nord** sur GameCube). Les coins partagés sont dessinés en diagonale, moitié-moitié, comme sur les schémas de Nookipedia.
+- Cherche un objet (filtre « Utiles au feng shui seulement », ou « Depuis mon catalogue » pour les objets cochés), touche **+ Poser**, puis fais-le **glisser** à sa place, à la souris ou au doigt. **Tourne**-le (une petite flèche montre où il regarde) ou **enlève**-le.
+- Chaque objet est **entouré en vert** s'il compte et **en rouge** sinon. Touche-le pour savoir pourquoi (« pas entièrement dans la zone rouge », « trop loin du mur »…).
+- Le **résultat en direct** : points par couleur, bonus HHA, chance (clochettes en plus dans Wild World, 8e sac du rocher dans City Folk, chance argent et objets sur GameCube) et ce que chaque couleur change.
+- **New Horizons** : taille de la pièce réglable, les bandes de 2 cases le long des murs se recalculent, compteur « x / 3 murs validés » et bonus de 500, 1 000 ou 1 500 points.
+- **Pièce principale ou secondaire** (GameCube, Wild World, City Folk, New Leaf) : seule la pièce principale donne de la chance.
+- **✨ Remplir automatiquement** : propose une disposition qui rapporte le plus avec les objets de la pièce.
+- Enregistre **plusieurs pièces** par profil ; elles passent dans la synchro entre le PC et le téléphone.
+- Aucune règle n'est inventée : chacune vient de Nookipedia, du wiki Animal Crossing FR ou des tableurs de la communauté. Ce qui n'est pas sûr est marqué d'un **?** et listé dans « Règles à vérifier ».
+
 ## 1.11.0
 
 ### ✨ Nouvel écran Outils dorés
