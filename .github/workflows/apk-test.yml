@@ -1,7 +1,7 @@
 # APK de test : compile et signe l'APK Android d'une branche de travail, SANS publier de release.
 #
-# Se lance tout seul à chaque push sur une branche autre que main (ex. feng-shui), ou à la main :
-# onglet Actions → « APK de test » → Run workflow.
+# Se lance seulement à la main : onglet Actions → « APK de test » → Run workflow (choisir la branche),
+# ou en ligne de commande : gh workflow run apk-test.yml --ref <branche>.
 # L'APK est signé avec la même clé que les versions publiées (secrets ANDROID_KEYSTORE et ANDROID_KEYSTORE_PASSWORD) :
 # il s'installe par-dessus l'appli du téléphone sans perdre les données.
 # Il est rangé dans l'onglet Actions (« Artifacts » du run, 7 jours), pas dans les Releases. Pour le récupérer :
@@ -9,8 +9,6 @@
 name: APK de test
 
 on:
-  push:
-    branches-ignore: [main]
   workflow_dispatch:
 
 permissions:
