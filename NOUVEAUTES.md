@@ -3,6 +3,18 @@
 Chaque version a sa partie, qui commence par « ## » suivi du numéro de version.
 Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page de la version sur GitHub.
 
+## 1.11.0
+
+### ✨ Nouvel écran Outils dorés
+Un écran **Outils dorés** dans le menu « Outils », pour tous les jeux.
+- Pour chaque outil doré (pelle, hache, filet, canne à pêche, lance-pierre, arrosoir) : **comment l'obtenir** dans ton jeu. Par exemple, dans Wild World et Let's Go to the City : « Enterre une pelle normale, attends 1 journée et déterre-la ».
+- Ce que l'outil a **de plus** : la hache qui ne casse jamais, le lance-pierre qui tire 3 billes, l'arbre à argent avec la pelle… Dans New Horizons : la recette, sa fabrication (outil + pépite d'or) et le nombre d'utilisations avant qu'il casse.
+- Coche **Obtenu** pour suivre tes outils. C'est enregistré dans ton profil et ça passe dans la synchro entre le PC et le téléphone.
+- Wild World : la hache dorée s'obtient par la **chaîne d'échanges** (Porcella, Morsicus, Sarah, Tortimer puis Pascal), détaillée étape par étape.
+- Le lance-pierre et l'arrosoir dorés n'existent pas sur GameCube : les cartes le disent.
+- Les outils, les objets et les personnages sont appelés par leur nom français (Morsicus, Racine, Shivava, Larzac…).
+- Source : Nookipedia.
+
 ## 1.10.1
 
 ### 🔧 Succès : cartes des badges mieux affichées
