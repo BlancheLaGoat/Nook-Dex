@@ -1,8 +1,11 @@
 // Fabrique data/<jeu>/fengshui.json : pour chaque objet posable, ses couleurs, sa taille et sa façon de se poser
 // (dessus de table, posable sur une table, mural, « a une face »). Ce sont les données du simulateur de feng shui.
 // Lit, sans les modifier, les tableurs de la communauté déjà en cache dans sources/ (voir scripts/gc.js, ww.js…) :
-//  - GameCube : onglets « Furniture (AC) » puis « Items », colonne « Feng Shui (AC) » (couleur feng shui directe :
-//    Yellow, Red, Green, Orange, Special ou « - »).
+//  - GameCube : la couleur feng shui et la « face » de chaque meuble viennent de la table du jeu
+//    (sources/gc/m_huusui_room_ovl_data.inc, copiée de la décompilation ac-decomp d'ACreTeam, licence CC0,
+//    commit 986dce2 du 2026-11-07 : src/game/m_huusui_room_ovl_data.inc, 1 266 meubles dans l'ordre des index du jeu).
+//    L'index est relié au numéro d'objet comme mRmTp_FtrItemNo2FtrIdx (0x1000 + index × 4, puis 0x3000 + (index − 0x400) × 4),
+//    puis au nom anglais par la colonne « ID (AC) » du tableur. Taille et tables : tableur (onglets « Furniture (AC) », « Items »).
 //  - Wild World, City Folk, New Leaf, New Horizons : colonnes « Color 1 » et « Color 2 » (couleurs de l'objet ;
 //    seules jaune, rouge et vert servent au feng shui, les autres sont gardées pour l'affichage).
 // Les objets sont reliés à nos données par leur nom anglais (nom.en), comme le font les autres scripts.
@@ -13,12 +16,29 @@ const { DOSSIER_SOURCES, DOSSIER_DATA } = require('./lib/outils');
 const { lireClasseurAvecCache } = require('./lib/xlsx');
 
 // Catégories d'objets qu'on peut poser dans une maison (les autres n'ont rien à faire dans le simulateur).
-const CATEGORIES = ['meubles', 'tapis', 'gyroides', 'fossiles', 'art', 'outils', 'vetements', 'kk', 'photos', 'posters'];
+const CATEGORIES = ['meubles', 'tapis', 'gyroides', 'fossiles', 'art', 'outils', 'vetements', 'kk', 'photos', 'posters', 'poissons'];
+
+// GameCube : table du jeu (couleur feng shui, face) par nom anglais, d'après la colonne « ID (AC) » de l'onglet « Items ».
+const TYPES_GC = { NONE: null, YELLOW: 'yellow', RED: 'red', ORANGE: 'orange', GREEN: 'green', LUCKY: 'special' };
+function tableGameCube(classeur) {
+  const texte = fs.readFileSync(path.join(DOSSIER_SOURCES, 'gc', 'm_huusui_room_ovl_data.inc'), 'utf8');
+  const table = [...texte.matchAll(/\{\s*mHsRm_HUUSUI_(\w+)\s*,\s*(TRUE|FALSE)\s*\}/g)].map(m => ({ c: TYPES_GC[m[1]], face: m[2] === 'TRUE' }));
+  if (table.length !== 1266) throw new Error(`Table feng shui du jeu : ${table.length} meubles au lieu de 1266`);
+  const numero = i => (i < 0x400 ? 0x1000 + i * 4 : 0x3000 + (i - 0x400) * 4).toString(16).toUpperCase().padStart(4, '0');
+  const parId = new Map((classeur.Items || []).filter(l => l['ID (AC)']).map(l => [String(l['ID (AC)']).toUpperCase(), l]));
+  const parNom = new Map();
+  table.forEach((e, i) => {
+    const l = parId.get(numero(i));
+    const nom = l && String(l['Name (English)'] || '').trim().toLowerCase();
+    if (nom && !parNom.has(nom)) parNom.set(nom, e);
+  });
+  return parNom;
+}
 
 const JEUX = {
   gc: { fichier: path.join('gc', 'gc.xlsx'), onglets: ['Furniture (AC)', 'Items'], nom: 'Name (English)', fengShui: 'Feng Shui (AC)',
-    taille: 'Size (AC)', table: 'Surface (AC)', surTable: 'Placeable on Surfaces', face: 'HRA Face (AC)',
-    source: { nom: 'Data Spreadsheet for Animal Crossing (GCN)', url: 'https://nookipedia.com/wiki/Community:ACGC_Spreadsheet' } },
+    taille: 'Size (AC)', table: 'Surface (AC)', surTable: 'Placeable on Surfaces',
+    source: { nom: 'Décompilation ac-decomp (ACreTeam, CC0) : table feng shui du jeu ; tailles : Data Spreadsheet for Animal Crossing (GCN)', url: 'https://github.com/ACreTeam/ac-decomp' } },
   ww: { fichier: path.join('ww', 'ww.xlsx'), onglets: ['Furniture', 'Gyroids', 'Fossils', 'Tools', 'Other items'], nom: 'Name',
     taille: 'Size', table: 'Surface', surTable: 'Placeable on Surfaces', face: 'Facing Wall HRA Deduction',
     source: { nom: 'Data Spreadsheet for Animal Crossing: Wild World', url: 'https://nookipedia.com/wiki/Community:ACWW_Spreadsheet' } },
@@ -72,12 +92,20 @@ async function traiterJeu(jeu, cfg) {
   const classeur = await lireClasseurAvecCache(path.join(DOSSIER_SOURCES, cfg.fichier));
   // nom anglais → fiche (premier onglet qui le connaît) et couleurs de chaque variante (New Leaf, New Horizons).
   const parNom = new Map();
+  const jeuGc = jeu === 'gc' ? tableGameCube(classeur) : null;
   const ajouterVariante = (nom, c) => { const e = parNom.get(nom); if (e && c.length) e.variantes.push(c); };
   for (const onglet of cfg.onglets) {
     for (const l of classeur[onglet] || []) {
       const nom = String(l[cfg.nom] ?? '').trim().toLowerCase();
       if (!nom) continue;
       const f = fiche(jeu, cfg, l, onglet);
+      // GameCube : couleur et face d'après le code du jeu (pas d'après le tableur).
+      if (jeuGc) {
+        delete f.c; delete f.face;
+        const e = jeuGc.get(nom);
+        if (e && e.c) f.c = [e.c];
+        if (e && e.face) f.face = 1;
+      }
       const deja = parNom.get(nom);
       if (deja && deja.onglet !== onglet) continue;
       if (!deja) { parNom.set(nom, { onglet, f, variantes: [] }); }
@@ -93,6 +121,7 @@ async function traiterJeu(jeu, cfg) {
   const compte = {};
   for (const cat of CATEGORIES) {
     let liste;
+    if (cat === 'poissons' && jeu !== 'gc') continue; // modèles de poissons : seulement la GameCube (table du jeu)
     try { liste = require(path.join('..', 'data', jeu, `${cat}.json`)); } catch { continue; }
     compte[cat] = { total: liste.length, reliés: 0, colorés: 0 };
     for (const o of liste) {
@@ -114,7 +143,7 @@ async function traiterJeu(jeu, cfg) {
   const entete = {
     _genere: 'Fichier fabriqué par scripts/fengshui.js à partir des tableurs de la communauté : ne pas modifier à la main.',
     sources: [cfg.source],
-    couleurs: jeu === 'gc' ? 'feng shui (colonne « Feng Shui (AC) »)' : 'couleurs de l’objet (« Color 1 », « Color 2 »)',
+    couleurs: jeu === 'gc' ? 'feng shui et face : table du jeu (ac-decomp, m_huusui_room_ovl_data.inc)' : 'couleurs de l’objet (« Color 1 », « Color 2 »)',
   };
   const lignes = Object.entries(objets).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
   const texte = [

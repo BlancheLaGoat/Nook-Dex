@@ -4,6 +4,7 @@
 // Testé par tests/fengshui-tutoriel.test.js.
 
 export const CREDITS = [
+  { nom: 'Décompilation ac-decomp (ACreTeam)', licence: 'Règles GameCube vérifiées dans la décompilation ac-decomp (ACreTeam), domaine public (CC0)', url: 'https://github.com/ACreTeam/ac-decomp' },
   { nom: 'Nookipedia, « Fêng shui »', licence: 'texte sous licence CC BY-SA', url: 'https://nookipedia.com/wiki/F%C3%AAng_shui' },
   { nom: 'Wiki Animal Crossing FR (Fandom), « Feng Shui »', licence: 'texte sous licence CC BY-SA', url: 'https://animalcrossing.fandom.com/fr/wiki/Feng_Shui' },
   { nom: 'gamerjournalist.com', licence: 'source secondaire, pour New Horizons (toutes les pièces, 1 500 points au maximum)', url: 'https://gamerjournalist.com' },
@@ -15,19 +16,19 @@ export const SECTIONS = {
     titre: 'Animal Crossing (GameCube)',
     schema: { largeur: 6, profondeur: 6, orange: true },
     principe: [
-      'Seule la première pièce de la maison compte. Un objet d’une couleur feng shui rapporte de la chance s’il est entièrement dans la zone de sa couleur.',
-      'Jaune à l’ouest (chance argent, 4 points), rouge à l’est (chance objets, 4 points), vert au sud et orange au nord (les deux, 2 points), objets « spéciaux » n’importe où (les deux, 4 points).',
+      'Toutes les pièces de la maison comptent : la pièce principale, l’étage et le sous-sol sont additionnés. Un objet d’une couleur feng shui rapporte de la chance s’il est entièrement dans la zone de sa couleur, une seule fois, quelle que soit sa taille.',
+      'Jaune à l’ouest : +4 argent. Rouge à l’est : +4 objets. Orange au nord et vert au sud : +2 argent et +2 objets. Porte-bonheur, n’importe où : +4 argent et +4 objets.',
+      'Règles vérifiées dans le code du jeu (décompilation ac-decomp).',
     ],
     pieges: [
       { texte: 'Un meuble à cheval sur deux zones ne rapporte rien du tout.' },
-      { texte: 'Un objet qui a une face, collé au mur qu’il regarde, fait perdre 2,5 de chance objets et 10 de chance argent.' },
-      { texte: 'La chance objets s’arrête à 20 : 5 objets rouges ou spéciaux suffisent.' },
-      { texte: 'La zone orange (2 rangées au nord) est déduite du texte de Nookipedia, sans schéma.', aVerifier: true },
-      { texte: 'Les points sont comptés pour chaque case occupée par le meuble (lecture de Nookipedia).', aVerifier: true },
+      { texte: 'Un objet qui a une face, dans une zone, collé au mur qu’il regarde, fait perdre 10 de chance argent et 2,5 de chance objets, même s’il n’a pas de couleur feng shui.' },
+      { texte: 'La chance objets s’arrête à 20 pour toute la maison : 5 objets rouges ou porte-bonheur suffisent.' },
+      { texte: 'Dans la petite pièce (4 × 4), la zone n’a qu’une rangée pour les objets d’une case, deux pour les plus grands.' },
     ],
     astuces: [
-      'Les objets spéciaux comptent où qu’ils soient : garde-les pour le milieu de la pièce, qui n’a pas de zone.',
-      'La chance argent n’a pas de plafond : remplis l’ouest en jaune une fois les 5 objets rouges posés.',
+      'Les porte-bonheur comptent où qu’ils soient : garde-les pour le milieu de la pièce, qui n’a pas de zone.',
+      'Un grand meuble ne rapporte pas plus qu’un petit : pour remplir les zones, préfère les petits objets.',
       'Tourne les objets qui ont une face vers l’intérieur de la pièce (la flèche du simulateur montre où ils regardent).',
     ],
   },

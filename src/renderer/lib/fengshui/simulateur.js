@@ -200,7 +200,8 @@ export function listerPieces(profil) {
   for (const [k, e] of Object.entries((profil && profil.elements) || {})) {
     if (!k.startsWith(`${CATEGORIE}:`) || !pieceValide(e)) continue;
     res.push({ id: k.slice(CATEGORIE.length + 1), nom: typeof e.nom === 'string' ? e.nom : 'Ma pièce', jeu: e.jeu,
-      piece: { largeur: e.piece.largeur, profondeur: e.piece.profondeur, principale: e.piece.principale !== false }, objets: e.objets });
+      // maison : la pièce compte dans le total de la maison (GameCube, Wild World) ; oui sauf si décoché.
+      piece: { largeur: e.piece.largeur, profondeur: e.piece.profondeur, principale: e.piece.principale !== false, maison: e.piece.maison !== false }, objets: e.objets });
   }
   return res.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 }

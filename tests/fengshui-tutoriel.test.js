@@ -25,7 +25,10 @@ test('une section par jeu : principe, schéma, pièges, 3 astuces', async () => 
 test('les points à vérifier sont signalés dans le tutoriel', async () => {
   const { SECTIONS } = await charger();
   // GameCube : zone orange et points par case ; WW et NL : objets bicolores ; NH : 1 500 pts (source secondaire).
-  assert.ok(SECTIONS.gc.pieges.some(p => p.aVerifier));
+  // GameCube : règles vérifiées dans le code du jeu (ac-decomp) : plus rien « à vérifier » dans les pièges.
+  assert.ok(!SECTIONS.gc.pieges.some(p => p.aVerifier));
+  assert.ok(SECTIONS.gc.principe.some(t => /ac-decomp/.test(t)));
+  assert.ok(SECTIONS.gc.principe.some(t => /étage/.test(t) && /sous-sol/.test(t)));
   assert.ok(SECTIONS.ww.pieges.some(p => p.aVerifier && /bicolore/i.test(p.texte)));
   assert.ok(SECTIONS.nl.pieges.some(p => p.aVerifier && /bicolore/i.test(p.texte)));
   assert.ok(SECTIONS.nh.principe.some(t => /gamerjournalist/i.test(t)));

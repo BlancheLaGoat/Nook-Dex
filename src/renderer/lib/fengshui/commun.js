@@ -14,7 +14,7 @@
 export const SOURCE_NOOKIPEDIA = { nom: 'Nookipedia, « Fêng shui » (CC BY-SA)', url: 'https://nookipedia.com/wiki/F%C3%AAng_shui' };
 export const SOURCE_WIKI_FR = { nom: 'Wiki Animal Crossing FR (Fandom), « Feng Shui » (CC BY-SA)', url: 'https://animalcrossing.fandom.com/fr/wiki/Feng_Shui' };
 
-export const NOMS_COULEURS = { yellow: 'jaune', red: 'rouge', green: 'vert', orange: 'orange', special: 'spécial' };
+export const NOMS_COULEURS = { yellow: 'jaune', red: 'rouge', green: 'vert', orange: 'orange', special: 'porte-bonheur' };
 export const MUR_DE_COULEUR = { yellow: 'ouest', red: 'est', green: 'sud', orange: 'nord' };
 export const BANDE = 2; // largeur des zones, en cases
 
@@ -41,12 +41,13 @@ export function casesObjet(o) {
 export const dansLaPiece = (piece, cases) => cases.every(([x, y]) => x >= 0 && y >= 0 && x < piece.largeur && y < piece.profondeur);
 
 // Couleurs des zones d'une case.
-export function zonesCase(piece, x, y, { orange = false } = {}) {
+// bande : largeur des zones (2, ou 1 pour un objet 1×1 dans la petite pièce de la GameCube).
+export function zonesCase(piece, x, y, { orange = false, bande = BANDE } = {}) {
   const z = [];
-  if (x < BANDE) z.push('yellow');
-  if (x >= piece.largeur - BANDE) z.push('red');
-  if (y >= piece.profondeur - BANDE) z.push('green');
-  if (orange && y < BANDE) z.push('orange');
+  if (x < bande) z.push('yellow');
+  if (x >= piece.largeur - bande) z.push('red');
+  if (y >= piece.profondeur - bande) z.push('green');
+  if (orange && y < bande) z.push('orange');
   return z;
 }
 

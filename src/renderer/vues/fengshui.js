@@ -3,7 +3,7 @@
 // Les pièces sont enregistrées dans le profil, une coche par pièce (voir lib/fengshui/simulateur.js).
 import { h, vider, image } from '../lib/dom.js';
 import { etat, donneesCategorie, planifierSauvegarde, surChangement } from '../lib/etat.js';
-import { calculer, grilleZones, REGLES, NOMS_COULEURS, empreinte } from '../lib/fengshui/index.js';
+import { calculer, calculerMaison, grilleZones, REGLES, NOMS_COULEURS, empreinte } from '../lib/fengshui/index.js';
 import {
   construireCatalogue, estUtile, pairesDe, taillesPiece, bornerPieceNh, NH_MIN, NH_MAX, peutPoser, poserSur, deplacer,
   premierePlaceLibre, versMoteur, remplirAuto, nouvellePiece, nouvelUid, elementDePiece, listerPieces, CATEGORIE,
@@ -11,14 +11,18 @@ import {
 } from '../lib/fengshui/simulateur.js';
 import { lancerBulles, premiereVisite } from './fengshui-aide.js';
 
-const CATEGORIES_POSABLES = ['meubles', 'tapis', 'gyroides', 'fossiles', 'art', 'outils', 'vetements', 'kk', 'photos', 'posters'];
+const CATEGORIES_POSABLES = ['meubles', 'tapis', 'gyroides', 'fossiles', 'art', 'outils', 'vetements', 'kk', 'photos', 'posters', 'poissons'];
 const JEUX_PIECE_PRINCIPALE = ['gc', 'ww', 'cf', 'nl'];
+// Jeux où les objets posés sur une table comptent avec certitude (Nookipedia pour City Folk, code du jeu pour la GameCube).
+const JEUX_TABLE_VERIFIEE = ['cf', 'gc'];
 const MAX_LISTE = 60;
 const AUTRES_COULEURS = { white: 'blanc', black: 'noir', gray: 'gris', brown: 'marron', beige: 'beige', blue: 'bleu', aqua: 'turquoise', pink: 'rose', purple: 'violet', colorful: 'multicolore', neutral: 'neutre' };
 const sansAccents = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
 const nomCouleur = c => NOMS_COULEURS[c] || AUTRES_COULEURS[c] || c;
 const texteCouleurs = paire => paire.map(nomCouleur).join(' + ');
+// Nombre signé, à la française : « +4 », « −2,5 », « 0 ».
+const signe = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${String(Math.abs(n)).replace('.', ',')}`;
 
 // Choix gardés le temps de la session (pièce affichée par jeu, recherche).
 const choix = { piece: {}, recherche: '', utiles: true, catalogue: false };
@@ -115,7 +119,9 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
   // ---------------------------------------------------------------- Plan de la pièce
   function plan(res) {
     const { largeur: L, profondeur: P } = courante.piece;
-    const zones = grilleZones(courante.piece, { orange: !!regle.orange });
+    // GameCube : dans la petite pièce, la zone n'a qu'une rangée pour les objets d'une case (dessinée ainsi).
+    const bande = regle.bande ? regle.bande(courante.piece) : undefined;
+    const zones = grilleZones(courante.piece, { orange: !!regle.orange, bande });
     const grille = h('div', { class: 'fs-grille', style: { aspectRatio: `${L} / ${P}`, gridTemplateColumns: `repeat(${L}, 1fr)`, gridTemplateRows: `repeat(${P}, 1fr)` } },
       zones.flatMap(ligne => ligne.map(z => h('div', { class: `fs-case${z.length ? ` fs-z-${[...z].sort().join('-')}` : ''}` }))));
     const parId = Object.fromEntries(res.objets.map(r => [r.id, r]));
@@ -124,7 +130,7 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
       const f = fiches[o.cle];
       const r = parId[o.uid] || { compte: false, raison: '', aVerifier: [] };
       const { l, p } = empreinte({ taille: f.t, rotation: o.rotation });
-      const verifs = [...(r.aVerifier || []), ...(o.sur && jeu.id !== 'cf' ? ['Objet posé sur une table : compté comme la case de la table (règle de City Folk).'] : [])];
+      const verifs = [...(r.aVerifier || []), ...(o.sur && !JEUX_TABLE_VERIFIEE.includes(jeu.id) ? ['Objet posé sur une table : compté comme la case de la table (règle de City Folk).'] : [])];
       const el = h('div', {
         class: `fs-objet ${r.compte ? 'ok' : 'ko'}${o.uid === selection ? ' choisi' : ''}${f.mural ? ' mural' : ''}${o.sur ? ' sur' : ''}`,
         style: { left: `${(o.x / L) * 100}%`, top: `${(o.y / P) * 100}%`, width: `${(l / L) * 100}%`, height: `${(p / P) * 100}%` },
@@ -141,7 +147,8 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
     return h('div', { class: 'fs-plan' },
       etiquette('n', 'Nord'),
       h('div', { class: 'fs-plan-milieu' }, etiquette('o', 'O'), grille, etiquette('e', 'E')),
-      etiquette('s', 'Sud'));
+      etiquette('s', 'Sud'),
+      bande === 1 ? h('p', { class: 'aide fs-note-zone' }, 'Petite pièce : la zone a 1 rangée pour les objets d’une case (dessinée), 2 rangées pour les plus grands.') : null);
   }
 
   // Glisser-déposer à la souris ou au doigt (Pointer Events). Un appui sans mouvement = choisir l'objet.
@@ -202,6 +209,23 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
         h('button', { class: 'bouton petit', onclick: () => { selection = null; dessiner(); } }, 'Fermer')));
   }
 
+  // ---------------------------------------------------------------- Toute la maison (GameCube, Wild World)
+  // Les pièces enregistrées de ce jeu cochées « Compter dans la maison » sont additionnées, comme le fait le jeu.
+  function blocMaison() {
+    if (!regle.toutesLesPieces) return null;
+    const comptees = piecesDuJeu().filter(p => p.piece.maison !== false);
+    const m = calculerMaison(jeu.id, comptees.map(p => ({ piece: p.piece, objets: versMoteur(p.piece, p.objets.filter(o => fiches[o.cle]), fiches, jeu.id) })));
+    const lignes = [h('h3', {}, 'Toute la maison'),
+      h('p', { class: 'aide' }, `${m.pieces} pièce${m.pieces > 1 ? 's' : ''} comptée${m.pieces > 1 ? 's' : ''} : ${comptees.map(p => p.nom).join(', ') || 'aucune'}.`)];
+    if (courante.piece.maison === false) lignes.push(h('p', { class: 'note' }, 'Cette pièce n’est pas comptée dans la maison.'));
+    if (regle.maxPieces && m.pieces > regle.maxPieces) lignes.push(h('p', { class: 'note verifier' }, `La maison n’a que ${regle.maxPieces} pièces dans ce jeu : décoche « Compter dans la maison » sur les pièces en trop (variantes).`));
+    if (jeu.id === 'gc') {
+      lignes.push(h('p', {}, h('strong', {}, `Chance argent : ${signe(m.argent)}`), ' · ', h('strong', {}, `Chance objets : ${signe(m.objets)}`), h('span', { class: 'aide' }, ' (20 au maximum)')));
+      if (m.objetsBrut > 40) lignes.push(h('p', { class: 'aide' }, `La chance objets est plafonnée : ${m.objetsBrut / 2} avant le plafond.`));
+    }
+    return h('div', { class: 'fs-maison' }, lignes);
+  }
+
   // ---------------------------------------------------------------- Résultats
   function resultats(res) {
     const blocs = [h('h2', {}, 'Résultat')];
@@ -218,9 +242,11 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
       blocs.push(h('p', {}, h('strong', {}, res.hha.points === null ? 'Bonus HRA : non indiqué pour ce jeu' : `Bonus HHA : ${res.hha.points} pts`),
         res.hha.points !== null ? h('span', { class: 'aide' }, ` (${res.hha.detail})`) : null, ' ', marqueVerif(res.hha.aVerifier)));
       if (!res.chance) blocs.push(h('p', { class: 'note' }, 'Pièce secondaire : pas de chance (seule la pièce principale compte).'));
-      else if (jeu.id === 'gc') blocs.push(h('p', {}, `Chance argent : ${res.chance.argent} · Chance objets : ${res.chance.objets} (20 au maximum)`));
+      else if (jeu.id === 'gc') blocs.push(h('p', {}, `Cette pièce : argent ${signe(res.chance.argent)} · objets ${signe(res.chance.objetsBrut / 2)}`));
       else if (jeu.id === 'ww') blocs.push(h('p', {}, `+${res.chance.clochettesEnPlus} clochettes sur les récompenses et les prix des villageois`));
       else if (jeu.id === 'cf') blocs.push(h('p', {}, `Rocher à clochettes : ${res.chance.huitiemeSac ? '8e sac débloqué ✔' : `8e sac à partir de 73 jaunes (encore ${73 - (res.points.yellow || 0)})`}`));
+      const maison = blocMaison();
+      if (maison) blocs.push(maison);
       if (res.effets.length) {
         blocs.push(h('h3', {}, 'Ce que ça change'), h('ul', { class: 'fs-effets' }, res.effets.map(e => h('li', {}, pastilleCouleur(e.couleur), ' ', e.texte, ' ',
           e.aVerifier ? marqueVerif(['les sources ne sont pas d’accord sur cet effet, ou une seule le donne (voir « Règles à vérifier »).']) : null))));
@@ -262,7 +288,9 @@ export async function afficherFengShui(conteneur, jeu, ouvrirAide) {
             h('select', { 'aria-label': 'Largeur (ouest-est)', onchange: e => changerPiece(bornerPieceNh({ ...p, largeur: e.target.value })) }, plage.map(n => h('option', { value: n, selected: p.largeur === n }, String(n)))),
             ' × ',
             h('select', { 'aria-label': 'Profondeur (nord-sud)', onchange: e => changerPiece(bornerPieceNh({ ...p, profondeur: e.target.value })) }, plage.map(n => h('option', { value: n, selected: p.profondeur === n }, String(n))))),
-        JEUX_PIECE_PRINCIPALE.includes(jeu.id) ? h('select', { 'aria-label': 'Pièce principale ou secondaire', onchange: e => modifier(() => { courante.piece = { ...courante.piece, principale: e.target.value === 'oui' }; }) },
+        regle.toutesLesPieces ? h('label', { class: 'fs-case-maison' }, h('input', { type: 'checkbox', checked: p.maison !== false,
+          onchange: e => modifier(() => { courante.piece = { ...courante.piece, maison: e.target.checked }; }) }), ' Compter dans la maison') : null,
+        JEUX_PIECE_PRINCIPALE.includes(jeu.id) && !regle.toutesLesPieces ? h('select', { 'aria-label': 'Pièce principale ou secondaire', onchange: e => modifier(() => { courante.piece = { ...courante.piece, principale: e.target.value === 'oui' }; }) },
           h('option', { value: 'oui', selected: p.principale }, 'Pièce principale'), h('option', { value: 'non', selected: !p.principale }, 'Pièce secondaire')) : null,
         h('button', { class: 'bouton petit principal', disabled: !objetsConnus().length, onclick: () => {
           modifier(() => { courante.objets = [...remplirAuto(jeu.id, courante.piece, objetsConnus(), fiches), ...courante.objets.filter(o => !fiches[o.cle])]; }, false);

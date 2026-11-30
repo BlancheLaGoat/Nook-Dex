@@ -779,3 +779,8 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .fs-bulle p { margin: 6px 0 10px; }
 .fs-bulle-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .fs-bulle-boutons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.fs-maison { margin: 10px 0; padding: 8px 10px; border-radius: var(--rayon-petit); background: var(--surface-2); }
+.fs-maison h3 { margin: 0 0 4px; font-size: 15px; }
+.fs-maison p { margin: 4px 0; }
+.fs-note-zone { margin: 4px 0 0; text-align: center; }
+.fs-case-maison { display: inline-flex; align-items: center; gap: 4px; }

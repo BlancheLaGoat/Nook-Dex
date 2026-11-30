@@ -25,13 +25,16 @@ test('zones : les 3 grilles de Nookipedia, case par case', async () => {
     'J J . . . . R R', 'J J . . . . R R', 'JV JV V V V V RV RV', 'JV JV V V V V RV RV']);
 });
 
-test('zones GameCube : orange au nord (2 rangées), déduit et marqué à vérifier', async () => {
-  const { grilleZones, REGLES } = await charger();
+test('zones GameCube (ac-decomp) : orange au nord, 2 rangées ; petite pièce : 1 rangée pour un objet 1×1', async () => {
+  const { grilleZones } = await charger();
   const g = grilleZones(piece(6), { orange: true });
   assert.deepStrictEqual(g[0][2], ['orange']);
   assert.deepStrictEqual(g[1][0].sort(), ['orange', 'yellow']);
   assert.deepStrictEqual(g[2][2], []);
-  assert.ok(REGLES.gc.aVerifier.some(t => /orange/i.test(t)));
+  // Petite pièce (4 × 4) : bande d'une case pour les objets 1×1 (le code fait foi, pas le commentaire du .h).
+  const p = grilleZones(piece(4), { orange: true, bande: 1 });
+  assert.deepStrictEqual(p[1][1], []);
+  assert.deepStrictEqual(p[0][1], ['orange']);
 });
 
 test('empreinte : la rotation échange largeur et profondeur', async () => {
@@ -161,47 +164,98 @@ test('NL : effet du vert marqué à vérifier (sources qui se contredisent)', as
   assert.ok(r.effets.some(e => e.couleur === 'green' && e.aVerifier));
 });
 
-// ---------------------------------------------------------------- GameCube
+// ---------------------------------------------------------------- GameCube (ac-decomp, m_huusui_room_ovl.c)
+// Barème par objet (argent / objets, valeurs finales) : jaune ouest 4/0, rouge est 0/4, orange nord 2/2, vert sud 2/2,
+// porte-bonheur partout 4/4. La chance objets est comptée en double (« brut »), plafonnée à 40 puis divisée par 2.
 
-test('GC : points par case (meuble 2×2 jaune à l’ouest = 4 cases × 4), à vérifier', async () => {
+test('GC : points par objet — un meuble vert 2×2 rapporte autant qu’un 1×1', async () => {
   const { calculer } = await charger();
-  const r = calculer('gc', piece(8), [obj('a', 0, 2, ['yellow'], { taille: '2x2' })]);
-  assert.equal(r.points.yellow, 16);
-  assert.equal(r.chance.argent, 16);
-  assert.ok(r.objets[0].aVerifier.some(t => /par case/.test(t)));
+  const petit = calculer('gc', piece(8), [obj('a', 3, 7, ['green'])]);
+  const grand = calculer('gc', piece(8), [obj('a', 3, 6, ['green'], { taille: '2x2' })]);
+  for (const r of [petit, grand]) { assert.equal(r.chance.argent, 2); assert.equal(r.chance.objetsBrut, 4); assert.equal(r.chance.objets, 2); }
+  assert.deepStrictEqual(grand.objets[0].aVerifier, []);
 });
 
-test('GC : objet spécial → compte n’importe où', async () => {
+test('GC : barème du jeu — jaune 4/0, rouge 0/4, orange 2/2, vert 2/2, porte-bonheur 4/4', async () => {
   const { calculer } = await charger();
-  const r = calculer('gc', piece(8), [obj('a', 4, 4, ['special'])]);
-  assert.equal(r.objets[0].compte, true);
-  assert.equal(r.chance.argent, 4);
-  assert.equal(r.chance.objets, 4);
+  const un = (c, x, y) => calculer('gc', piece(8), [obj('a', x, y, [c])]).chance;
+  assert.deepStrictEqual(un('yellow', 0, 3), { argent: 4, objetsBrut: 0, objets: 0 });
+  assert.deepStrictEqual(un('red', 7, 3), { argent: 0, objetsBrut: 8, objets: 4 });
+  assert.deepStrictEqual(un('orange', 3, 0), { argent: 2, objetsBrut: 4, objets: 2 });
+  assert.deepStrictEqual(un('green', 3, 7), { argent: 2, objetsBrut: 4, objets: 2 });
+  // Porte-bonheur : n'importe où, même au milieu, hors de toute zone.
+  assert.deepStrictEqual(un('special', 4, 4), { argent: 4, objetsBrut: 8, objets: 4 });
+  // Une couleur hors de sa zone ne rapporte rien (rouge à l'ouest).
+  assert.deepStrictEqual(un('red', 0, 3), { argent: 0, objetsBrut: 0, objets: 0 });
 });
 
-test('GC : chance objets plafonnée à 20 (5 objets rouges suffisent), arrondie au-dessus', async () => {
+test('GC : chance objets plafonnée à 40 AVANT la division par 2 (donc 20 au plus)', async () => {
   const { calculer } = await charger();
-  const rouges = Array.from({ length: 6 }, (_, i) => obj(`r${i}`, 7, i, ['red']));
-  assert.equal(calculer('gc', piece(8), rouges).chance.objets, 20);
+  const rouges = n => Array.from({ length: n }, (_, i) => obj(`r${i}`, 7, i, ['red']));
+  assert.equal(calculer('gc', piece(8), rouges(5)).chance.objets, 20);   // 40 → 20
+  const r = calculer('gc', piece(8), rouges(6));                          // 48 → plafonné à 40 → 20
+  assert.equal(r.chance.objetsBrut, 48);
+  assert.equal(r.chance.objets, 20);
+  // Un rouge et un vert : 8 + 4 = 12 → 6.
+  assert.equal(calculer('gc', piece(8), [obj('r', 7, 3, ['red']), obj('v', 3, 7, ['green'])]).chance.objets, 6);
 });
 
-test('GC : objet tourné vers le mur → −2,5 chance objets et −10 chance argent ; minimums −30 et −80', async () => {
+test('GC : tourné vers le mur — −10 argent et −5 objets bruts (−2,5), même sans couleur ; pas de minimum', async () => {
   const { calculer } = await charger();
-  // rotation 180 = face au nord ; posé contre le mur nord (y = 0).
   const r = calculer('gc', piece(8), [obj('a', 4, 0, [], { face: true, rotation: 180 })]);
-  assert.equal(r.chance.objets, -2);
-  assert.equal(r.chance.argent, -10);
+  assert.deepStrictEqual(r.chance, { argent: -10, objetsBrut: -5, objets: -2 });
+  // Pas de minimum dans le code du jeu.
   const beaucoup = Array.from({ length: 20 }, (_, i) => obj(`f${i}`, 4, 0, [], { face: true, rotation: 180 }));
   const r2 = calculer('gc', piece(8), beaucoup);
-  assert.equal(r2.chance.objets, -30);
-  assert.equal(r2.chance.argent, -80);
+  assert.equal(r2.chance.argent, -200);
+  assert.equal(r2.chance.objets, -50);
 });
 
-test('GC : objet sans face ou pas contre le mur → pas de pénalité', async () => {
+test('GC : rotation du jeu (0 sud, 1 est, 2 nord, 3 ouest) — un test par mur', async () => {
+  const { calculer, rotationJeu } = await charger();
+  // Notre rotation (0 sud, 90 ouest, 180 nord, 270 est) vers celle du jeu.
+  assert.deepStrictEqual([0, 90, 180, 270].map(rotationJeu), [0, 3, 2, 1]);
+  const malus = (x, y, rotation) => calculer('gc', piece(6), [obj('a', x, y, [], { face: true, rotation })]).chance.argent;
+  assert.equal(malus(2, 5, 0), -10);    // contre le mur sud, regarde le sud
+  assert.equal(malus(5, 2, 270), -10);  // contre le mur est, regarde l'est
+  assert.equal(malus(2, 0, 180), -10);  // contre le mur nord, regarde le nord
+  assert.equal(malus(0, 2, 90), -10);   // contre le mur ouest, regarde l'ouest
+  assert.equal(malus(0, 2, 270), 0);    // contre le mur ouest mais regarde l'est
+  assert.equal(malus(2, 2, 180), 0);    // pas contre un mur
+});
+
+test('GC : objet de plusieurs cases — au moins 2 cases contre le mur pour le malus', async () => {
   const { calculer } = await charger();
-  const r = calculer('gc', piece(8), [obj('a', 4, 3, [], { face: true, rotation: 180 }), obj('b', 4, 0, [], { rotation: 180 })]);
-  assert.equal(r.chance.objets, 0);
-  assert.equal(r.chance.argent, 0);
+  // 2×1 le long du mur ouest, tourné (2 cases contre le mur) : malus. En travers (1 case contre le mur) : rien.
+  assert.equal(calculer('gc', piece(6), [obj('a', 0, 2, [], { face: true, taille: '2x1', rotation: 90 })]).chance.argent, -10);
+  assert.equal(calculer('gc', piece(6), [obj('a', 0, 2, [], { face: true, taille: '2x1', rotation: 0 })]).chance.argent, 0);
+});
+
+test('GC : petite pièce — 1 rangée pour un objet 1×1, 2 rangées pour les plus grands', async () => {
+  const { calculer } = await charger();
+  assert.equal(calculer('gc', piece(4), [obj('a', 1, 1, ['yellow'])]).chance.argent, 0);                  // 2e colonne : hors zone
+  assert.equal(calculer('gc', piece(4), [obj('a', 0, 1, ['yellow'])]).chance.argent, 4);                  // 1re colonne
+  assert.equal(calculer('gc', piece(4), [obj('a', 0, 1, ['yellow'], { taille: '2x2' })]).chance.argent, 4); // 2×2 sur 2 colonnes
+});
+
+test('GC : objet posé sur une table — compté avec sa propre case', async () => {
+  const { calculer } = await charger();
+  const r = calculer('gc', piece(6), [obj('t', 2, 5, [], { table: true }), obj('v', 2, 5, ['green'], { surTable: 't' })]);
+  assert.equal(r.chance.argent, 2);
+});
+
+test('GC : toutes les pièces comptent (principale, étage, sous-sol), plafond sur le total', async () => {
+  const { calculerMaison } = await charger();
+  const rouges = (n, x) => Array.from({ length: n }, (_, i) => obj(`r${x}${i}`, x, i, ['red']));
+  const m = calculerMaison('gc', [
+    { piece: piece(8), objets: [obj('j', 0, 3, ['yellow']), ...rouges(3, 7)] },
+    { piece: piece(6), objets: [obj('j2', 0, 3, ['yellow']), ...rouges(3, 5)] },
+    { piece: piece(8), objets: [obj('s', 4, 4, ['special'])] },
+  ]);
+  assert.equal(m.argent, 12);           // 4 + 4 + 4
+  assert.equal(m.objetsBrut, 56);       // 24 + 24 + 8
+  assert.equal(m.objets, 20);           // plafond 40 sur le total, puis ÷ 2
+  assert.equal(m.pieces, 3);
 });
 
 // ---------------------------------------------------------------- New Horizons

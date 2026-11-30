@@ -2,32 +2,48 @@
 
 Le simulateur n'invente aucune règle. Quand les sources manquent ou se contredisent, il garde la lecture la plus
 probable, la marque « à vérifier » (dans les données du moteur, dans les résultats et dans le tutoriel) et la liste ici.
+Quand le code du jeu est public, c'est **le code qui fait foi**.
 
 Sources :
-- **Nookipedia**, « Fêng shui » (source principale, CC BY-SA) : https://nookipedia.com/wiki/F%C3%AAng_shui
-- **Ancienne page Nookipedia** « Feng Shui » : la chance ne vaut que pour la première pièce de la maison.
+- **Décompilation ac-decomp** (ACreTeam, CC0) : https://github.com/ACreTeam/ac-decomp — règles GameCube
+  (`src/game/m_huusui_room_ovl.c`, `include/m_huusui_room.h`, table `src/game/m_huusui_room_ovl_data.inc`), commit 986dce2.
+- **Nookipedia**, « Fêng shui » (source principale pour les autres jeux, CC BY-SA) : https://nookipedia.com/wiki/F%C3%AAng_shui
+- **Ancienne page Nookipedia** « Feng Shui » : la chance ne vaut que pour la première pièce de la maison (contredit par le code pour la GameCube).
 - **Wiki Animal Crossing FR** (Fandom), « Feng Shui » (CC BY-SA) : texte fourni à la main (la page renvoie une erreur 402).
 - **gamerjournalist.com** (source secondaire) : New Horizons, toutes les pièces, 1 500 pts au maximum par pièce.
-- Couleurs, tailles et pose des objets : tableurs de la communauté (voir `scripts/fengshui.js`).
+- Couleurs, tailles et pose des objets : tableurs de la communauté ; GameCube : couleur et « face » tirées de la table du jeu (voir `scripts/fengshui.js`).
 
 Règles du moteur : `src/renderer/lib/fengshui/` (un fichier par jeu). Tests : `tests/fengshui.test.js`.
+
+## Résolu grâce au code du jeu
+
+### GameCube (ac-decomp, `m_huusui_room_ovl.c`)
+
+| Point | Avant | Ce que dit le code |
+|---|---|---|
+| Points par objet ou par case | Par case (lecture de Nookipedia) | **Par objet** : les autres cases d'un meuble sont réservées (pas des meubles), le calcul est fait une fois par meuble. |
+| Barème (argent / objets, valeurs finales) | 4, 4, 2, 2, 4 « points » | Jaune ouest 4 / 0 ; rouge est 0 / 4 ; orange nord 2 / 2 ; vert sud 2 / 2 ; porte-bonheur n'importe où 4 / 4. La chance objets est comptée en double (8, 4…), **plafonnée à 40 puis divisée par 2** (arrondie au-dessus) : 20 au plus. Argent sans plafond. |
+| Minimums −80 / −30 (Nookipedia) | Appliqués | **Aucun minimum** dans le code. |
+| Pièces | Première pièce seulement | **Toutes** : pièce principale + étage + sous-sol, additionnés avant le plafond. |
+| Zone orange | Déduite, à vérifier | **Confirmée** : 2 rangées au nord (`mHsRm_WALL_NTH`). |
+| Taille des zones | 2 rangées partout | 2 rangées dans les pièces moyenne, grande, l'étage et le sous-sol ; **petite pièce : 1 rangée pour un objet d'une case, 2 pour les plus grands** (le commentaire du `.h` dit l'inverse ; le code fait foi). Toutes les cases de l'objet dans la zone ; un coin compte pour les deux murs. |
+| Tourné vers le mur | Collé au mur, à vérifier | −10 argent et −5 objets bruts (−2,5) si l'objet a une **face** (table du jeu), est **entièrement dans une zone** (même sans couleur), **collé au mur** (1re rangée ou colonne ; au moins 2 cases contre le mur pour un objet de plusieurs cases) et **tourné vers ce mur** (rotation du jeu : 0 sud, 1 est, 2 nord, 3 ouest). |
+| Objets sur une table | Comptés comme la case de la table, à vérifier | **Comptés**, avec leur propre case (couche secondaire). |
+| Couleurs et faces | Tableur (157 objets colorés) | **Table du jeu** : 190 meubles colorés, 203 avec une face. 165 colorés sont reliés à nos objets (156 meubles, 4 ballons, 5 modèles de poissons) ; les 25 autres sont des objets « dummy » de la version japonaise (kadomatsu, daruma, chat porte-bonheur…), absents de la version européenne. |
 
 ## Contradictions entre les sources
 
 | Jeu | Point | Ce que disent les sources | Ce que fait le simulateur |
 |---|---|---|---|
-| GameCube | Katrina | Nookipedia dit qu'elle **enlève** 50 (argent) et 30 (objets), puis plus bas qu'elle en **ajoute** 100 et 30. | Non calculé. |
+| GameCube | Katrina | Nookipedia dit qu'elle **enlève** 50 (argent) et 30 (objets), puis plus bas qu'elle en **ajoute** 100 et 30. Ce n'est pas dans le calcul du feng shui du jeu. | Non calculé. |
 | Wild World | Effet du vert | Tableau de Nookipedia : « chance objets ». Texte : « comme le rouge et le jaune ». | Chance objets. |
 | New Leaf | Effet du vert | Tableau de Nookipedia : « argent et objets ». Effets listés (Nookipedia et wiki FR) : seulement des objets. | Objets. |
-| GameCube | Points par objet ou par case | Tableau : « 4 points » ; texte : « earns luck for each space that it occupies ». | Par case occupée. |
 
 ## Informations absentes des sources
 
 | Jeu | Point | Ce que fait le simulateur |
 |---|---|---|
-| GameCube | Forme de la zone orange (pas de schéma) | 2 rangées au nord, coins partagés avec le jaune et le rouge (déduit de « comme le vert en bas »). |
-| GameCube | « Tourné vers le mur » : l'objet doit-il être **collé au mur** qu'il regarde, ou suffit-il qu'il regarde un mur, même de loin ? | L'objet (qui a une face, d'après le tableur) doit être collé au mur qu'il regarde. |
-| GameCube | Bonus HRA du feng shui | Aucun (non indiqué). |
+| GameCube | Bonus HRA du feng shui | Aucun (absent du calcul du feng shui du jeu ; le calcul HRA n'a pas été lu). |
 | Wild World | Objets bicolores (rouge/noir = 1, rouge/rouge = 2) | Appliqué (wiki FR, sans précision de jeu). |
 | New Leaf | Objets bicolores | Appliqué (wiki FR, sans précision de jeu). |
 | New Leaf | Objets de plusieurs cases | Doivent tenir entièrement dans la zone (règle de Wild World). |
@@ -38,4 +54,4 @@ Règles du moteur : `src/renderer/lib/fengshui/` (un fichier par jeu). Tests : `
 | New Horizons | « À 2 cases ou moins du mur » | L'objet compte si au moins une de ses cases est dans la bande de 2 cases. |
 | New Horizons | Objets de plafond | Ne comptent pas (près d'aucun mur). |
 | New Horizons | Objets muraux | Accrochés aux murs nord, ouest ou est seulement : pas de mur au sud (choix validé). Dans un coin du haut, mur ouest ou est par défaut, mur nord au choix. |
-| Tous sauf City Folk | Objets posés sur une table | Comptent comme la case de la table (règle de City Folk). |
+| Wild World, New Leaf, New Horizons | Objets posés sur une table | Comptent comme la case de la table (règle de City Folk). |
