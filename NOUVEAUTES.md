@@ -3,6 +3,22 @@
 Chaque version a sa partie, qui commence par « ## » suivi du numéro de version.
 Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page de la version sur GitHub.
 
+## 1.14.0
+
+### 🗺️ Carte de la ville (Wild World)
+Un nouvel écran **Carte de la ville** dans le menu « Outils » de Wild World : ouvre ta sauvegarde (.sav ou .dsv de DeSmuME) et vois ta ville **vue de dessus**, sans rien saisir.
+- Terrain (herbe, rivière, mer, falaises, pavés, bâtiments) et tout ce qu’il y a sur chaque case : arbres, arbres fruitiers (avec ou sans fruits), cèdres, cocotiers, souches, fleurs (arrosées ou fanées), mauvaises herbes, rochers, bâtiments, motifs, objets posés, déchets, objets enterrés et fossiles.
+- **Zoom et déplacement** à la souris (molette) ou au doigt (pincement), boutons + / − pour zoomer et ⤢ pour revoir toute la ville.
+- **Survole ou touche une case** pour savoir ce qu’il y a dessus, en français (acre, terrain, objet, « enterré »).
+- **Filtres** avec leur nombre : arbres, fleurs (et une couleur au choix), mauvaises herbes, objets enterrés, fossiles, le reste. Une **légende** explique chaque pictogramme.
+- Le dessin est fait par Nook Dex : aucune image du jeu.
+
+### 🌳 Arrosoir en or : remplir depuis ma sauvegarde
+Dans **Ville parfaite et arrosoir en or**, le bouton **Remplir depuis ma sauvegarde** compte, pour chacune de tes 16 acres, les arbres, les fleurs, les mauvaises herbes, les objets au sol, les déchets et la rafflesia, **comme le jeu**. Il donne la note et le rang de chaque acre, le rang de la ville, ce qui manque pour la ville parfaite (ou ce qu’il suffit d’enlever) et ★ les 8 acres les plus faciles à passer au rang 4.
+Ce bilan ne remplace pas ta carte saisie à la main.
+
+Ta sauvegarde n’est jamais modifiée, et la lecture n’est gardée que le temps de la session : rien n’est enregistré dans ton profil ni envoyé à la synchro.
+
 ## 1.13.0
 
 ### 💌 Amitié & photos (Wild World)

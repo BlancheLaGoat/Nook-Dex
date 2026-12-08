@@ -6,7 +6,7 @@ Nook Dex reprend quelques tables (pas seulement des faits) de projets sous licen
 
 https://github.com/oddnebula/leaflet-wild-world
 
-Repris dans Nook Dex : une partie de la table des caractères de Wild World (codes 0x40 et 0xC0 à 0xDF, js/data.js), dans `src/renderer/lib/sauvegarde-ww.js`. Les emplacements des données dans la sauvegarde (js/schema.js) sont des faits, réutilisés avec un code écrit pour Nook Dex.
+Repris dans Nook Dex : une partie de la table des caractères de Wild World (codes 0x40 et 0xC0 à 0xDF, js/data.js), dans `src/renderer/lib/sauvegarde-ww.js`. Pour la carte de la ville : la liste des objets (numéro, nom anglais, catégorie) et des types d’acres (js/data.js), reprise dans `data/ww/carte.json` par `scripts/carte-ww.js` (les noms affichés sont français), et les plages de numéros de la note des acres (js/perfect.js). Les emplacements des données dans la sauvegarde (js/schema.js) sont des faits, réutilisés avec un code écrit pour Nook Dex. Le dessin de la carte est fait par Nook Dex.
 
 ```
 
