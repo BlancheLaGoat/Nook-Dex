@@ -318,5 +318,11 @@ export function carteWW(octets) {
     const p = DEBUT_JOUEURS + n * TAILLE_JOUEUR, id = u16(s, p + 0x2280);
     return id !== 0 && id !== 0xFFFF ? nomDuJeu(s, p + 0x2282) : null;
   });
-  return { copie, acres, objets, enterres, joueurs };
+  // Villageois de chaque maison : la maison n° n (objet 0x5000 + n) est celle de la place n − 1 ; la fiche donne aussi
+  // la position de la maison (+ 0x6E8, + 0x6E9, décalées de 16). Vérifié sur une vraie ville européenne. null = place vide.
+  const maisons = Array.from({ length: 8 }, (_, place) => {
+    const b = VILLAGEOIS + place * TAILLE_VILLAGEOIS, id = s[b + 0x6CB];
+    return id === VIDE_VILLAGEOIS ? null : { place, id, x: s[b + 0x6E8] - 16, y: s[b + 0x6E9] - 16 };
+  });
+  return { copie, acres, objets, enterres, joueurs, maisons };
 }

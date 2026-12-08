@@ -9,7 +9,7 @@ Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page d
 Un nouvel écran **Carte de la ville** dans le menu « Outils » de Wild World : ouvre ta sauvegarde (.sav ou .dsv de DeSmuME) et vois ta ville **vue de dessus**, sans rien saisir.
 - Terrain (herbe, rivière, mer, falaises, pavés, bâtiments) et tout ce qu’il y a sur chaque case : arbres, arbres fruitiers (avec ou sans fruits), cèdres, cocotiers, souches, fleurs (arrosées ou fanées), mauvaises herbes, rochers, bâtiments, motifs, objets posés, déchets, objets enterrés et fossiles.
 - **Zoom et déplacement** à la souris (molette) ou au doigt (pincement), boutons + / − pour zoomer et ⤢ pour revoir toute la ville.
-- **Survole ou touche une case** pour savoir ce qu’il y a dessus, en français (acre, terrain, objet, « enterré »).
+- **Survole ou touche une case** pour savoir ce qu’il y a dessus, en français (acre, terrain, objet, « enterré »). Sur une maison, tu vois **quel villageois y habite**.
 - **Filtres** avec leur nombre : arbres, fleurs (et une couleur au choix), mauvaises herbes, objets enterrés, fossiles, le reste. Une **légende** explique chaque pictogramme.
 - Le dessin est fait par Nook Dex : aucune image du jeu.
 

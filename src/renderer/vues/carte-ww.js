@@ -125,13 +125,17 @@ function dessinerObjet(ctx, o, code, enterre, x, y, t) {
     case 'coquillage': rond(0.2, '#fff3e0', '#e57373'); break;
     case 'fruit': rond(0.2, '#ef5350', '#8d6e63'); break;
     case 'navet': rond(0.2, '#f3e5f5', '#8e24aa'); break;
-    default: carre(0.24, '#7e57c2', '#4527a0');
+    default:
+      if (/clochettes$/.test(o.fr)) rond(0.24, '#f9c74f', '#b8860b');                 // sac de clochettes
+      else if (code >= 0x1542 && code <= 0x1546) rond(0.18, '#a1887f', '#5d4037'); // glands
+      else carre(0.24, '#7e57c2', '#4527a0');
   }
 }
 
 export async function afficherCarteWW(conteneur) {
   vider(conteneur);
-  const donnees = await donneesCategorie('ww', 'carte');
+  const [donnees, amitie] = await Promise.all([donneesCategorie('ww', 'carte'), donneesCategorie('ww', 'amitie')]);
+  const nomsVillageois = new Map(((amitie && amitie.villageois) || []).map(v => [v.id, v.fr]));
   if (!donnees) { conteneur.append(h('p', { class: 'note' }, 'Les données de la carte sont introuvables.')); return () => {}; }
   // Un numéro absent de la liste (sauvegarde modifiée, objet oublié) reste visible : « objet inconnu ».
   const objet = code => donnees.objets[code] || { cat: 'objet', fr: `Objet inconnu (0x${code.toString(16)})`, src: 'nookdex' };
@@ -239,7 +243,10 @@ export async function afficherCarteWW(conteneur) {
     let quoi;
     if (!o) quoi = 'rien';
     else if (o.cat === 'occupe') quoi = 'case occupée (partie d’un bâtiment ou d’un objet)';
-    else if (o.cat === 'motif') quoi = `${o.fr} de ${(c.joueurs[o.joueur - 1]) || `l’habitant ${o.joueur}`}`;
+    else if (o.maison_villageois) {
+      const m = c.maisons && c.maisons[o.maison_villageois - 1];
+      quoi = m ? `Maison de ${nomsVillageois.get(m.id) || `villageois n° ${m.id}`}` : o.fr;
+    } else if (o.cat === 'motif') quoi = `${o.fr} de ${(c.joueurs[o.joueur - 1]) || `l’habitant ${o.joueur}`}`;
     else quoi = o.sansNom ? `${o.fr} (${o.en})` : o.fr;
     return [h('strong', {}, `Acre ${nomAcre(k.acre)}`), ` · case ${k.x + 1}, ${k.y + 1}`, a ? ` · ${a.fr}` : '',
       h('br'), terrain ? `${terrain.fr} : ` : '', h('strong', {}, quoi), k.enterre && o ? ' — enterré' : ''];
@@ -332,7 +339,8 @@ export async function afficherCarteWW(conteneur) {
       ['Souche', echantillon(parNom('Souche'))], ['Fleur', echantillon(0x00)], ['Fleur arrosée', echantillon(parNom('Tulipe rouge (arrosée)'))],
       ['Fleur fanée', echantillon(parNom('Tulipe rouge (fanée)'))], ['Mauvaise herbe', echantillon(0x21)],
       ['Rocher (cerclé : à clochettes)', echantillon(parNom('Rocher'))], ['Bâtiment', echantillon(0x5000)],
-      ['Motif posé', echantillon(0xA7)], ['Objet posé', echantillon(0x3000)], ['Déchet', echantillon(0x1320)],
+      ['Motif posé', echantillon(0xA7)], ['Objet posé', echantillon(0x3000)], ['Clochettes', echantillon(0x1492)],
+      ['Gland', echantillon(0x1542)], ['Déchet', echantillon(0x1320)],
       ['Objet enterré', echantillon(0x3000, true)], ['Fossile enterré', echantillon(FOSSILE, true)],
     ];
     const terrains = Object.entries(TERRAIN).map(([k, coul]) => [donnees.legende_terrain[k].fr, h('span', { class: 'cw-pastille', style: { background: coul } })]);
@@ -364,7 +372,7 @@ export async function afficherCarteWW(conteneur) {
             h('option', { value: cl, selected: cl === choix.couleur }, `${NOMS_COULEURS[cl] || cl} (${nb})`)))));
     corps.append(filtres, cadre, info, legende(),
       h('p', { class: 'aide' },
-        'Glisse pour te déplacer, molette ou pincement pour zoomer. Les maisons des villageois ne portent pas encore leur nom : le lien entre une maison et son habitant reste à vérifier sur une vraie sauvegarde. ',
+        'Glisse pour te déplacer, molette ou pincement pour zoomer. Survole une maison pour savoir quel villageois y habite. ',
         'Emplacements dans la sauvegarde et numéros des objets d’après Leaflet (oddnebula, licence MIT) ; dessin fait par Nook Dex.'));
     if (!observateur) {
       observateur = new ResizeObserver(() => dimensionner());

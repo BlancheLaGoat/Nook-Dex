@@ -151,6 +151,12 @@ function objetCarte(en, catL, jeu, dex) {
   return { ...o, cat: 'objet', fr: CATEGORIES_LEAFLET[catL] || 'Objet', sansNom: true, src: 'nookdex' };
 }
 
+// Libellé d'un type d'acre, sans le nombre de maisons de la variante du modèle (les maisons viennent de la sauvegarde).
+function libelleAcre(x) {
+  const sansMaisons = s => s.replace(/,\s*\d+\s*maisons?/g, '').replace(/\s*—?\s*aucune maison construite/g, '').trim();
+  return [sansMaisons(x.onglet_fr), sansMaisons(x.etiquette_fr)].filter(Boolean).join(' — ');
+}
+
 function principal() {
   const D = lireLeaflet();
   const langue = new Map(JSON.parse(fs.readFileSync(path.join(DOSSIER_SOURCES, 'cargo', 'ww_language_name.json'), 'utf8'))
@@ -174,7 +180,7 @@ function principal() {
   const acres = {};
   for (const [id, en, groupe] of D.acres) {
     const x = parId.get(id);
-    if (x) acres[id] = { en, fr: `${x.onglet_fr} — ${x.etiquette_fr}`, terrain: x.terrain.map(l => l.replace(/[Hh]/g, '.')) };
+    if (x) acres[id] = { en, fr: libelleAcre(x), terrain: x.terrain.map(l => l.replace(/[Hh]/g, '.')) };
     else {
       if (!ACRES_BORDURE[groupe]) throw new Error(`Acre sans modèle ni libellé : ${id} ${en} (${groupe})`);
       const [fr, bordure] = ACRES_BORDURE[groupe];

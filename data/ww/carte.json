@@ -141,7 +141,7 @@
  "acres": {
   "0": {
    "en": "NSE Fork #1",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┣",
+   "fr": "Bifurcation de rivière — forme ┣",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -163,7 +163,7 @@
   },
   "1": {
    "en": "NSE Fork #2",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┣",
+   "fr": "Bifurcation de rivière — forme ┣",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -185,7 +185,7 @@
   },
   "2": {
    "en": "EWS Fork #1",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┳",
+   "fr": "Bifurcation de rivière — forme ┳",
    "terrain": [
     "................",
     "................",
@@ -207,7 +207,7 @@
   },
   "3": {
    "en": "EWS Fork #2",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┳",
+   "fr": "Bifurcation de rivière — forme ┳",
    "terrain": [
     "................",
     "................",
@@ -229,7 +229,7 @@
   },
   "4": {
    "en": "EWS Fork #3",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┳",
+   "fr": "Bifurcation de rivière — forme ┳",
    "terrain": [
     "................",
     "................",
@@ -251,7 +251,7 @@
   },
   "5": {
    "en": "EWS Fork #4",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┳",
+   "fr": "Bifurcation de rivière — forme ┳",
    "terrain": [
     "................",
     "................",
@@ -273,7 +273,7 @@
   },
   "6": {
    "en": "EWN Fork #1",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┻",
+   "fr": "Bifurcation de rivière — forme ┻",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -295,7 +295,7 @@
   },
   "7": {
    "en": "EWN Fork #2",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┻",
+   "fr": "Bifurcation de rivière — forme ┻",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -317,7 +317,7 @@
   },
   "8": {
    "en": "WNS Fork #1",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┫",
+   "fr": "Bifurcation de rivière — forme ┫",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -339,7 +339,7 @@
   },
   "9": {
    "en": "WNS Fork #2",
-   "fr": "Bifurcation de rivière, 0 maison — forme ┫",
+   "fr": "Bifurcation de rivière — forme ┫",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -411,7 +411,7 @@
   },
   "20": {
    "en": "Grass #1",
-   "fr": "Prairie — aucune maison construite",
+   "fr": "Prairie",
    "terrain": [
     "................",
     "................",
@@ -433,7 +433,7 @@
   },
   "21": {
    "en": "Grass #2",
-   "fr": "Prairie — aucune maison construite",
+   "fr": "Prairie",
    "terrain": [
     "................",
     "................",
@@ -455,7 +455,7 @@
   },
   "22": {
    "en": "Grass #3",
-   "fr": "Prairie — aucune maison construite",
+   "fr": "Prairie",
    "terrain": [
     "................",
     "................",
@@ -477,7 +477,7 @@
   },
   "23": {
    "en": "Grass #4",
-   "fr": "Prairie — aucune maison construite",
+   "fr": "Prairie",
    "terrain": [
     "................",
     "................",
@@ -499,7 +499,7 @@
   },
   "24": {
    "en": "Grass #5 w/ Pond",
-   "fr": "Prairie — aucune maison construite",
+   "fr": "Prairie",
    "terrain": [
     "................",
     ".....R..........",
@@ -521,7 +521,7 @@
   },
   "25": {
    "en": "Grass #6 w/ Pond",
-   "fr": "Prairie — aucune maison construite",
+   "fr": "Prairie",
    "terrain": [
     "................",
     "................",
@@ -873,7 +873,7 @@
   },
   "41": {
    "en": "Beachfront #1",
-   "fr": "Mer, sans pont, 0 maison — sans rivière",
+   "fr": "Mer, sans pont — sans rivière",
    "terrain": [
     "................",
     "................",
@@ -895,7 +895,7 @@
   },
   "42": {
    "en": "Beachfront #2",
-   "fr": "Mer, sans pont, 0 maison — sans rivière",
+   "fr": "Mer, sans pont — sans rivière",
    "terrain": [
     "................",
     "................",
@@ -917,7 +917,7 @@
   },
   "43": {
    "en": "Beachfront #3",
-   "fr": "Mer, sans pont, 0 maison — sans rivière",
+   "fr": "Mer, sans pont — sans rivière",
    "terrain": [
     "................",
     "................",
@@ -939,7 +939,7 @@
   },
   "44": {
    "en": "Beachfront #4",
-   "fr": "Mer, sans pont, 0 maison — sans rivière",
+   "fr": "Mer, sans pont — sans rivière",
    "terrain": [
     "................",
     "................",
@@ -961,7 +961,7 @@
   },
   "45": {
    "en": "Beachfront w/ S River #1",
-   "fr": "Mer, sans pont, 0 maison — forme ┃",
+   "fr": "Mer, sans pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1005,7 +1005,7 @@
   },
   "47": {
    "en": "Beachfront w/ S River #2",
-   "fr": "Mer, sans pont, 0 maison — forme ┃",
+   "fr": "Mer, sans pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1049,7 +1049,7 @@
   },
   "49": {
    "en": "Beachfront w/ S River #3",
-   "fr": "Mer, sans pont, 0 maison — forme ┃",
+   "fr": "Mer, sans pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1093,7 +1093,7 @@
   },
   "51": {
    "en": "Beachfront w/ S River #4",
-   "fr": "Mer, sans pont, 0 maison — forme ┃",
+   "fr": "Mer, sans pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1137,7 +1137,7 @@
   },
   "53": {
    "en": "Beachfront w/ SE River #1",
-   "fr": "Mer, sans pont, 0 maison — forme ┗",
+   "fr": "Mer, sans pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1181,7 +1181,7 @@
   },
   "55": {
    "en": "Beachfront w/ SE River #2",
-   "fr": "Mer, sans pont, 0 maison — forme ┗",
+   "fr": "Mer, sans pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1225,7 +1225,7 @@
   },
   "57": {
    "en": "Beachfront w/ WS River #1",
-   "fr": "Mer, sans pont, 0 maison — forme ┓",
+   "fr": "Mer, sans pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -1269,7 +1269,7 @@
   },
   "59": {
    "en": "Beachfront w/ WS River #2",
-   "fr": "Mer, sans pont, 0 maison — forme ┓",
+   "fr": "Mer, sans pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -1313,7 +1313,7 @@
   },
   "61": {
    "en": "Beachfront w/ WN River #1",
-   "fr": "Mer, sans pont, 0 maison — forme ┛",
+   "fr": "Mer, sans pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1357,7 +1357,7 @@
   },
   "63": {
    "en": "Beachfront w/ WN River #2",
-   "fr": "Mer, sans pont, 0 maison — forme ┛",
+   "fr": "Mer, sans pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1401,7 +1401,7 @@
   },
   "65": {
    "en": "Beachfront w/ SE River #1",
-   "fr": "Mer, sans pont, 0 maison — forme ┏",
+   "fr": "Mer, sans pont — forme ┏",
    "terrain": [
     "................",
     "................",
@@ -1445,7 +1445,7 @@
   },
   "67": {
    "en": "Beachfront w/ SE River #2",
-   "fr": "Mer, sans pont, 0 maison — forme ┏",
+   "fr": "Mer, sans pont — forme ┏",
    "terrain": [
     "................",
     "................",
@@ -1582,7 +1582,7 @@
   },
   "74": {
    "en": "N-S #1",
-   "fr": "Rivière, sans pont, 0 maison — forme ┃",
+   "fr": "Rivière, sans pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1604,7 +1604,7 @@
   },
   "75": {
    "en": "N-S #1 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┃",
+   "fr": "Rivière, avec pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1626,7 +1626,7 @@
   },
   "76": {
    "en": "N-S #2",
-   "fr": "Rivière, sans pont, 0 maison — forme ┃",
+   "fr": "Rivière, sans pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1648,7 +1648,7 @@
   },
   "77": {
    "en": "N-S #2 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┃",
+   "fr": "Rivière, avec pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1670,7 +1670,7 @@
   },
   "78": {
    "en": "N-S #3",
-   "fr": "Rivière, sans pont, 0 maison — forme ┃",
+   "fr": "Rivière, sans pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1692,7 +1692,7 @@
   },
   "79": {
    "en": "N-S #3 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┃",
+   "fr": "Rivière, avec pont — forme ┃",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -1758,7 +1758,7 @@
   },
   "82": {
    "en": "E-W #1",
-   "fr": "Rivière, sans pont, 0 maison — forme ━",
+   "fr": "Rivière, sans pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1780,7 +1780,7 @@
   },
   "83": {
    "en": "E-W #1 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ━",
+   "fr": "Rivière, avec pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1802,7 +1802,7 @@
   },
   "84": {
    "en": "E-W #2",
-   "fr": "Rivière, sans pont, 0 maison — forme ━",
+   "fr": "Rivière, sans pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1824,7 +1824,7 @@
   },
   "85": {
    "en": "E-W #2 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ━",
+   "fr": "Rivière, avec pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1846,7 +1846,7 @@
   },
   "86": {
    "en": "E-W #3",
-   "fr": "Rivière, sans pont, 0 maison — forme ━",
+   "fr": "Rivière, sans pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1868,7 +1868,7 @@
   },
   "87": {
    "en": "E-W #3 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ━",
+   "fr": "Rivière, avec pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1934,7 +1934,7 @@
   },
   "90": {
    "en": "E-W #6",
-   "fr": "Rivière, sans pont, 0 maison — forme ━",
+   "fr": "Rivière, sans pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1956,7 +1956,7 @@
   },
   "91": {
    "en": "E-W #6 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ━",
+   "fr": "Rivière, avec pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -1978,7 +1978,7 @@
   },
   "92": {
    "en": "E-W #7",
-   "fr": "Rivière, sans pont, 0 maison — forme ━",
+   "fr": "Rivière, sans pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -2000,7 +2000,7 @@
   },
   "93": {
    "en": "E-W #7 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ━",
+   "fr": "Rivière, avec pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -2022,7 +2022,7 @@
   },
   "94": {
    "en": "E-W #8",
-   "fr": "Rivière, sans pont, 0 maison — forme ━",
+   "fr": "Rivière, sans pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -2044,7 +2044,7 @@
   },
   "95": {
    "en": "E-W #8 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ━",
+   "fr": "Rivière, avec pont — forme ━",
    "terrain": [
     "................",
     "................",
@@ -2110,7 +2110,7 @@
   },
   "98": {
    "en": "N-E #1",
-   "fr": "Rivière, sans pont, 0 maison — forme ┗",
+   "fr": "Rivière, sans pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2132,7 +2132,7 @@
   },
   "99": {
    "en": "N-E #1 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┗",
+   "fr": "Rivière, avec pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2154,7 +2154,7 @@
   },
   "100": {
    "en": "N-E #2",
-   "fr": "Rivière, sans pont, 0 maison — forme ┗",
+   "fr": "Rivière, sans pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     "......~~~~~.....",
@@ -2176,7 +2176,7 @@
   },
   "101": {
    "en": "N-E #2 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┗",
+   "fr": "Rivière, avec pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     "......~~~~~.....",
@@ -2198,7 +2198,7 @@
   },
   "102": {
    "en": "N-E #3",
-   "fr": "Rivière, sans pont, 0 maison — forme ┗",
+   "fr": "Rivière, sans pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2220,7 +2220,7 @@
   },
   "103": {
    "en": "N-E #3 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┗",
+   "fr": "Rivière, avec pont — forme ┗",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2286,7 +2286,7 @@
   },
   "106": {
    "en": "S-W #1",
-   "fr": "Rivière, sans pont, 0 maison — forme ┓",
+   "fr": "Rivière, sans pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -2308,7 +2308,7 @@
   },
   "107": {
    "en": "S-W #1 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┓",
+   "fr": "Rivière, avec pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -2330,7 +2330,7 @@
   },
   "108": {
    "en": "S-W #2",
-   "fr": "Rivière, sans pont, 0 maison — forme ┓",
+   "fr": "Rivière, sans pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -2352,7 +2352,7 @@
   },
   "109": {
    "en": "S-W #2 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┓",
+   "fr": "Rivière, avec pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -2374,7 +2374,7 @@
   },
   "110": {
    "en": "S-W #3",
-   "fr": "Rivière, sans pont, 0 maison — forme ┓",
+   "fr": "Rivière, sans pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -2396,7 +2396,7 @@
   },
   "111": {
    "en": "S-W #3 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┓",
+   "fr": "Rivière, avec pont — forme ┓",
    "terrain": [
     "................",
     "................",
@@ -2462,7 +2462,7 @@
   },
   "114": {
    "en": "N-W #1",
-   "fr": "Rivière, sans pont, 0 maison — forme ┛",
+   "fr": "Rivière, sans pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2484,7 +2484,7 @@
   },
   "115": {
    "en": "N-W #1 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┛",
+   "fr": "Rivière, avec pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2506,7 +2506,7 @@
   },
   "116": {
    "en": "N-W #2",
-   "fr": "Rivière, sans pont, 0 maison — forme ┛",
+   "fr": "Rivière, sans pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2528,7 +2528,7 @@
   },
   "117": {
    "en": "N-W #2 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┛",
+   "fr": "Rivière, avec pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2550,7 +2550,7 @@
   },
   "118": {
    "en": "N-W #3",
-   "fr": "Rivière, sans pont, 0 maison — forme ┛",
+   "fr": "Rivière, sans pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2572,7 +2572,7 @@
   },
   "119": {
    "en": "N-W #3 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┛",
+   "fr": "Rivière, avec pont — forme ┛",
    "terrain": [
     ".......~~~~.....",
     ".......~~~~.....",
@@ -2638,7 +2638,7 @@
   },
   "122": {
    "en": "S-E #1",
-   "fr": "Rivière, sans pont, 0 maison — forme ┏",
+   "fr": "Rivière, sans pont — forme ┏",
    "terrain": [
     "................",
     "...............R",
@@ -2660,7 +2660,7 @@
   },
   "123": {
    "en": "S-E #1 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┏",
+   "fr": "Rivière, avec pont — forme ┏",
    "terrain": [
     "................",
     "................",
@@ -2682,7 +2682,7 @@
   },
   "124": {
    "en": "S-E #2",
-   "fr": "Rivière, sans pont, 0 maison — forme ┏",
+   "fr": "Rivière, sans pont — forme ┏",
    "terrain": [
     "................",
     "................",
@@ -2704,7 +2704,7 @@
   },
   "125": {
    "en": "S-E #2 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┏",
+   "fr": "Rivière, avec pont — forme ┏",
    "terrain": [
     "................",
     "................",
@@ -2726,7 +2726,7 @@
   },
   "126": {
    "en": "S-E #3",
-   "fr": "Rivière, sans pont, 0 maison — forme ┏",
+   "fr": "Rivière, sans pont — forme ┏",
    "terrain": [
     "................",
     "................",
@@ -2748,7 +2748,7 @@
   },
   "127": {
    "en": "S-E #3 w/ Bridge",
-   "fr": "Rivière, avec pont, 0 maison — forme ┏",
+   "fr": "Rivière, avec pont — forme ┏",
    "terrain": [
     "................",
     "................",

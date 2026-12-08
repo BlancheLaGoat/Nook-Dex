@@ -209,3 +209,30 @@ test('vraie sauvegarde : 16 acres de ville connues, avec un terrain ; tous les o
   for (const id of ville) assert.ok(carte.acres[id] && carte.acres[id].terrain, `acre ${id} sans terrain`);
   for (const code of new Set(c.objets)) assert.ok(carte.objets[code], `objet 0x${code.toString(16)} inconnu`);
 });
+
+// Maisons des villageois : la maison n° n de la carte (0x5000 + n) est celle du villageois de la place n − 1, et sa fiche
+// donne la position de la maison (+0x6E8, +0x6E9, décalées de 16). Vérifié sur une vraie ville européenne.
+test('carteWW : villageois de chaque maison (numéro d’espèce, place vide = null)', async () => {
+  const { carteWW } = await chargerSave();
+  const c = carteWW(villeCarte(s => {
+    for (let p = 0; p < 8; p++) s[0x8A3C + p * 0x700 + 0x6CB] = 0xFF;
+    s[0x8A3C + 2 * 0x700 + 0x6CB] = 113;
+    s[0x8A3C + 2 * 0x700 + 0x6E8] = 16 + 11; s[0x8A3C + 2 * 0x700 + 0x6E9] = 16 + 51;
+  }));
+  assert.strictEqual(c.maisons.length, 8);
+  assert.deepStrictEqual(c.maisons[2], { place: 2, id: 113, x: 11, y: 51 });
+  assert.strictEqual(c.maisons[0], null);
+});
+
+test('vraie sauvegarde : chaque maison 0x5001–0x5008 de la carte est à la position notée dans la fiche du villageois', { skip: !VRAIE && 'NOOKDEX_SAVE_WW non défini' }, async () => {
+  const { carteWW } = await chargerSave();
+  const { caseCarte } = await chargerCarte();
+  const c = carteWW(fs.readFileSync(VRAIE));
+  let n = 0;
+  for (const m of c.maisons) {
+    if (!m) continue;
+    assert.strictEqual(caseCarte(c, m.x, m.y).code, 0x5001 + m.place, `place ${m.place}`);
+    n++;
+  }
+  assert.ok(n > 0);
+});
