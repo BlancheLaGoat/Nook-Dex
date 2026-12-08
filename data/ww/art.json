@@ -314,31 +314,6 @@
   "musee": true
  },
  {
-  "id": "portrait",
-  "nom": {
-   "fr": "Portrait",
-   "en": "Portrait"
-  },
-  "image": "https://dodo.ac/np/images/b/b2/Portrait_WW_Model.png",
-  "prix": {
-   "achat": null,
-   "vente": 50
-  },
-  "sources": [
-   "Cathie",
-   "Kaitlin"
-  ],
-  "sous": "Tableau",
-  "faux": {
-   "image": null,
-   "indiscernable": true
-  },
-  "notes": [
-   "Dans ce jeu, Rounard vend des œuvres qui peuvent être vraies ou fausses au hasard, et rien ne permet de les distinguer à l'œil : on ne le découvre qu'en la proposant au musée."
-  ],
-  "musee": true
- },
- {
   "id": "quaint-painting",
   "nom": {
    "fr": "Vermeer",

@@ -2,6 +2,7 @@
 // Les calculs (code, chiffrement, fusion, serveur) sont dans lib/synchro.js.
 import { h, vider, notifier, confirmer } from '../lib/dom.js';
 import { etat, signaler, sauvegarderMaintenant, planifierSauvegarde, surChangement } from '../lib/etat.js';
+import { migrerProfil } from '../lib/migrations.js';
 import {
   synchroniser, nouveauCode, normaliserCode, codeLisible, supprimerEnLigne, versSynchro, fusionnerProfil, empreinte, CHAMPS_PROFIL,
   urlDirect, ID_APPAREIL,
@@ -87,6 +88,7 @@ async function appliquerAuProfilOuvert(resultat, memo) {
   for (const c of CHAMPS_PROFIL) { if (final[c] === undefined) delete etat.profil[c]; else etat.profil[c] = final[c]; }
   etat.profil.elements = final.elements;
   if (empreinte(final) !== empreinte(fusion)) planifierSauvegarde();   // coché pendant la synchro : renvoyé la prochaine fois
+  if (migrerProfil(etat.profil)) planifierSauvegarde();                 // une ancienne coche arrivée d'un appareil pas à jour
 }
 
 async function lancer({ manuel = false, doitExister = false } = {}) {

@@ -5762,6 +5762,22 @@
   ]
  },
  {
+  "id": "portrait",
+  "nom": {
+   "fr": "Portrait",
+   "en": "Portrait"
+  },
+  "image": "https://dodo.ac/np/images/b/b2/Portrait_WW_Model.png",
+  "prix": {
+   "achat": null,
+   "vente": 50
+  },
+  "sources": [
+   "Cathie",
+   "Kaitlin"
+  ]
+ },
+ {
   "id": "picnic-table",
   "nom": {
    "fr": "Table pic-nic",

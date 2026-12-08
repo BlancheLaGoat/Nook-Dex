@@ -153,8 +153,11 @@ async function main() {
 
   // Art : dans Wild World, les tableaux sont des meubles (catégorie « Painting »).
   // Les faux existent mais sont identiques aux vrais : impossible de les distinguer.
+  // Le « Portrait » (objet 0x3850, cadeau de Cathie et Kaitlin) est rangé parmi les tableaux par Nookipedia, mais
+  // c'est un meuble : le musée n'a que 20 tableaux (liste de Leaflet, js/data.js, et vraie sauvegarde au musée complet).
   const meubles = await c('ww_furniture');
-  cats.art = objets(meubles.filter(l => l.category === 'Painting'), {
+  const estTableau = l => l.category === 'Painting' && l.identifier !== 'portrait';
+  cats.art = objets(meubles.filter(estTableau), {
     frDe: (l, nom) => frObjet(nom),
     complement: (l, e) => {
       e.sous = 'Tableau';
@@ -163,7 +166,7 @@ async function main() {
       e.musee = true;
     },
   });
-  cats.meubles = objets(meubles.filter(l => l.category !== 'Painting'), { frDe: (l, nom) => frObjet(nom) || frObjet(l.identifier) });
+  cats.meubles = objets(meubles.filter(l => !estTableau(l)), { frDe: (l, nom) => frObjet(nom) || frObjet(l.identifier) });
 
   const interieur = await c('ww_interior');
   cats['papiers-peints'] = objets(interieur.filter(l => l.category === 'Wallpaper'), { frDe: (l, nom) => frObjet(nom) });

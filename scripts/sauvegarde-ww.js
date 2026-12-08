@@ -118,7 +118,7 @@ async function principal() {
       if (o.nom === 'Garbage' || j === 'Flowers' || /\(fake\)$|^Forged Painting$/.test(o.nom)) continue;
       if (['Shirts', 'Umbrellas', 'Hats', 'Glasses/Masks'].includes(j)) cat = 'vetements';
       else if (fossiles.has(o.nom)) cat = 'fossiles';
-      else if (o.n >= 0x3850 && o.n <= 0x38E0 && /Painting$|^Portrait$/.test(o.nom)) cat = 'art';
+      else if (o.n >= 0x3850 && o.n <= 0x38E0 && /Painting$/.test(o.nom)) cat = 'art';
       else if (/oid$/.test(o.nom)) cat = 'gyroides';
       else if (/'s Pic$/i.test(o.nom)) cat = 'photos';
       else cat = 'meubles';

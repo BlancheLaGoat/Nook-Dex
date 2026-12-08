@@ -27,6 +27,10 @@ Ta sauvegarde n'est jamais modifiée, et rien n'est gardé quand tu quittes Nook
 ### 💾 Import Wild World
 - Quand les deux copies de la sauvegarde sont valides, Nook Dex lit maintenant **la même copie que le jeu** (la 2 si elles ont le même numéro de génération, sinon la 1). Les caractères spéciaux des noms (« » ★ ♪…) s'affichent aussi.
 
+### 🖼️ Wild World : le Portrait est un meuble
+- Le **Portrait** (cadeau de Cathie et Kaitlin) était rangé parmi les œuvres d'art. C'est un meuble : il est maintenant dans les **Meubles**, et les œuvres comptent **20 tableaux**, comme le musée du jeu.
+- Si tu l'avais coché comme œuvre, ta coche est reportée sur le meuble Portrait. L'import de sauvegarde le coche aussi grâce à ton catalogue.
+
 ## 1.12.0
 
 ### ☯️ Nouveau simulateur de feng shui

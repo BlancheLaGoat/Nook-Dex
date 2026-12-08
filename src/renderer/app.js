@@ -2,9 +2,10 @@
 import { h, vider, notifier } from './lib/dom.js';
 import {
   etat, jeuActif, maintenant, surChangement, signaler, chargerToutLeJeu, chargerRarete, chargerCodes, donneesChargees,
-  enregistrerReglages, appliquerTheme, sauvegarderMaintenant, sauvegardeEnAttente,
+  enregistrerReglages, appliquerTheme, sauvegarderMaintenant, sauvegardeEnAttente, planifierSauvegarde,
 } from './lib/etat.js';
 import { progression } from './lib/filtres.js';
+import { migrerProfil } from './lib/migrations.js';
 import { afficherAccueil } from './vues/accueil.js';
 import { afficherCollection } from './vues/collection.js';
 import { fermerFiche } from './vues/fiche.js';
@@ -208,6 +209,7 @@ async function choisirProfil(id) {
   const jeu = etat.jeux.find(j => j.id === p.jeu);
   if (!jeu || !jeu.disponible) { notifier("Ce jeu n'est pas encore disponible dans cette version de Nook Dex.", 'erreur'); return; }
   etat.profil = p;
+  if (migrerProfil(p)) planifierSauvegarde();   // coches d'entrées qui ont changé de catégorie (lib/migrations.js)
   etat.filtres = {};
   await chargerToutLeJeu(jeu);
   await chargerRarete(jeu.id);

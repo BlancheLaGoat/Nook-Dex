@@ -272,3 +272,67 @@ test('vraie sauvegarde : voisins, Lucie « snoooink », Pécan ancien voisin à 
   const m = souvenirDuJoueur(v.echange, blanche);
   assert.deepStrictEqual([m.amitie, m.photo, m.surnom, etatAmitie(m)], [127, true, 'Cuty', 'obtenue']);
 });
+
+test('musée de Wild World : 20 tableaux, sans le Portrait (meuble 0x3850, rangé dans les meubles)', () => {
+  const art = require(path.join(RACINE, 'data', 'ww', 'art.json'));
+  const meubles = require(path.join(RACINE, 'data', 'ww', 'meubles.json'));
+  assert.strictEqual(art.filter(e => e.musee).length, 20);
+  assert.strictEqual(corr.musee.art.length, 20);
+  assert.ok(!art.some(e => e.id === 'portrait'));
+  assert.ok(meubles.some(e => e.id === 'portrait'));
+  assert.deepStrictEqual(corr.catalogue.find(c => c.id === 'portrait'), { bit: 532, categorie: 'meubles', id: 'portrait' });
+});
+
+// Le dossier leaflet/ (save editor, licence MIT) n'est pas dans le dépôt : test sauté s'il manque.
+test('Wild World : chaque pièce des listes de Leaflet (ordre de la sauvegarde) a sa fiche dans le dex', { skip: !require('fs').existsSync(path.join(RACINE, 'leaflet', 'js', 'data.js')) && 'dossier leaflet/ absent' }, () => {
+  const fs = require('fs');
+  const texte = fs.readFileSync(path.join(RACINE, 'leaflet', 'js', 'data.js'), 'utf8');
+  const D = JSON.parse(texte.slice(texte.indexOf('{'), texte.lastIndexOf('}') + 1));
+  const listes = {
+    fossiles: D.fossils, poissons: D.critters.fish.map(c => c.name), insectes: D.critters.bugs.map(c => c.name), art: D.paintings,
+  };
+  const simple = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const [cat, noms] of Object.entries(listes)) {
+    const fiches = new Map(require(path.join(RACINE, 'data', 'ww', `${cat}.json`)).map(e => [e.id, e]));
+    assert.strictEqual(corr.musee[cat].length, noms.length, cat);
+    noms.forEach((nom, i) => {
+      const e = fiches.get(corr.musee[cat][i]);
+      assert.ok(e, `${cat} n° ${i} (${nom}) : pas de fiche`);
+      assert.ok(e.musee, `${cat} ${e.id} : pas marqué « musée »`);
+      assert.strictEqual(simple(e.nom.en), simple(nom), `${cat} n° ${i}`);
+    });
+    // Et rien de plus au musée que ces pièces.
+    assert.strictEqual([...fiches.values()].filter(e => e.musee).length, noms.length, `${cat} : pièces en trop`);
+  }
+});
+
+// Musée complet, tout donné par l'habitant 1 (Blanche) : 52 fossiles, 56 poissons, 56 insectes, 20 tableaux.
+function verifierMuseeComplet(save, cochesImportWW) {
+  const compte = Object.fromEntries(Object.entries(save.musee).map(([k, v]) => [k, v.filter(d => d !== 0).length]));
+  assert.deepStrictEqual(compte, { fossiles: 52, poissons: 56, insectes: 56, art: 20 });
+  for (const v of Object.values(save.musee)) assert.ok(v.every(d => d === 1));
+  assert.strictEqual(save.joueurs[0].nom, 'Blanche');
+  assert.strictEqual(cochesImportWW(save, corr, 1).filter(c => c.musee).length, 52 + 56 + 56 + 20);
+}
+
+test('Wild World : musée complet lu (52 / 56 / 56 / 20), tout par l’habitant 1', async () => {
+  const { lireSauvegardeWW, cochesImportWW } = await charger();
+  const s = new Uint8Array(TAILLE);
+  s[P1 + 0x2280] = 0x77; s[P1 + 0x2281] = 0xC9;
+  lettres('Blanche').forEach((c, i) => { s[P1 + 0x2282 + i] = c; });
+  for (const [ofs, nb] of [[0x00, 52], [0x1B, 56], [0x38, 56], [0x55, 20]]) {
+    for (let i = 0; i < nb; i++) s[0x15D50 + ofs + (i >> 1)] |= 1 << ((i & 1) * 4);
+  }
+  let somme = 0;
+  for (let i = 0; i < TAILLE; i += 2) if (i !== 0x15FDC) somme = (somme + (s[i] | (s[i + 1] << 8))) & 0xFFFF;
+  const c = (0x10000 - somme) & 0xFFFF;
+  s[0x15FDC] = c & 0xFF; s[0x15FDD] = c >> 8;
+  const tout = new Uint8Array(0x40000); tout.set(s, 0);
+  verifierMuseeComplet(lireSauvegardeWW(tout), cochesImportWW);
+});
+
+// Ta vraie sauvegarde (jamais dans le dépôt) : NOOKDEX_SAVE_WW=chemin\vers\fichier.dsv npm test
+test('Wild World : vraie sauvegarde, musée complet donné par Blanche', { skip: !process.env.NOOKDEX_SAVE_WW && 'NOOKDEX_SAVE_WW non défini' }, async () => {
+  const { lireSauvegardeWW, cochesImportWW } = await charger();
+  verifierMuseeComplet(lireSauvegardeWW(new Uint8Array(require('fs').readFileSync(process.env.NOOKDEX_SAVE_WW))), cochesImportWW);
+});
