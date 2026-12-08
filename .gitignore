@@ -5,3 +5,6 @@ sources/
 mobile/www/
 mobile/android/
 .wrangler/
+
+# Save editor Leaflet (oddnebula, licence MIT), gardé à côté pour la recherche, hors du dépôt.
+leaflet/

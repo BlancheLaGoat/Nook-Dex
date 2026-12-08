@@ -1,0 +1,4 @@
+# Fins de ligne : git les normalise ; les données JSON (écrites en LF par les scripts de data/) restent en LF
+# dans le dossier de travail, pour éviter les faux « modifié » sous Windows (core.autocrlf).
+* text=auto
+*.json text eol=lf
