@@ -138,6 +138,11 @@ Les fichiers téléchargés sont gardés dans `sources/` (non envoyé sur GitHub
   (Cuyler36, licence MIT) et la documentation de [Leaflet](https://github.com/oddnebula/leaflet-wild-world)
   (oddnebula, licence MIT) ; liste des objets : `WW_Items_en.txt` d'ACSE, téléchargée dans `sources/ww/` par
   `npm run donnees:sauvegarde-ww`, qui fabrique `data/ww/sauvegarde.json`. Code écrit pour Nook Dex.
+  Table des caractères du jeu d'après ACSE et Leaflet : leurs mentions de copyright et le texte de la licence MIT
+  sont dans [LICENCES-TIERS.md](LICENCES-TIERS.md).
+- Amitié & photos et Villageois de Wild World : règles de notation des lettres, listes de mots et noms des
+  villageois relevés dans la ROM européenne (ADMP) et rangés dans `sources/ww/` ; `npm run donnees:amitie-ww`
+  fabrique `data/ww/amitie.json`. Emplacements des villageois et de leurs souvenirs d'après `js/schema.js` de Leaflet.
 
 - Import des sauvegardes de City Folk : organisation de `RVFOREST.DAT` d'après [ACSE](https://github.com/Cuyler36/ACSE)
   (Cuyler36, licence MIT) et les positions d'[actoolkit-linux](https://github.com/imcynic/actoolkit-linux) (faits seulement) ;

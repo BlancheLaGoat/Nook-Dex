@@ -16,6 +16,8 @@ import { afficherAFaire } from './vues/a-faire.js';
 import { afficherNavets } from './vues/navets.js';
 import { afficherFleurs } from './vues/fleurs.js';
 import { afficherNook } from './vues/nook.js';
+import { afficherAmitieWW } from './vues/amitie-ww.js';
+import { afficherVillageoisWW } from './vues/villageois-ww.js';
 import { afficherBadges } from './vues/badges.js';
 import { afficherEvasionIle } from './vues/evasion-ile.js';
 import { afficherMiles } from './vues/miles.js';
@@ -56,6 +58,12 @@ async function afficherVue(vue) {
   } else if (vue.type === 'nook') {
     if (jeu.id !== 'ww') return afficherVue({ type: 'accueil' });
     nettoyerVue = await afficherNook(contenu, jeu);
+  } else if (vue.type === 'amitie-ww') {
+    if (jeu.id !== 'ww') return afficherVue({ type: 'accueil' });
+    nettoyerVue = await afficherAmitieWW(contenu, () => afficherVue({ type: 'villageois-ww' }));
+  } else if (vue.type === 'villageois-ww') {
+    if (jeu.id !== 'ww') return afficherVue({ type: 'accueil' });
+    nettoyerVue = await afficherVillageoisWW(contenu, () => afficherVue({ type: 'amitie-ww' }));
   } else if (vue.type === 'badges') {
     if (jeu.id !== 'nl') return afficherVue({ type: 'accueil' });
     nettoyerVue = await afficherBadges(contenu, jeu, id => afficherVue({ type: 'categorie', id }));
@@ -141,6 +149,8 @@ function dessinerMenu() {
   if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'ville', '🌳', 'Ville parfaite et arrosoir en or', null, () => afficherVue({ type: 'ville' })));
   if (JEUX_FLEURS.includes(jeu.id)) menu.append(lien(etat.vue.type === 'fleurs', '🌷', 'Fleurs hybrides', null, () => afficherVue({ type: 'fleurs' })));
   if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'nook', '🏪', 'Magasin de Nook et Doigts de fée', null, () => afficherVue({ type: 'nook' })));
+  if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'villageois-ww', '🐾', 'Villageois', null, () => afficherVue({ type: 'villageois-ww' })));
+  if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'amitie-ww', '💌', 'Amitié & photos', null, () => afficherVue({ type: 'amitie-ww' })));
   if (JEUX_NAVETS.includes(jeu.id)) menu.append(lien(etat.vue.type === 'navets', '🥬', 'Navets (prix de la semaine)', null, () => afficherVue({ type: 'navets' })));
   if (jeu.id === 'nl') menu.append(lien(etat.vue.type === 'badges', '🏆', 'Succès', null, () => afficherVue({ type: 'badges' })));
   if (jeu.id === 'nh') menu.append(lien(etat.vue.type === 'miles', '🏆', 'Succès', null, () => afficherVue({ type: 'miles' })));

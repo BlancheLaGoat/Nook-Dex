@@ -785,3 +785,54 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .fs-note-zone { margin: 4px 0 0; text-align: center; }
 .fs-case-maison { display: inline-flex; align-items: center; gap: 4px; }
 .fs-destin { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+
+/* Amitié & photos (Wild World) */
+.aw-carte { margin-bottom: 14px; }
+.aw-guide { margin-bottom: 14px; }
+.aw-reglages { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-bottom: 8px; }
+.aw-texte { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--bord); border-radius: var(--rayon-petit); background: var(--surface); color: var(--texte); font: inherit; resize: vertical; }
+.aw-apercu { margin: 8px 0; padding: 10px 12px; min-height: 2.4em; border: 1px dashed var(--bord); border-radius: var(--rayon-petit); background: var(--surface-2); white-space: pre-wrap; word-break: break-word; line-height: 1.8; }
+.aw-mot { padding: 1px 3px; border-radius: 4px; color: var(--texte); }
+.aw-ok { background: var(--vert-pale); box-shadow: inset 0 -2px 0 var(--vert); }
+.aw-non { background: var(--rose-pale); box-shadow: inset 0 -2px 0 var(--rouge); }
+.aw-ok-texte { color: var(--vert-fonce); }
+.aw-non-texte { color: var(--rouge); }
+.aw-resultat { margin: 8px 0; }
+.aw-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 10px 14px; border-radius: var(--rayon-petit); background: var(--surface-2); font-size: 16px; }
+.aw-verdict.aw-bonne { background: var(--vert-pale); }
+.aw-verdict.aw-mauvaise { background: var(--rose-pale); }
+.aw-gain { font-weight: 700; }
+.aw-nombre { width: 80px; }
+.aw-certitude { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; color: #3f3b32; cursor: help; }
+.aw-code { background: var(--vert); }
+.aw-probable { background: var(--jaune); }
+.aw-communaute { background: var(--bleu); }
+.aw-leaflet { background: var(--violet-pale); }
+.aw-liste { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.aw-liste ul { padding-left: 18px; margin-top: 4px; }
+.aw-details { margin-top: 10px; }
+.aw-details summary { cursor: pointer; font-weight: 600; }
+.aw-details ol { padding-left: 20px; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.aw-tableau td, .aw-tableau th { white-space: normal; }
+
+/* Villageois (Wild World) */
+.vw-titre { font-size: 17px; margin: 18px 0 10px; }
+.vw-grille { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.vw-carte { display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--bord); }
+.vw-carte.vw-sous-seuil { border-left-color: var(--jaune); }
+.vw-carte.vw-possible { border-left-color: var(--bleu); }
+.vw-carte.vw-obtenue { border-left-color: var(--vert); }
+.vw-tete { display: flex; align-items: flex-start; gap: 10px; }
+.vw-tete .vw-photo { width: 44px; height: 44px; flex: none; }
+.vw-nom { flex: 1; min-width: 0; }
+.vw-nom h3 { margin: 0 0 2px; }
+.vw-origine { font-size: 12.5px; font-weight: 700; color: var(--vert-fonce); margin-top: 2px; }
+.vw-etat { align-self: flex-start; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-2); color: var(--texte-doux); white-space: nowrap; }
+.vw-etat.vw-sous-seuil { background: var(--jaune-pale); color: var(--texte); }
+.vw-etat.vw-possible { background: var(--bleu-pale); color: var(--texte); }
+.vw-etat.vw-obtenue { background: var(--vert-pale); color: var(--vert-fonce); }
+.vw-ligne { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; }
+.vw-barre { position: relative; height: 8px; border-radius: 999px; background: var(--surface-3); overflow: visible; }
+.vw-rempli { height: 100%; border-radius: 999px; background: var(--vert); }
+.vw-repere { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--texte-doux); }
+.vw-vide p { margin: 0 0 6px; }

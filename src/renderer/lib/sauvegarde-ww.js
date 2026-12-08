@@ -23,10 +23,16 @@ const ENCYCLOPEDIE = 0x1BDD;
 const MUSEE_PARTIES = { fossiles: [0x00, 52], poissons: [0x1B, 56], insectes: [0x38, 56], art: [0x55, 20] };
 const PIED_DESMUME = '|-DESMUME SAVE-|';
 
-// Caractères du jeu (version occidentale), d'après ACSE ; « ? » pour ceux qu'on ne sait pas afficher.
+// Caractères du jeu (version occidentale) : 0x00 à 0xBF d'après ACSE (Cuyler36, MIT) ; 0x40 et 0xC0 à 0xDF d'après la
+// table de Leaflet (js/data.js, © 2026 oddnebula, MIT : voir LICENCES-TIERS.md). « ? » pour ceux qu'on ne sait pas
+// afficher. Rappel : A-Z = 0x01-0x1A, a-z = 0x1B-0x34, espace = 0x85, 0x00 = fin.
 const CARACTERES = [...('\0ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789⨍'
   + 'sŒŽšœžŸÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùú'
-  + 'ûüýþÿ  !“#$%&´()*+,-./:;<=>?@[{]|_}、˷…~£†‡^‰⟨`”•‒\'—"™⟩ ˜¥╎§¡¢£¨©')];
+  + 'ûüýþÿ  !“#$%&´()*+,-./:;<=>?@[{]|_}、˷…~£†‡^‰⟨`”•‒\'—"™⟩ ˜¥╎§¡¢£¨©'),
+  ...'ª«¬–®°±²³‾ˢµ¶→¹º»･¼½¾'];
+CARACTERES[0x40] = 's̊';
+CARACTERES.length = 0xD5;
+CARACTERES.push('?', '?', '?', '?', '¿', '×', '÷', '💧', '★', '❤', '♪');
 
 const u16 = (o, i) => o[i] | (o[i + 1] << 8);
 
@@ -61,16 +67,23 @@ export function extraireSauvegarde(octets) {
   return { donnees: o, format: 'sav' };
 }
 
-// Copie valide de la ville (la principale si elle est bonne, sinon celle de secours).
+// La copie que charge le jeu (d'après Leaflet, save.js) : si les deux sont valides et ont le même numéro de génération
+// (octet 0x15FDF), la copie 2 ; si elles sont valides avec des générations différentes, la copie 1 ; sinon la seule
+// valide. Une copie entièrement à zéro (jamais écrite) a une somme juste mais n'est pas une ville : elle est ignorée.
+const GENERATION = 0x15FDF;
 function villeValide(octets) {
   const { donnees, format } = extraireSauvegarde(octets);
   if (donnees.length < 2 * TAILLE_VILLE) {
     throw new Error("Ce fichier n'est pas une sauvegarde d'Animal Crossing: Wild World : choisis le .sav (ou le .dsv de DeSmuME / RetroArch) du jeu.");
   }
-  const valides = COPIES.filter(c => somme16(donnees, c, TAILLE_VILLE) === 0);
-  if (!valides.length) throw new Error("La sauvegarde est abîmée, ou ce n'est pas une sauvegarde de Wild World (somme de contrôle fausse sur les deux copies) : rien ne peut être importé.");
-  const base = valides[0];
-  return { s: donnees.subarray(base, base + TAILLE_VILLE), format, base };
+  const valide = c => somme16(donnees, c, TAILLE_VILLE) === 0 && donnees.subarray(c, c + TAILLE_VILLE).some(x => x !== 0);
+  const [v1, v2] = COPIES.map(valide);
+  if (!v1 && !v2) throw new Error("La sauvegarde est abîmée, ou ce n'est pas une sauvegarde de Wild World (somme de contrôle fausse sur les deux copies) : rien ne peut être importé.");
+  const base = v1 && v2
+    ? (donnees[COPIES[0] + GENERATION] === donnees[COPIES[1] + GENERATION] ? COPIES[1] : COPIES[0])
+    : v1 ? COPIES[0] : COPIES[1];
+  // « secours » seulement quand la copie 1 est abîmée (c'est ce que signale la fenêtre d'import).
+  return { s: donnees.subarray(base, base + TAILLE_VILLE), format, base, copie: v1 ? 'principale' : 'secours' };
 }
 
 // ---------------------------------------------------------------------------
@@ -175,8 +188,75 @@ export function nookWW(octets) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Amitié des villageois et photo donnée.
+// ---------------------------------------------------------------------------
+// D'après Leaflet (js/schema.js, VillagerData / VillagerMemory ; offsets seulement), vérifié sur une vraie sauvegarde
+// européenne :
+//  - 8 villageois de 0x700 octets à 0x8A3C (numéro d'espèce 0xFF = emplacement vide) ; le bloc d'échange entre villes à
+//    0x10C3C contient une fiche de même forme à + 0x13C ;
+//  - dans chaque fiche : 8 souvenirs de 0x68 octets à + 0x0 ; identité à + 0x6C0 (ID de ville u16, nom de ville,
+//    + 0xA personnalité, + 0xB numéro d'espèce) ; tic de langage à + 0x6DE (10 caractères) ; état de déplacement à
+//    + 0x65C + 0x10 (10 = en train d'emménager ; 9 et 11 = autres états) ;
+//  - souvenir : ID de joueur (u16) à + 0x0A (0 = vide), nom à + 0x0C, surnom à + 0x16, amitié (octet signé) à + 0x54,
+//    drapeaux (u16) à + 0x64 dont le bit 0x10 = photo déjà donnée : le code du jeu vérifie et active ce bit dans la
+//    fonction qui donne la photo (Leaflet l'appelle « Gift given »).
+// ID de ville du personnage : joueur + 0x2276 (Leaflet).
+const VILLAGEOIS = 0x8A3C, ECHANGE = 0x10C3C + 0x13C, TAILLE_VILLAGEOIS = 0x700, TAILLE_SOUVENIR = 0x68;
+const PHOTO_DONNEE = 0x10, VIDE_VILLAGEOIS = 0xFF;
+export const SEUIL_PHOTO = 80;
+
+function ficheVillageois(s, b) {
+  const souvenirs = [];
+  for (let k = 0; k < 8; k++) {
+    const m = b + k * TAILLE_SOUVENIR;
+    const joueurId = u16(s, m + 0x0A);
+    if (!joueurId) continue;
+    souvenirs.push({ joueurId, nom: nomDuJeu(s, m + 0x0C), surnom: nomDuJeu(s, m + 0x16),
+      amitie: (s[m + 0x54] << 24) >> 24, photo: !!(u16(s, m + 0x64) & PHOTO_DONNEE) });
+  }
+  return { id: s[b + 0x6CB], villeId: u16(s, b + 0x6C0), tic: nomDuJeu(s, b + 0x6DE, 10), deplacement: s[b + 0x65C + 0x10], souvenirs };
+}
+
+// { joueurs: [{ numero, nom, id, villeId }], villageois: [{ place, id, villeId, tic, deplacement, souvenirs }],
+//   echange: null | { id, villeId, tic, deplacement, souvenirs } }. Lecture seule.
+export function amitieWW(octets) {
+  const { s, copie } = villeValide(octets);
+  const joueurs = [0, 1, 2, 3].map(n => {
+    const p = DEBUT_JOUEURS + n * TAILLE_JOUEUR;
+    return { numero: n + 1, nom: nomDuJeu(s, p + 0x2282), id: u16(s, p + 0x2280), villeId: u16(s, p + 0x2276) };
+  }).filter(j => j.id !== 0 && j.id !== 0xFFFF);
+  const villageois = [];
+  for (let place = 0; place < 8; place++) {
+    const v = ficheVillageois(s, VILLAGEOIS + place * TAILLE_VILLAGEOIS);
+    if (v.id !== VIDE_VILLAGEOIS) villageois.push({ place, ...v });
+  }
+  // Bloc d'échange vide : ID de ville à 0 ou numéro d'espèce 0xFF.
+  const e = ficheVillageois(s, ECHANGE);
+  const echange = e.villeId !== 0 && e.id !== VIDE_VILLAGEOIS ? e : null;
+  return { copie, joueurs, villageois, echange };
+}
+
+// Le souvenir qu'un villageois a du personnage (même ID de joueur et même nom), ou null : « pas encore rencontré ».
+export function souvenirDuJoueur(villageois, joueur) {
+  return villageois.souvenirs.find(m => m.joueurId === joueur.id && m.nom === joueur.nom) || null;
+}
+
+// 'jamais' (pas encore rencontré) | 'sous-seuil' (en dessous de 80) | 'possible' (photo possible) | 'obtenue'.
+export function etatAmitie(souvenir) {
+  if (!souvenir) return 'jamais';
+  if (souvenir.photo) return 'obtenue';
+  return souvenir.amitie >= SEUIL_PHOTO ? 'possible' : 'sous-seuil';
+}
+
+// Villageois du bloc d'échange : 'ancien' (même ville que le personnage : un ancien voisin parti) ou 'autre-ville'.
+// (Leaflet l'affiche « emménage » dès que l'ID de ville n'est pas nul, ce qui est faux pour un ancien voisin.)
+export function origineEchange(echange, joueur) {
+  return echange.villeId === joueur.villeId ? 'ancien' : 'autre-ville';
+}
+
 export function lireSauvegardeWW(octets) {
-  const { s, format, base } = villeValide(octets);
+  const { s, format, copie } = villeValide(octets);
   const bit = (debut, n) => (s[debut + (n >> 3)] >> (n & 7)) & 1;
   const joueurs = [0, 1, 2, 3].map(n => {
     const p = DEBUT_JOUEURS + n * TAILLE_JOUEUR;
@@ -191,7 +271,7 @@ export function lireSauvegardeWW(octets) {
   for (const [partie, [ofs, nb]] of Object.entries(MUSEE_PARTIES)) {
     musee[partie] = Array.from({ length: nb }, (_, i) => (s[MUSEE + ofs + (i >> 1)] >> ((i & 1) * 4)) & 0x0F);
   }
-  return { format, copie: base === COPIES[0] ? 'principale' : 'secours', joueurs, musee };
+  return { format, copie, joueurs, musee };
 }
 
 // Ce que l'import cocherait (seulement des ajouts) : [{ categorie, id, obtenu: true, musee?: true }].

@@ -3,6 +3,30 @@
 Chaque version a sa partie, qui commence par « ## » suivi du numéro de version.
 Ce texte s'affiche dans l'appli (fenêtre « Quoi de neuf ? ») et sur la page de la version sur GitHub.
 
+## 1.13.0
+
+### 💌 Amitié & photos (Wild World)
+Un nouvel écran **Amitié & photos** dans le menu « Outils » de Wild World, avec des règles lues dans le code du jeu (ROM européenne). Chaque règle indique si elle est **certaine (code)**, **probable** ou rapportée par la **communauté**.
+- **Vérifier ma lettre** : tape le texte et vois en direct si la lettre est **bonne**, **mauvaise** ou **sans effet**, et ce qu'elle rapporte : +3, **+5 avec un cadeau joint**, −3 ou 0. Les mots reconnus sont surlignés en vert, les autres en rouge (survole un mot pour savoir pourquoi). Compteur de 128 caractères : le jeu ignore la suite.
+- **Langue de la console** (français ou anglais) : le jeu note la lettre avec la liste de mots de la langue de la DS ou de l'émulateur, il faut donc écrire dans cette langue.
+- Les **entrées jamais reconnues** à cause d'un bug du jeu sont signalées (« I » et « Xmas » en anglais, « W.C » en français).
+- Rappel : **une lettre de 2 mots fait perdre 3 points**, elle ne vaut pas 0.
+- **Calculateur** : ton amitié actuelle et le cadeau donnent le nombre de lettres pour atteindre 80 (16 lettres avec cadeau en partant de 0).
+- Le guide : seuils (80 pour la photo, 64, −10), conditions de la photo (garde une place libre dans tes poches !), valeurs possibles des discussions, photos spéciales et méthode conseillée.
+- Un bouton **Voir mes villageois** mène à la nouvelle page Villageois.
+
+### 🐾 Villageois (Wild World)
+Une page **Villageois** dans le menu « Outils » de Wild World : ouvre ta sauvegarde (.sav ou .dsv de DeSmuME), choisis ton **personnage**, et pour chaque villageois de ta ville :
+- son nom, son **tic de langage** et sa photo ;
+- votre **amitié** (par exemple « 72 / 127 ») avec une barre et un repère au seuil de la photo (80) ;
+- le **surnom** qu'il te donne et si la **photo** est déjà donnée ;
+- l'état : **pas encore rencontré**, **en dessous du seuil photo (80)**, **photo possible** ou **photo obtenue**.
+Le villageois du **bloc d'échange entre villes** est affiché à part : **Ancien voisin (parti)** s'il vient de ta ville, **Arrive d'une autre ville** sinon.
+Ta sauvegarde n'est jamais modifiée, et rien n'est gardé quand tu quittes Nook Dex.
+
+### 💾 Import Wild World
+- Quand les deux copies de la sauvegarde sont valides, Nook Dex lit maintenant **la même copie que le jeu** (la 2 si elles ont le même numéro de génération, sinon la 1). Les caractères spéciaux des noms (« » ★ ♪…) s'affichent aussi.
+
 ## 1.12.0
 
 ### ☯️ Nouveau simulateur de feng shui

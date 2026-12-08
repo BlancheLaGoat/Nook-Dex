@@ -170,3 +170,105 @@ test('navetsWW : prix d\'achat, 12 cours (le pic à part), motif et date', async
   })));
   assert.deepStrictEqual(v, { semaine: { jour: 17, mois: 2, annee: 2026 }, achat: 100, cours: [79, 76, 74, 71, 99, 150, 600, 160, 110, 78, 76, 73], motif: 1 });
 });
+
+test('copie chargée comme le jeu : la 2 si les deux sont valides avec la même génération, sinon la 1', async () => {
+  const { lireSauvegardeWW } = await charger();
+  const nommee = (nom, gen) => ville(s => { s.set(lettres(nom), P1 + 0x2282); s[P1 + 0x2280] = 0x01; s[0x15FDF] = gen; });
+  const deux = (a, b) => { const o = new Uint8Array(0x40000); o.set(a, 0); o.set(b, TAILLE); return o; };
+  const memeGen = lireSauvegardeWW(deux(nommee('Un', 7), nommee('Deux', 7)));
+  assert.strictEqual(memeGen.joueurs[0].nom, 'Deux');
+  assert.strictEqual(memeGen.copie, 'principale');
+  assert.strictEqual(lireSauvegardeWW(deux(nommee('Un', 7), nommee('Deux', 8))).joueurs[0].nom, 'Un');
+});
+
+// Villageois et amitié (amitieWW) : la ville de test reproduit une vraie sauvegarde européenne.
+const VILLAGEOIS = 0x8A3C, FICHE = 0x700, ECHANGE = 0x10C3C + 0x13C, VILLE_ID = 0x4B21;
+const P3 = 0x0C + 2 * 0x228C, P4 = 0x0C + 3 * 0x228C;
+const PERSOS = [[P1, 'Blanche', 0xC977], [P2, 'Lou', 0x0102], [P3, 'Zoe', 0x0203], [P4, 'Max', 0x0304]];
+function fiche(s, b, espece, villeId, tic, deplacement = 0) {
+  s[b + 0x6C0] = villeId & 0xFF; s[b + 0x6C1] = villeId >> 8;
+  s[b + 0x6CB] = espece;
+  if (tic) s.set(lettres(tic), b + 0x6DE);
+  s[b + 0x65C + 0x10] = deplacement;
+}
+function souvenir(s, b, k, [, nom, id], amitie, drapeaux = 0, surnom = '') {
+  const m = b + k * 0x68;
+  s[m] = VILLE_ID & 0xFF; s[m + 1] = VILLE_ID >> 8;
+  s[m + 0x0A] = id & 0xFF; s[m + 0x0B] = id >> 8;
+  s.set(lettres(nom), m + 0x0C);
+  if (surnom) s.set(lettres(surnom), m + 0x16);
+  s[m + 0x54] = amitie & 0xFF;
+  s[m + 0x64] = drapeaux & 0xFF; s[m + 0x65] = drapeaux >> 8;
+}
+// Marcel, Titi, Bebel, Lucie, Friga, Bonno, Rachida + un emplacement vide ; aucun ne connaît encore Blanche.
+// Pécan dans le bloc d'échange : il vient de cette ville, connaît les 4 personnages, 127 avec Blanche, photo donnée.
+const villeBlanche = (echange = s => {
+  fiche(s, ECHANGE, 131, VILLE_ID, 'croquant', 9);
+  PERSOS.forEach((p, k) => souvenir(s, ECHANGE, k, p, k ? 30 : 127, k ? 0 : 0x10, k ? '' : 'Cuty'));
+}) => ville(s => {
+  for (const [p, nom, id] of PERSOS) {
+    s.set(lettres(nom), p + 0x2282); s[p + 0x2280] = id & 0xFF; s[p + 0x2281] = id >> 8;
+    s[p + 0x2276] = VILLE_ID & 0xFF; s[p + 0x2277] = VILLE_ID >> 8;
+  }
+  [95, 11, 77, 113, 107, 112, 128].forEach((espece, place) => fiche(s, VILLAGEOIS + place * FICHE, espece, VILLE_ID, espece === 113 ? 'snoooink' : 'bla'));
+  s[VILLAGEOIS + 7 * FICHE + 0x6CB] = 0xFF;
+  echange(s);
+});
+
+test('amitieWW : les 7 voisins, l\'emplacement vide ignoré, « pas encore rencontré » pour Blanche', async () => {
+  const { amitieWW, souvenirDuJoueur, etatAmitie } = await charger();
+  const v = amitieWW(sav(villeBlanche()));
+  assert.deepStrictEqual(v.joueurs.map(j => [j.nom, j.id, j.villeId]), PERSOS.map(([, nom, id]) => [nom, id, VILLE_ID]));
+  assert.deepStrictEqual(v.villageois.map(x => [x.place, x.id]), [[0, 95], [1, 11], [2, 77], [3, 113], [4, 107], [5, 112], [6, 128]]);
+  assert.strictEqual(v.villageois[3].tic, 'snoooink');
+  const blanche = v.joueurs[0];
+  for (const x of v.villageois) {
+    assert.strictEqual(souvenirDuJoueur(x, blanche), null);
+    assert.strictEqual(etatAmitie(souvenirDuJoueur(x, blanche)), 'jamais');
+  }
+});
+
+test('amitieWW : Pécan dans le bloc d\'échange, de la même ville → « Ancien voisin (parti) », 127, photo, « Cuty »', async () => {
+  const { amitieWW, souvenirDuJoueur, etatAmitie, origineEchange } = await charger();
+  const v = amitieWW(sav(villeBlanche()));
+  const blanche = v.joueurs[0];
+  assert.strictEqual(v.echange.id, 131);
+  assert.strictEqual(v.echange.deplacement, 9);
+  assert.strictEqual(v.echange.souvenirs.length, 4);
+  assert.strictEqual(origineEchange(v.echange, blanche), 'ancien');
+  const m = souvenirDuJoueur(v.echange, blanche);
+  assert.deepStrictEqual(m, { joueurId: 0xC977, nom: 'Blanche', surnom: 'Cuty', amitie: 127, photo: true });
+  assert.strictEqual(etatAmitie(m), 'obtenue');
+});
+
+test('amitieWW : villageois d\'une autre ville, bloc d\'échange vide, et les 4 états', async () => {
+  const { amitieWW, origineEchange, etatAmitie } = await charger();
+  const autre = amitieWW(sav(villeBlanche(s => fiche(s, ECHANGE, 40, 0x7777, 'zut', 10))));
+  assert.strictEqual(origineEchange(autre.echange, autre.joueurs[0]), 'autre-ville');
+  assert.strictEqual(amitieWW(sav(villeBlanche(s => fiche(s, ECHANGE, 0xFF, VILLE_ID, '')))).echange, null);
+  assert.strictEqual(amitieWW(sav(villeBlanche(s => fiche(s, ECHANGE, 12, 0, '')))).echange, null);
+  assert.strictEqual(etatAmitie(null), 'jamais');
+  assert.strictEqual(etatAmitie({ amitie: 79, photo: false }), 'sous-seuil');
+  assert.strictEqual(etatAmitie({ amitie: -128, photo: false }), 'sous-seuil');
+  assert.strictEqual(etatAmitie({ amitie: 80, photo: false }), 'possible');
+  assert.strictEqual(etatAmitie({ amitie: 12, photo: true }), 'obtenue');
+});
+
+// La vraie sauvegarde de l'autrice (jamais dans le dépôt) : NOOKDEX_SAVE_WW=chemin\vers\fichier.dsv npm test
+const VRAIE = process.env.NOOKDEX_SAVE_WW;
+test('vraie sauvegarde : voisins, Lucie « snoooink », Pécan ancien voisin à 127 avec Blanche', { skip: !VRAIE && 'NOOKDEX_SAVE_WW non défini' }, async () => {
+  const { amitieWW, souvenirDuJoueur, etatAmitie, origineEchange } = await charger();
+  const noms = new Map(require(path.join(RACINE, 'data', 'ww', 'amitie.json')).villageois.map(x => [x.id, x.fr]));
+  const v = amitieWW(require('fs').readFileSync(VRAIE));
+  const blanche = v.joueurs.find(j => j.nom === 'Blanche');
+  assert.ok(blanche, 'Blanche introuvable');
+  assert.deepStrictEqual(v.villageois.map(x => noms.get(x.id)).sort(), ['Bebel', 'Bonno', 'Friga', 'Lucie', 'Marcel', 'Rachida', 'Titi']);
+  assert.strictEqual(v.villageois.find(x => x.id === 113).tic, 'snoooink');
+  for (const x of v.villageois) assert.strictEqual(etatAmitie(souvenirDuJoueur(x, blanche)), 'jamais');
+  assert.strictEqual(noms.get(v.echange.id), 'Pécan');
+  assert.strictEqual(v.echange.deplacement, 9);
+  assert.strictEqual(v.echange.souvenirs.length, 4);
+  assert.strictEqual(origineEchange(v.echange, blanche), 'ancien');
+  const m = souvenirDuJoueur(v.echange, blanche);
+  assert.deepStrictEqual([m.amitie, m.photo, m.surnom, etatAmitie(m)], [127, true, 'Cuty', 'obtenue']);
+});
