@@ -19,6 +19,7 @@ import { afficherFleurs } from './vues/fleurs.js';
 import { afficherNook } from './vues/nook.js';
 import { afficherAmitieWW } from './vues/amitie-ww.js';
 import { afficherVillageoisWW } from './vues/villageois-ww.js';
+import { afficherCarteWW } from './vues/carte-ww.js';
 import { afficherBadges } from './vues/badges.js';
 import { afficherEvasionIle } from './vues/evasion-ile.js';
 import { afficherMiles } from './vues/miles.js';
@@ -62,6 +63,9 @@ async function afficherVue(vue) {
   } else if (vue.type === 'amitie-ww') {
     if (jeu.id !== 'ww') return afficherVue({ type: 'accueil' });
     nettoyerVue = await afficherAmitieWW(contenu, () => afficherVue({ type: 'villageois-ww' }));
+  } else if (vue.type === 'carte-ww') {
+    if (jeu.id !== 'ww') return afficherVue({ type: 'accueil' });
+    nettoyerVue = await afficherCarteWW(contenu);
   } else if (vue.type === 'villageois-ww') {
     if (jeu.id !== 'ww') return afficherVue({ type: 'accueil' });
     nettoyerVue = await afficherVillageoisWW(contenu, () => afficherVue({ type: 'amitie-ww' }));
@@ -147,6 +151,7 @@ function dessinerMenu() {
     lien(['fengshui', 'fengshui-aide'].includes(etat.vue.type), '☯️', 'Feng shui', null, () => afficherVue({ type: 'fengshui' })),
     lien(etat.vue.type === 'outils-or', '✨', 'Outils dorés', null, () => afficherVue({ type: 'outils-or' })),
   );
+  if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'carte-ww', '🗺️', 'Carte de la ville', null, () => afficherVue({ type: 'carte-ww' })));
   if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'ville', '🌳', 'Ville parfaite et arrosoir en or', null, () => afficherVue({ type: 'ville' })));
   if (JEUX_FLEURS.includes(jeu.id)) menu.append(lien(etat.vue.type === 'fleurs', '🌷', 'Fleurs hybrides', null, () => afficherVue({ type: 'fleurs' })));
   if (jeu.id === 'ww') menu.append(lien(etat.vue.type === 'nook', '🏪', 'Magasin de Nook et Doigts de fée', null, () => afficherVue({ type: 'nook' })));

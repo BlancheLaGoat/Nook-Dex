@@ -836,3 +836,18 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .vw-rempli { height: 100%; border-radius: 999px; background: var(--vert); }
 .vw-repere { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--texte-doux); }
 .vw-vide p { margin: 0 0 6px; }
+
+/* Carte de la ville (vues/carte-ww.js) */
+.cw-cadre { position: relative; border: 1px solid var(--bord); border-radius: var(--rayon); overflow: hidden; background: #e8e3d3; box-shadow: var(--ombre); }
+.cw-canvas { display: block; width: 100%; touch-action: none; cursor: grab; }
+.cw-canvas:active { cursor: grabbing; }
+.cw-zoom { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+.cw-zoom .bouton { width: 34px; height: 34px; padding: 0; font-size: 18px; line-height: 1; }
+.cw-info { margin: 10px 0; padding: 10px 14px; min-height: 3.2em; background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon-petit); }
+.cw-filtres { gap: 6px; }
+.cw-legende summary { cursor: pointer; font-weight: 600; }
+.cw-legende-liste { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; }
+.cw-legende-el { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9em; }
+.cw-picto { width: 20px; height: 20px; border-radius: 4px; }
+.cw-pastille { display: inline-block; width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.15); }
+.cw-legende h4 { margin: 12px 0 0; font-size: 0.9em; color: var(--texte-doux); }
