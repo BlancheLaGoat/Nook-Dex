@@ -4,6 +4,7 @@
 import { h, vider, notifier, ouvrirFenetre, confirmer, ajouterA } from '../lib/dom.js';
 import { etat, planifierSauvegarde, maintenant } from '../lib/etat.js';
 import { bilanVille, normaliserVille, villeVide, objetsAcre, joursDAffilee, NB_ACRES } from '../lib/ville.js';
+import { blocSauvegarde } from './ville-sauvegarde.js';
 
 let donnees = null; // { modeles, regles, parCle: Map }
 const CASE = 12;    // taille d'une case en pixels sur la carte
@@ -68,7 +69,7 @@ function dessinerObjet(ctx, o, t) {
   ctx.restore();
 }
 
-export async function afficherVille(conteneur) {
+export async function afficherVille(conteneur, versCarte) {
   vider(conteneur);
   const d = await charger();
   if (!d) { conteneur.append(h('p', { class: 'note' }, 'Données de la ville parfaite introuvables : lance « npm run donnees:arrosoir ».')); return () => {}; }
@@ -86,7 +87,7 @@ export async function afficherVille(conteneur) {
   const carte = h('div', { class: 'ville-carte' });
   const panneau = h('div', { class: 'ville-panneau' });
   const bas = h('div', { class: 'ville-bas' });
-  conteneur.append(entete, barre, h('div', { class: 'ville-zone' }, carte, panneau), bas);
+  conteneur.append(entete, await blocSauvegarde(regles, versCarte), barre, h('div', { class: 'ville-zone' }, carte, panneau), bas);
 
   const canvases = [];
   for (let i = 0; i < NB_ACRES; i++) {

@@ -38,7 +38,8 @@ export function compterAcres(carte, note) {
 }
 
 // Bilan de la ville d'après la sauvegarde : pour chaque acre, le compte, la note, le rang, les cibles et ce qui manque
-// (mêmes fonctions que l'outil arrosoir) ; puis le rang de la ville.
+// (mêmes fonctions que l'outil arrosoir) ; puis le rang de la ville, le nombre d'acres au rang visé et les acres les plus
+// faciles à y amener (comme bilanVille dans lib/ville.js).
 export function bilanCarte(carte, note, regles) {
   const acres = compterAcres(carte, note).map(c => {
     const acre = { mauvaises_herbes: c.mauvaises_herbes, objets_au_sol: c.objets_au_sol, dechets: c.dechets, rafflesia: c.rafflesia };
@@ -47,5 +48,9 @@ export function bilanCarte(carte, note, regles) {
     const cibles = ciblesAcre(compte, acre, score, regles);
     return { compte: c, score, rang: rangAcre(score.total, regles), cibles, ...actionsAcre(compte, acre, cibles, regles) };
   });
-  return { acres, ville: rangVille(acres.map(b => b.rang), regles) };
+  const objectif = regles.ville_parfaite;
+  const auRang4 = acres.filter(b => b.rang >= objectif.rang).length;
+  const suggestion = acres.map((b, i) => ({ i, cout: b.rang >= objectif.rang ? 0 : b.cout }))
+    .sort((x, y) => x.cout - y.cout || x.i - y.i).slice(0, objectif.acres_rang_4).map(x => x.i).sort((x, y) => x - y);
+  return { acres, ville: rangVille(acres.map(b => b.rang), regles), auRang4, objectif, suggestion };
 }

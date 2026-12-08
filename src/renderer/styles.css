@@ -851,3 +851,11 @@ input[type="search"] { width: 100%; max-width: 520px; }
 .cw-picto { width: 20px; height: 20px; border-radius: 4px; }
 .cw-pastille { display: inline-block; width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.15); }
 .cw-legende h4 { margin: 12px 0 0; font-size: 0.9em; color: var(--texte-doux); }
+
+/* Outil arrosoir : bilan depuis la sauvegarde (vues/ville-sauvegarde.js) */
+.vs-bloc { margin-bottom: 16px; }
+.vs-bloc h2 { margin-top: 0; }
+.vs-defile { overflow-x: auto; }
+.vs-tableau td, .vs-tableau th { white-space: nowrap; }
+.vs-tableau td:last-child { white-space: normal; min-width: 200px; }
+.vs-type { color: var(--texte-doux); font-size: 0.9em; }

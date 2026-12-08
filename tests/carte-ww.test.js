@@ -161,6 +161,14 @@ test('comptage d’une acre : arbres, fleurs, mauvaises herbes, objets au sol (p
   assert.strictEqual(b.acres[1].score.total, 76);
   assert.strictEqual(b.acres[1].rang, 1);
   assert.ok(b.ville && typeof b.ville.rang === 'number');
+  // Même résumé que l'outil arrosoir : acres au rang 4, objectif, et les 8 acres les plus faciles à passer au rang 4.
+  assert.strictEqual(b.auRang4, 0);
+  assert.deepStrictEqual(b.objectif, { rang: 4, acres_rang_4: 8 });
+  assert.strictEqual(b.suggestion.length, 8);
+  // Acre A1 : 14 arbres, il suffit d'enlever 5 choses (coût 5) ; les acres vides demandent 12 arbres à planter.
+  assert.strictEqual(b.acres[0].cout, 5);
+  assert.strictEqual(b.acres[1].cout, 12 + 3);
+  assert.ok(b.suggestion.includes(0));
 });
 
 test('note des acres : même résultat que Leaflet (js/perfect.js) sur des cartes tirées au hasard', { skip: !fs.existsSync(LEAFLET) && 'dossier leaflet/ absent' }, async () => {

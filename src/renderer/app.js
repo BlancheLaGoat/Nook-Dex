@@ -99,7 +99,7 @@ async function afficherVue(vue) {
     nettoyerVue = await afficherEspeces(contenu);
   } else if (vue.type === 'ville') {
     if (jeu.id !== 'ww') return afficherVue({ type: 'accueil' });
-    nettoyerVue = await afficherVille(contenu);
+    nettoyerVue = await afficherVille(contenu, () => afficherVue({ type: 'carte-ww' }));
   }
 }
 
