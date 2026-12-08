@@ -296,3 +296,27 @@ export function cochesImportWW(save, correspondance, numeroJoueur) {
   }
   return [...res.values()];
 }
+
+// ---------------------------------------------------------------------------
+// Carte de la ville (structure TownMap à 0xC330, d'après Leaflet, js/schema.js et docs/RESEARCH.md).
+// ---------------------------------------------------------------------------
+//  - + 0x000 : 36 types d'acres (1 octet chacun) : grille 6 × 6, la ville (4 × 4) entourée de sa bordure ;
+//  - + 0x024 : objets des 16 acres de la ville, acre par acre (256 cases de 16 × 16, ligne par ligne, 2 octets chacune) ;
+//  - + 0x2024 : objets enterrés, 1 bit par case (bit i & 7 de l'octet i >> 3).
+// Les numéros des objets sont ceux de data/ww/carte.json. Lecture seule.
+const CARTE = 0xC330, ENTERRES = 0xE354;
+export function carteWW(octets) {
+  const { s, copie } = villeValide(octets);
+  const acres = Array.from(s.subarray(CARTE, CARTE + 36));
+  const objets = new Array(4096), enterres = new Array(4096);
+  for (let i = 0; i < 4096; i++) {
+    objets[i] = u16(s, OBJETS_VILLE + i * 2);
+    enterres[i] = (s[ENTERRES + (i >> 3)] >> (i & 7)) & 1;
+  }
+  // Noms des 4 habitants (les motifs posés sont rangés par numéro d'habitant : « Pattern #n - Player #k »).
+  const joueurs = [0, 1, 2, 3].map(n => {
+    const p = DEBUT_JOUEURS + n * TAILLE_JOUEUR, id = u16(s, p + 0x2280);
+    return id !== 0 && id !== 0xFFFF ? nomDuJeu(s, p + 0x2282) : null;
+  });
+  return { copie, acres, objets, enterres, joueurs };
+}

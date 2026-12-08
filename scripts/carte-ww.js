@@ -59,9 +59,9 @@ const NOTE = {
   fleurs: [[0x00, 0x1A], [0x1C, 0x1D], [0x8A, 0xA3], [0xA5, 0xA5]],
   rafflesia: [[0x1B, 0x1B]],
   dechets: [[0x1320, 0x1322]],
-  // Objets au sol : classes 1 à 4 (numéro >> 12), non enterrés, sauf fruits, noix de coco, déchets, navets pourris,
-  // coquillages et fossile.
-  objets_au_sol: { classes: [1, 2, 3, 4], sauf: [[0x1518, 0x151C], [0x1542, 0x1546], [0x1548, 0x155C], [0x1320, 0x1322]] },
+  // Objets au sol : classes 1 à 4 (numéro >> 12), non enterrés, sauf fruits, glands, noix de coco, déchets, navets
+  // pourris, coquillages et pièce d'OVNI. Un fossile laissé sur le sol compte (0x1549 n'est pas exclu).
+  objets_au_sol: { classes: [1, 2, 3, 4], sauf: [[0x1518, 0x151C], [0x1542, 0x1546], [0x1548, 0x1548], [0x154A, 0x155C], [0x1568, 0x1568], [0x1320, 0x1322]] },
 };
 
 function lireLeaflet() {

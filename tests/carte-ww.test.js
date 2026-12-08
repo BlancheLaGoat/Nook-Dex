@@ -80,3 +80,124 @@ test('note des acres : même classement que Leaflet (js/perfect.js) pour chaque 
     assert.strictEqual(dansPlages(carte.note.fleurs, v), estFleur(v), `fleur 0x${v.toString(16)}`);
   }
 });
+
+// ---------- Lecture de la carte dans la sauvegarde (lib/sauvegarde-ww.js : carteWW) et note des acres (lib/carte-ww.js) ----------
+const { pathToFileURL } = require('url');
+const chargerSave = () => import(pathToFileURL(path.join(RACINE, 'src', 'renderer', 'lib', 'sauvegarde-ww.js')).href);
+const chargerCarte = () => import(pathToFileURL(path.join(RACINE, 'src', 'renderer', 'lib', 'carte-ww.js')).href);
+const TAILLE = 0x15FE0, ACRES = 0xC330, CARTE = 0xC354, ENTERRES = 0xE354, VIDE = 0xFFF1;
+
+// Ville fabriquée : 36 acres, carte vide (0xFFF1 partout), puis remplir(bloc) ; somme de contrôle juste.
+function villeCarte(remplir) {
+  const s = new Uint8Array(TAILLE);
+  s[0x0C + 0x2280] = 1;                                      // un joueur, pour que la ville ne soit pas vide
+  for (let i = 0; i < 4096; i++) { s[CARTE + i * 2] = VIDE & 0xFF; s[CARTE + i * 2 + 1] = VIDE >> 8; }
+  remplir(s);
+  let somme = 0;
+  for (let i = 0; i < TAILLE; i += 2) if (i !== 0x15FDC) somme = (somme + (s[i] | (s[i + 1] << 8))) & 0xFFFF;
+  const c = (0x10000 - somme) & 0xFFFF;
+  s[0x15FDC] = c & 0xFF; s[0x15FDD] = c >> 8;
+  const tout = new Uint8Array(0x40000); tout.set(s, 0);
+  return tout;
+}
+const poserCode = (s, acre, x, y, code, enterre = false) => {
+  const i = acre * 256 + y * 16 + x;
+  s[CARTE + i * 2] = code & 0xFF; s[CARTE + i * 2 + 1] = code >> 8;
+  if (enterre) s[ENTERRES + (i >> 3)] |= 1 << (i & 7);
+};
+
+test('carteWW : 36 acres, 4 096 cases (acre par acre, 16×16), objets enterrés', async () => {
+  const { carteWW } = await chargerSave();
+  const octets = villeCarte(s => {
+    for (let k = 0; k < 36; k++) s[ACRES + k] = k + 10;
+    poserCode(s, 0, 0, 0, 0x29);
+    poserCode(s, 5, 3, 7, 0x1549, true);
+    poserCode(s, 15, 15, 15, 0x5000);
+  });
+  const c = carteWW(octets);
+  assert.strictEqual(c.acres.length, 36);
+  assert.strictEqual(c.acres[7], 17);
+  assert.strictEqual(c.objets.length, 4096);
+  assert.strictEqual(c.objets[0], 0x29);
+  assert.strictEqual(c.objets[5 * 256 + 7 * 16 + 3], 0x1549);
+  assert.strictEqual(c.enterres[5 * 256 + 7 * 16 + 3], 1);
+  assert.strictEqual(c.enterres[0], 0);
+  assert.strictEqual(c.objets[4095], 0x5000);
+  assert.strictEqual(c.objets[1], VIDE);
+});
+
+test('caseCarte : coordonnées de la ville (0 à 63) → acre, objet, enterré', async () => {
+  const { carteWW } = await chargerSave();
+  const { caseCarte } = await chargerCarte();
+  const c = carteWW(villeCarte(s => poserCode(s, 6, 2, 9, 0x21)));   // acre 6 = ligne B, colonne 3
+  assert.deepStrictEqual(caseCarte(c, 16 * 2 + 2, 16 * 1 + 9), { acre: 6, x: 2, y: 9, code: 0x21, enterre: false });
+});
+
+test('comptage d’une acre : arbres, fleurs, mauvaises herbes, objets au sol (pas enterrés), déchets, rafflesia', async () => {
+  const { carteWW } = await chargerSave();
+  const { compterAcres, bilanCarte } = await chargerCarte();
+  const regles = JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'arrosoir', 'regles.json'), 'utf8'));
+  const c = carteWW(villeCarte(s => {
+    let k = 0;
+    const p = (code, enterre) => { poserCode(s, 0, k % 16, k >> 4, code, enterre); k++; };
+    for (let i = 0; i < 14; i++) p(0x29);                    // 14 arbres
+    p(0x25); p(0x5C);                                         // pousses : pas des arbres pour la note
+    for (let i = 0; i < 4; i++) p(0x21 + i);                  // 4 mauvaises herbes
+    p(0x1D); p(0x1F);                                         // pissenlit (fleur pour la note), trèfle sec (rien)
+    p(0x00); p(0x93); p(0x6E);                                // 2 fleurs (la fanée ne compte pas) → 3 avec le pissenlit
+    p(0x1320);                                                // 1 déchet
+    p(0x1B);                                                  // rafflesia
+    p(0x3000); p(0x3004); p(0x1549); p(0x1568); p(0x1518);   // objets au sol : meuble, meuble, fossile (oui), OVNI et pomme (non)
+    p(0x3008, true); p(0x1549, true);                         // enterrés : ne comptent pas
+  }));
+  const a = compterAcres(c, carte.note)[0];
+  assert.deepStrictEqual(a, { arbres: 14, fleurs: 3, mauvaises_herbes: 4, objets_au_sol: 3, dechets: 1, rafflesia: 1 });
+  const b = bilanCarte(c, carte.note, regles);
+  // 100 − 2 (herbes) − 1 (objets) − 10 (déchet) − 50 (rafflesia) + 1 (fleurs) = 38
+  assert.strictEqual(b.acres[0].score.total, 38);
+  assert.strictEqual(b.acres[0].rang, 0);
+  assert.strictEqual(b.acres.length, 16);
+  // Acre vide : 0 arbre → 100 − 24 = 76, rang 1.
+  assert.strictEqual(b.acres[1].score.total, 76);
+  assert.strictEqual(b.acres[1].rang, 1);
+  assert.ok(b.ville && typeof b.ville.rang === 'number');
+});
+
+test('note des acres : même résultat que Leaflet (js/perfect.js) sur des cartes tirées au hasard', { skip: !fs.existsSync(LEAFLET) && 'dossier leaflet/ absent' }, async () => {
+  const { carteWW } = await chargerSave();
+  const { bilanCarte } = await chargerCarte();
+  const regles = JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'arrosoir', 'regles.json'), 'utf8'));
+  const fenetre = {};
+  new Function('window', fs.readFileSync(LEAFLET, 'utf8'))(fenetre);
+  const codes = Object.keys(carte.objets).map(Number);
+  let graine = 12345;
+  const hasard = n => { graine = (graine * 1103515245 + 12345) & 0x7FFFFFFF; return graine % n; };
+  for (let essai = 0; essai < 20; essai++) {
+    const octets = villeCarte(s => {
+      for (let i = 0; i < 4096; i++) {
+        const r = hasard(10);
+        const code = r < 4 ? VIDE : r < 6 ? hasard(0x104) : codes[hasard(codes.length)];
+        s[CARTE + i * 2] = code & 0xFF; s[CARTE + i * 2 + 1] = code >> 8;
+        if (hasard(8) === 0) s[ENTERRES + (i >> 3)] |= 1 << (i & 7);
+      }
+    });
+    const c = carteWW(octets);
+    const bloc = octets.subarray(0, TAILLE);
+    const s = { u8: a => bloc[a], u16: a => bloc[a] | (bloc[a + 1] << 8) };
+    const b = bilanCarte(c, carte.note, regles);
+    for (let a = 0; a < 16; a++) {
+      const l = fenetre.WW_PERFECT.acre(s, a);
+      assert.strictEqual(b.acres[a].score.total, l.score, `essai ${essai}, acre ${a}`);
+    }
+  }
+});
+
+// Vraie sauvegarde (lue sur place, jamais copiée) : NOOKDEX_SAVE_WW=<chemin du .dsv ou .sav> npm test
+const VRAIE = process.env.NOOKDEX_SAVE_WW;
+test('vraie sauvegarde : 16 acres de ville connues, avec un terrain ; tous les objets ont un libellé', { skip: !VRAIE && 'NOOKDEX_SAVE_WW non défini' }, async () => {
+  const { carteWW } = await chargerSave();
+  const c = carteWW(fs.readFileSync(VRAIE));
+  const ville = [1, 2, 3, 4].flatMap(l => [1, 2, 3, 4].map(k => c.acres[l * 6 + k]));
+  for (const id of ville) assert.ok(carte.acres[id] && carte.acres[id].terrain, `acre ${id} sans terrain`);
+  for (const code of new Set(c.objets)) assert.ok(carte.objets[code], `objet 0x${code.toString(16)} inconnu`);
+});
